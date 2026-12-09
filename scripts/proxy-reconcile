@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+import os, shutil, string, subprocess, sys, tempfile, time, urllib.request
+
+STAGE_DIR = sys.argv[1] if len(sys.argv) > 1 else "/tmp/proxy-gitops-stage"
+ENV_FILE = "/etc/mihomo/.env"
+MIHOMO_DIR = "/etc/mihomo"
+MIHOMO_CFG = "/etc/mihomo/config.yaml"
+MIHOMO_BAK = "/etc/mihomo/config.yaml.bak.gitops"
+SYSCTL_DST = "/etc/sysctl.d/99-proxy-perf.conf"
+
+def load_env(path):
+    env = {}
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            env[k.strip()] = v.strip()
+    return env
+
+def run(cmd, check=True):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if check and r.returncode != 0:
+        print(f"CMD FAILED: {cmd}\nSTDOUT:\n{r.stdout}\nSTDERR:\n{r.stderr}", file=sys.stderr)
+        sys.exit(r.returncode)
+    return r
+
+def healthcheck(secret):
+    for _ in range(10):
+        time.sleep(1)
+        if run(["systemctl", "is-active", "mihomo"], check=False).returncode != 0:
+            continue
+        try:
+            req = urllib.request.Request(
+                "http://127.0.0.1:9090/version",
+                headers={"Authorization": f"Bearer {secret}"},
+            )
+            with urllib.request.urlopen(req, timeout=3) as resp:
+                if resp.status == 200:
+                    # Also verify local DNS works
+                    dig = run(["dig", "+short", "+time=2", "+tries=1", "@127.0.0.1", "www.baidu.com", "A"], check=False)
+                    if dig.returncode == 0 and dig.stdout.strip():
+                        print("Healthcheck PASSED (mihomo active, API 200, DNS OK)")
+                        return True
+        except Exception as e:
+            last_err = str(e)
+    print(f"Healthcheck FAILED", file=sys.stderr)
+    return False
+
+def main():
+    tmpl_path = os.path.join(STAGE_DIR, "mihomo", "config.yaml.tmpl")
+    sysctl_src = os.path.join(STAGE_DIR, "sysctl", "99-proxy-perf.conf")
+
+    if not os.path.isfile(tmpl_path):
+        print(f"Template not found: {tmpl_path}", file=sys.stderr)
+        sys.exit(1)
+
+    env = load_env(ENV_FILE)
+    with open(tmpl_path, "r", encoding="utf-8") as f:
+        rendered = string.Template(f.read()).substitute(env)
+
+    # Gate 1: Validate rendered config before touching live file
+    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False, encoding="utf-8") as tf:
+        tf.write(rendered)
+        tmp_cfg = tf.name
+
+    try:
+        print("Step 1: Validating rendered mihomo config...")
+        val = run(["/usr/bin/mihomo", "-t", "-d", MIHOMO_DIR, "-f", tmp_cfg], check=False)
+        if val.returncode != 0:
+            print("VALIDATION FAILED:\n", val.stdout, val.stderr, file=sys.stderr)
+            sys.exit(1)
+        print("Validation PASSED.")
+
+        # Apply sysctl if present and changed
+        if os.path.isfile(sysctl_src):
+            new_sysctl = open(sysctl_src, "r", encoding="utf-8").read()
+            old_sysctl = open(SYSCTL_DST, "r", encoding="utf-8").read() if os.path.isfile(SYSCTL_DST) else ""
+            if new_sysctl != old_sysctl:
+                print("Step 2: Updating sysctl config...")
+                with open(SYSCTL_DST, "w", encoding="utf-8") as f:
+                    f.write(new_sysctl)
+                run(["sysctl", "-p", SYSCTL_DST])
+            else:
+                print("Step 2: sysctl unchanged.")
+
+        # Check if mihomo config changed
+        old_cfg = open(MIHOMO_CFG, "r", encoding="utf-8").read() if os.path.isfile(MIHOMO_CFG) else ""
+        if rendered == old_cfg:
+            print("Step 3: mihomo config unchanged, skipping restart.")
+            if not healthcheck(env["MIHOMO_SECRET"]):
+                sys.exit(1)
+            return
+
+        print("Step 3: Backing up & applying new /etc/mihomo/config.yaml...")
+        shutil.copy2(MIHOMO_CFG, MIHOMO_BAK)
+        with open(MIHOMO_CFG, "w", encoding="utf-8") as f:
+            f.write(rendered)
+        os.chmod(MIHOMO_CFG, 0o600)
+
+        print("Step 4: Restarting mihomo...")
+        run(["systemctl", "restart", "mihomo"])
+
+        print("Step 5: Running post-deploy healthcheck...")
+        if not healthcheck(env["MIHOMO_SECRET"]):
+            print("ROLLING BACK to previous config...", file=sys.stderr)
+            shutil.copy2(MIHOMO_BAK, MIHOMO_CFG)
+            os.chmod(MIHOMO_CFG, 0o600)
+            run(["systemctl", "restart", "mihomo"], check=False)
+            sys.exit(1)
+
+        print("Deploy SUCCEEDED!")
+    finally:
+        if os.path.exists(tmp_cfg):
+            os.remove(tmp_cfg)
+
+if __name__ == "__main__":
+    main()

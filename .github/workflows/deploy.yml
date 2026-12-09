@@ -1,0 +1,88 @@
+name: Validate & Deploy Proxy Config
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mihomo/**"
+      - "sysctl/**"
+      - ".github/workflows/deploy.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: nas-proxy-deploy
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate Template & YAML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Render template with dummy values & validate YAML
+        run: |
+          python3 - <<'PY'
+          import re, string, yaml
+
+          with open("mihomo/config.yaml.tmpl", "r", encoding="utf-8") as f:
+              tmpl = f.read()
+
+          # Find all ${VAR} placeholders and fill with safe dummy values
+          placeholders = sorted(set(re.findall(r"\$\{([A-Z0-9_]+)\}", tmpl)))
+          print("Detected placeholders:", placeholders)
+
+          dummy = {}
+          for k in placeholders:
+              if k.startswith("SUB_"):
+                  dummy[k] = f"https://example.com/{k.lower()}.yaml"
+              elif k.endswith("_IP"):
+                  dummy[k] = "198.51.100.1/32"
+              elif k.endswith("_DOMAIN"):
+                  dummy[k] = "example.invalid"
+              else:
+                  dummy[k] = "dummy-value"
+
+          rendered = string.Template(tmpl).substitute(dummy)
+          parsed = yaml.safe_load(rendered)
+          assert isinstance(parsed, dict), "Rendered YAML is not a mapping"
+          for required in ("dns", "proxy-groups", "proxy-providers", "rules"):
+              assert required in parsed, f"Missing required top-level key: {required}"
+          print(f"YAML syntax OK: {len(parsed['proxy-groups'])} groups, {len(parsed['proxy-providers'])} providers, {len(parsed['rules'])} rules")
+          PY
+
+  deploy:
+    name: Deploy to NAS over Tailnet
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Connect to Tailnet
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Setup Deploy SSH Key
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+      - name: Upload & Reconcile on NAS
+        env:
+          NAS_HOST: ${{ secrets.NAS_TAILSCALE_HOST }}
+          NAS_USER: ${{ secrets.NAS_SSH_USER }}
+        run: |
+          SSH_OPTS="-i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15"
+          STAGE="/tmp/proxy-gitops-stage"
+          ssh $SSH_OPTS "$NAS_USER@$NAS_HOST" "rm -rf $STAGE && mkdir -p $STAGE/mihomo $STAGE/sysctl"
+          scp $SSH_OPTS mihomo/config.yaml.tmpl "$NAS_USER@$NAS_HOST:$STAGE/mihomo/config.yaml.tmpl"
+          scp $SSH_OPTS sysctl/99-proxy-perf.conf "$NAS_USER@$NAS_HOST:$STAGE/sysctl/99-proxy-perf.conf"
+          ssh $SSH_OPTS "$NAS_USER@$NAS_HOST" "sudo /usr/local/bin/proxy-reconcile $STAGE && rm -rf $STAGE"

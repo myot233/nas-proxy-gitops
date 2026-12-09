@@ -1,0 +1,535 @@
+mixed-port: 7897
+tproxy-port: 2500
+log-level: error
+ipv6: true
+
+unified-delay: true
+tcp-concurrent: true
+allow-lan: true
+keep-alive-interval: 30
+keep-alive-idle: 120
+disable-keep-alive: false
+
+profile: # 存储 select 选择记录与 Fake-IP 映射
+  store-selected: true
+  store-fake-ip: true
+
+find-process-mode: off
+
+geo-auto-update: true
+geo-update-interval: 24
+geodata-mode: true
+geodata-loader: standard
+geox-url:
+  geoip: https://testingcf.jsdelivr.net/gh/Loyalsoldier/geoip@release/geoip.dat
+  geosite: >-
+    https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat
+  mmdb: >-
+    https://testingcf.jsdelivr.net/gh/Loyalsoldier/geoip@release/GeoLite2-Country.mmdb
+  asn: >-
+    https://testingcf.jsdelivr.net/gh/Loyalsoldier/geoip@release/GeoLite2-ASN.mmdb
+
+external-ui-url: https://gh-proxy.com/https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip
+external-controller: :9090
+external-ui: ui
+secret: ${MIHOMO_SECRET}
+
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    TLS:
+      ports: [443, 8443]
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+
+tun:
+  enable: false
+  stack: mixed
+
+dns:
+  listen: :53
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+    - "geosite:private"
+    - "geosite:cn"
+    - "+.lan"
+    - "+.local"
+    - "+.ts.net"
+    - "+.${EXTRA_DIRECT_DOMAIN}"
+    - "time.*.com"
+    - "time.*.gov"
+    - "time.*.edu.cn"
+    - "time.*.apple.com"
+    - "ntp.*.com"
+    - "+.ntp.org"
+    - "+.pool.ntp.org"
+    - "localhost.ptlogin2.qq.com"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "+.stun.*.*"
+    - "+.stun.*.*.*"
+    - "+.stun.*.*.*.*"
+    - "+.stun.*.*.*.*.*"
+    - "lens.l.google.com"
+  cache-algorithm: arc
+  prefer-h3: false
+  use-hosts: true
+  use-system-hosts: true
+  respect-rules: false
+  ipv6: false
+
+  # Bootstrap DNS：只用于解析 DNS 服务器域名
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+
+  # 代理节点域名使用国内 DNS，避免启动时解析递归
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+
+  # 未被域名集覆盖时默认国内 DNS，优先国内 CDN
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+
+  # DIRECT 出口重新使用国内 DNS；不跟随境外 policy
+  direct-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  direct-nameserver-follow-policy: false
+
+  # 按域名类别确定解析出口，不进行全局 fallback 竞速
+  nameserver-policy:
+    "+.gvt1.com,+.gvt2.com,+.gvt3.com,+.xn--ngstr-lra8j.com,+.dl.google.com,+.gstatic.com,+.googleapis.cn,+.googleapis.com,+.ggpht.com":
+      - "1.1.1.1#🌐DNS专用"
+      - "8.8.8.8#🌐DNS专用"
+      - "https://1.1.1.1/dns-query#🌐DNS专用"
+    "geosite:private,cn":
+      - 223.5.5.5
+      - 119.29.29.29
+    "geosite:geolocation-!cn":
+      - "1.1.1.1#🌐DNS专用"
+      - "8.8.8.8#🌐DNS专用"
+      - "https://1.1.1.1/dns-query#🌐DNS专用"
+    "geosite:gfw":
+      - "1.1.1.1#🌐DNS专用"
+      - "8.8.8.8#🌐DNS专用"
+      - "https://1.1.1.1/dns-query#🌐DNS专用"
+
+proxies:
+  - name: "dns-out"
+    type: dns
+
+proxy-groups:
+  - name: "✈️专线中转"
+    type: url-test
+    hidden: false
+    use:
+      - 机场2
+    filter: "AWS日本0[14]|AWS新加坡0[1-4]"
+    url: https://cp.cloudflare.com
+    interval: 120
+    tolerance: 30
+    max-failed-times: 2
+
+  - name: "🏠家宽专线落地"
+    type: select
+    hidden: false
+    proxies:
+      - 🤖家宽专线自动
+    use:
+      - oixCloud-专线落地
+    filter: "Taiwan \\(CHT\\) [12]|Taiwan \\(HINET\\) 2|Hong Kong \\(HKBN\\) 1|Hong Kong \\(HKT\\) [23]|United States \\(Misaka\\) 1|Japan \\(Edge\\) [34]"
+
+  - name: "🤖家宽专线自动"
+    type: url-test
+    hidden: false
+    use:
+      - oixCloud-专线落地
+    filter: "Taiwan \\(CHT\\) 2|Taiwan \\(HINET\\) 2|Hong Kong \\(HKBN\\) 1|Hong Kong \\(HKT\\) 2"
+    url: https://www.google.com/generate_204
+    interval: 180
+    tolerance: 40
+    max-failed-times: 3
+
+  - name: "⚡高速下载聚合"
+    type: url-test
+    hidden: false
+    use:
+      - oixCloud
+      - 机场2
+      - 自建
+    filter: "Taiwan \\(CHT\\) 2|AWS日本0[14]|自建-jp年付$"
+    url: https://www.youtube.com/generate_204
+    interval: 120
+    tolerance: 30
+    max-failed-times: 2
+
+  - name: "💬 AI 服务"
+    type: select
+    hidden: false
+    proxies:
+      - 🤖AI自动
+    use:
+      - 机场2
+      - 自建
+      - oixCloud
+    filter: "AWS新加坡0[234]|AWS日本0[14]|自建-jp年付$|United States \\(Misaka\\) 1|Taiwan \\(CHT\\) 2"
+
+  - name: "🤖AI自动"
+    type: url-test
+    hidden: false
+    use:
+      - 机场2
+      - 自建
+    filter: "AWS日本0[14]|AWS新加坡0[234]|自建-jp年付$"
+    url: https://api.openai.com/
+    interval: 120
+    tolerance: 30
+    max-failed-times: 2
+
+  - name: "🛍️Google Play"
+    type: url-test
+    hidden: false
+    use:
+      - 机场2
+      - oixCloud
+    filter: "AWS新加坡0[234]|AWS日本0[14]|Taiwan \\(CHT\\) 2"
+    url: https://play.google.com/
+    interval: 120
+    tolerance: 30
+    max-failed-times: 2
+
+  - name: "🌐DNS专用"
+    type: url-test
+    hidden: false
+    use:
+      - 机场2
+      - JMS
+      - 自建
+    url: https://cp.cloudflare.com
+    interval: 180
+    tolerance: 50
+    max-failed-times: 3
+
+  - name: "✈️oixCloud"
+    type: select
+    hidden: false
+    use:
+      - oixCloud
+    proxies:
+      - 🤖oixCloud自动
+
+  - name: "🤖oixCloud自动"
+    type: url-test
+    hidden: false
+    use:
+      - oixCloud
+    filter: "Taiwan \\(CHT\\) 2|Taiwan \\(HINET\\) 2|Hong Kong \\(HKBN\\) 1|Hong Kong \\(HKT\\) [23]"
+    url: https://www.google.com/generate_204
+    interval: 180
+    tolerance: 40
+    max-failed-times: 3
+
+  - name: ❗选择节点
+    type: select
+    hidden: false
+    #interval: 120
+    include-all-providers: true
+    proxies:
+      - 🏠家宽专线落地
+      - ✈️oixCloud
+      - ⚡高速下载聚合
+      - 🤖自动选择所有
+
+  - name: "🤖自动选择所有"
+    type: url-test
+    use:
+      - oixCloud
+      - 机场2
+      - JMS
+      - 自建
+    hidden: false
+    url: https://cp.cloudflare.com
+    interval: 180
+    tolerance: 60
+    max-failed-times: 3
+    #exclude-type: hysteria2
+
+  - name: "广告拦截"
+    type: select
+    proxies:
+      - REJECT
+      - ❗选择节点
+      - DIRECT
+
+  - name: "bing"
+    type: select
+    proxies:
+      - ❗选择节点
+      - DIRECT
+
+  - name: "UDP"
+    type: select
+    proxies:
+      - ❗选择节点
+      - DIRECT
+
+  # Telegram 主干网专用路由组（固定最稳最快主节点，故障自动切换）
+  - name: "📱TG-DC5-亚太"
+    type: fallback
+    hidden: false
+    use:
+      - 自建
+      - oixCloud
+    filter: "较少流量-自建新加坡2-ipv6|较少流量-自建新加坡-ipv6|自建-jp年付$|Taiwan \\(CHT\\) 2"
+    url: https://flora.web.telegram.org/
+    interval: 180
+
+  - name: "📱TG-DC2-欧洲"
+    type: fallback
+    hidden: false
+    use:
+      - JMS
+      - oixCloud
+    filter: "c16s5|France \\(Edge\\)|Germany \\(Edge\\)"
+    url: https://api.telegram.org/
+    interval: 180
+
+  - name: "📱TG-DC1-美洲"
+    type: url-test
+    hidden: false
+    use:
+      - 机场2
+    filter: "美国圣何塞07 \\| 三网推荐|美国圣何塞01-0\\.1倍|美国06-0\\.1倍"
+    url: https://pluto.web.telegram.org/
+    interval: 180
+    tolerance: 50
+
+  # Telegram AS 专用路由组
+  # - name: "📱Telegram-AS62041-欧洲"
+  #   type: url-test
+  #   hidden: false
+  #   include-all-providers: true
+  #   filter: "德国|瑞士|芬兰|荷兰|法国|英国|挪威|瑞典|Europe|London|Paris|Amsterdam|Frankfurt"
+  #   lazy: true
+  #   tolerance: 50
+
+  # - name: "📱Telegram-AS62014-亚太"
+  #   type: url-test
+  #   hidden: false
+  #   include-all-providers: true
+  #   filter: "新加坡|香港|台湾|日本|韩国|东京|大阪|首尔|Singapore|Hong Kong|Taiwan|Japan|Korea|🇭🇰|🇹🇼|🇸🇬|🇯🇵|🇰🇷"
+  #   lazy: true
+  #   tolerance: 50
+
+  # - name: "📱Telegram-AS59930-美洲"
+  #   type: url-test
+  #   hidden: false
+  #   include-all-providers: true
+  #   filter: "美国|洛杉矶|旧金山|纽约|迈阿密|西雅图|芝加哥|United States|USA|Los Angeles|San Francisco|New York|Miami|Seattle|Chicago|🇺🇸|US"
+  #   lazy: true
+  #   tolerance: 50
+
+  # - name: "📱Telegram-AS44907-南亚"
+  #   type: url-test
+  #   hidden: false
+  #   include-all-providers: true
+  #   filter: "新加坡|印度|孟买|班加罗尔|香港|台湾|Singapore|India|Mumbai|Bangalore|Hong Kong|Taiwan|🇸🇬|🇮🇳|🇭🇰|🇹🇼"
+  #   lazy: true
+  #   tolerance: 50
+
+  # - name: "📱Telegram-AS211157-北欧"
+  #   type: url-test
+  #   hidden: false
+  #   include-all-providers: true
+  #   filter: "芬兰|瑞典|挪威|丹麦|赫尔辛基|斯德哥尔摩|Finland|Sweden|Norway|Denmark|Helsinki|Stockholm|🇫🇮|🇸🇪|🇳🇴|🇩🇰"
+  #   lazy: true
+  #   tolerance: 50
+  #   # 回退节点：北欧无匹配时使用欧洲节点
+  #   proxies:
+  #     - 🇺🇸美国节点组
+  #     - 📱Telegram-AS62041-欧洲
+
+rule-providers:
+  anti-ad:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://anti-ad.net/mihomo.mrs"
+    interval: 86400
+
+proxy-providers:
+  oixCloud-专线落地:
+    type: http
+    path: ./proxies/oixcloud_relay.yaml
+    url: "${SUB_OIXCLOUD}"
+    interval: 3600
+    proxy: DIRECT
+    header:
+      User-Agent:
+        - "clash.meta"
+    override:
+      udp: true
+      dialer-proxy: ✈️专线中转
+      additional-prefix: "[专线] "
+    health-check:
+      enable: true
+      interval: 300
+      lazy: true
+      url: https://www.google.com/generate_204
+  oixCloud:
+    type: http
+    url: "${SUB_OIXCLOUD}"
+    interval: 3600
+    proxy: DIRECT
+    header:
+      User-Agent:
+        - "clash.meta"
+    override:
+      udp: true
+    health-check:
+      enable: true
+      interval: 300
+      lazy: true
+      url: https://cp.cloudflare.com/
+  机场2:
+    type: http
+    url: "${SUB_JICHANG2}"
+    interval: 3600
+    proxy: DIRECT
+    header:
+      User-Agent:
+        - "clash.meta"
+    override:
+      down: "500 Mbps"
+      up: "50 Mbps"
+    health-check:
+      enable: true
+      interval: 300
+      lazy: true
+      url: https://cp.cloudflare.com/
+
+  JMS:
+    type: http
+    url: "${SUB_JMS}"
+    interval: 3600
+    proxy: DIRECT
+    override:
+      udp: true
+    health-check:
+      enable: true
+      interval: 300
+      lazy: true
+      url: https://cp.cloudflare.com/
+
+  自建:
+    type: http
+    url: "${SUB_ZIJIAN}"
+    interval: 3600
+    proxy: DIRECT
+    override:
+      udp: true
+    health-check:
+      enable: true
+      interval: 300
+      lazy: true
+      url: https://cp.cloudflare.com/
+
+rules:
+  # 私网/本地最优先
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
+  # DNS
+  - DST-PORT,53,dns-out
+  # - DST-PORT,853,dns-out
+  # SSH 直连
+  - AND,((DST-PORT,22),(NETWORK,TCP)),DIRECT
+  # OVPN（始终直连，需早于 QUIC 拦截）
+  - IP-CIDR,${EXTRA_DIRECT_IP},DIRECT
+  - DOMAIN-SUFFIX,${EXTRA_DIRECT_DOMAIN},DIRECT # OVPN domain
+  - AND,((DST-PORT,6657),(NETWORK,UDP)),DIRECT # OVPN ps.${EXTRA_DIRECT_DOMAIN}
+  # 全面拦截 QUIC，强制 TCP
+  - AND,((DST-PORT,443),(NETWORK,UDP)),REJECT
+  # Telegram 语音/通话 UDP（置于高位 UDP 直连之前，避免直连海外丢包/限速）
+  - AND,((NETWORK,UDP),(IP-ASN,62014,no-resolve)),📱TG-DC5-亚太
+  - AND,((NETWORK,UDP),(IP-ASN,44907,no-resolve)),📱TG-DC5-亚太
+  - AND,((NETWORK,UDP),(IP-ASN,62041,no-resolve)),📱TG-DC2-欧洲
+  - AND,((NETWORK,UDP),(IP-ASN,211157,no-resolve)),📱TG-DC2-欧洲
+  - AND,((NETWORK,UDP),(IP-ASN,59930,no-resolve)),📱TG-DC1-美洲
+  - AND,((NETWORK,UDP),(GEOIP,TELEGRAM,no-resolve)),📱TG-DC5-亚太
+  - AND,((SRC-PORT,1025-65535),(NETWORK,UDP)),DIRECT # Global high-source UDP direct (UDP/443 rejected first)
+  # 特定域名/IP
+  # Google Play 商店与 APK 下载 CDN（必须在 GEOSITE,cn 之前，避免走国内直连卡「等待中」）
+  - DOMAIN-SUFFIX,play.googleapis.com,🛍️Google Play
+  - DOMAIN-SUFFIX,play-fe.googleapis.com,🛍️Google Play
+  - DOMAIN-SUFFIX,play-lh.googleusercontent.com,🛍️Google Play
+  - DOMAIN-SUFFIX,android.clients.google.com,🛍️Google Play
+  - DOMAIN-SUFFIX,dl.google.com,🛍️Google Play
+  - DOMAIN-SUFFIX,gvt1.com,🛍️Google Play
+  - DOMAIN-SUFFIX,gvt2.com,🛍️Google Play
+  - DOMAIN-SUFFIX,gvt3.com,🛍️Google Play
+  - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,🛍️Google Play
+  - DOMAIN-SUFFIX,services.googleapis.cn,🛍️Google Play
+  - DOMAIN-SUFFIX,googleapis.cn,🛍️Google Play
+  - DOMAIN-SUFFIX,yt3.ggpht.com,⚡高速下载聚合
+  - DOMAIN-SUFFIX,ggpht.com,🛍️Google Play
+  - DOMAIN-SUFFIX,fonts.googleapis.com,❗选择节点
+  - DOMAIN-SUFFIX,gstatic.com,❗选择节点
+  - DOMAIN-SUFFIX,steamcontent.com,DIRECT
+  - IP-CIDR,${EXTRA_PROXY_IP},❗选择节点
+  - DOMAIN-SUFFIX,applovin.com,❗选择节点
+  - DOMAIN-SUFFIX,amplitude.com,❗选择节点
+  #- IP-CIDR,223.5.5.5/32,DIRECT
+  # - IP-CIDR,119.29.29.29/32,DIRECT
+  # 广告拦截
+  - GEOSITE,category-ads-all,广告拦截
+  - RULE-SET,anti-ad,广告拦截
+  # Bing 始终走 bing 策略组（必须在 GEOIP,CN 之前）
+  - GEOSITE,bing,bing
+  - GEOSITE,category-ai-!cn,💬 AI 服务
+  # 开发/大流量/流媒体走稳定高速组（url-test 自动择优，避开波动节点）
+  - GEOSITE,github,⚡高速下载聚合
+  - GEOSITE,youtube,⚡高速下载聚合
+  - DOMAIN-SUFFIX,docker.io,⚡高速下载聚合
+  - DOMAIN-SUFFIX,docker.com,⚡高速下载聚合
+  - DOMAIN-SUFFIX,npmjs.org,⚡高速下载聚合
+  - DOMAIN-SUFFIX,pypi.org,⚡高速下载聚合
+  - DOMAIN-SUFFIX,huggingface.co,⚡高速下载聚合
+  - DOMAIN-SUFFIX,hf.co,⚡高速下载聚合
+  # Fake-IP 模式下确保 Telegram 域名精准命中对应主干网组
+  - DOMAIN-SUFFIX,api.telegram.org,📱TG-DC2-欧洲
+  - DOMAIN-SUFFIX,telegram.org,📱TG-DC5-亚太
+  - DOMAIN-SUFFIX,t.me,📱TG-DC5-亚太
+  # CN 流量直连
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+
+  # Telegram AS 精确路由（按 AS 号匹配）
+  # - IP-ASN,62041,📱Telegram-AS62041-欧洲 # Telegram 荷兰/欧洲主干
+  # - IP-ASN,62014,📱Telegram-AS62014-亚太 # Telegram 新加坡/亚太网络
+  # - IP-ASN,59930,📱Telegram-AS59930-美洲 # Telegram 美国/美洲网络
+  # - IP-ASN,44907,📱Telegram-AS44907-南亚 # Telegram 印度/CDN网络
+  # - IP-ASN,211157,📱Telegram-AS211157-北欧 # Telegram 芬兰/欧洲网络
+
+  # Telegram 主干网按 AS 精确分流（最稳最快 + 自动故障转移）
+  - IP-ASN,62014,📱TG-DC5-亚太 # Telegram DC5 新加坡/亚太
+  - IP-ASN,44907,📱TG-DC5-亚太 # Telegram 南亚/亚太
+  - IP-ASN,62041,📱TG-DC2-欧洲 # Telegram DC2/DC4 欧洲/Bot API
+  - IP-ASN,211157,📱TG-DC2-欧洲 # Telegram 北欧
+  - IP-ASN,59930,📱TG-DC1-美洲 # Telegram DC1/DC3 美洲
+  # 备用 Telegram 规则（ASN未匹配时）
+  - GEOIP,TELEGRAM,📱TG-DC5-亚太
+
+  # 高位 UDP 直连（Tailscale/P2P）
+  - AND,((DST-PORT,8000-65535),(NETWORK,UDP)),DIRECT
+  # Keep randomized Tailscale and other non-privileged UDP direct.
+  - NETWORK,UDP,UDP
+  - MATCH,❗选择节点
