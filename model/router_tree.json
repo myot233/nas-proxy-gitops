@@ -1,0 +1,231 @@
+{
+  "trained_at": "2026-12-09T17:14:26.955442+00:00",
+  "algorithm": "CART (Gini Impurity)",
+  "features": [
+    "is_cn",
+    "is_bulk",
+    "is_ai_geo",
+    "is_jp_origin",
+    "is_sg_realtime",
+    "is_high_risk",
+    "is_dev_interactive"
+  ],
+  "accuracy": 0.8421,
+  "tree": {
+    "feature": "is_bulk",
+    "threshold": 0.5,
+    "samples": 19,
+    "gini": 0.8199,
+    "if_false": {
+      "feature": "is_ai_geo",
+      "threshold": 0.5,
+      "samples": 13,
+      "gini": 0.7929,
+      "if_false": {
+        "feature": "is_cn",
+        "threshold": 0.5,
+        "samples": 9,
+        "gini": 0.716,
+        "if_false": {
+          "feature": "is_sg_realtime",
+          "threshold": 0.5,
+          "samples": 7,
+          "gini": 0.6122,
+          "if_false": {
+            "feature": "is_high_risk",
+            "threshold": 0.5,
+            "samples": 5,
+            "gini": 0.32,
+            "if_false": {
+              "leaf": "🤖AI自动",
+              "samples": 2,
+              "gini": 0.5
+            },
+            "if_true": {
+              "leaf": "🤖oixCloud自动",
+              "samples": 3,
+              "gini": 0.0
+            }
+          },
+          "if_true": {
+            "leaf": "📈低延迟实时WS",
+            "samples": 2,
+            "gini": 0.5
+          }
+        },
+        "if_true": {
+          "leaf": "DIRECT",
+          "samples": 2,
+          "gini": 0.0
+        }
+      },
+      "if_true": {
+        "feature": "is_jp_origin",
+        "threshold": 0.5,
+        "samples": 4,
+        "gini": 0.375,
+        "if_false": {
+          "leaf": "🍄MoguChat-JP",
+          "samples": 3,
+          "gini": 0.4444
+        },
+        "if_true": {
+          "leaf": "🍄MoguChat-JP",
+          "samples": 1,
+          "gini": 0.0
+        }
+      }
+    },
+    "if_true": {
+      "feature": "is_cn",
+      "threshold": 0.5,
+      "samples": 6,
+      "gini": 0.2778,
+      "if_false": {
+        "leaf": "🌊大流量0.1x",
+        "samples": 5,
+        "gini": 0.0
+      },
+      "if_true": {
+        "leaf": "DIRECT",
+        "samples": 1,
+        "gini": 0.0
+      }
+    }
+  },
+  "site_decisions": [
+    {
+      "site": "Baidu",
+      "domain": "www.baidu.com",
+      "optimal_group": "DIRECT",
+      "avg_ms": 12.0,
+      "score": 12.0
+    },
+    {
+      "site": "Bilibili",
+      "domain": "www.bilibili.com",
+      "optimal_group": "DIRECT",
+      "avg_ms": 30.5,
+      "score": 34.2
+    },
+    {
+      "site": "Apple Push (APNs)",
+      "domain": "push.apple.com",
+      "optimal_group": "DIRECT",
+      "avg_ms": 7.0,
+      "score": 7.0
+    },
+    {
+      "site": "YouTube",
+      "domain": "youtube.com",
+      "optimal_group": "🌊大流量0.1x",
+      "avg_ms": 161.0,
+      "score": 201.0
+    },
+    {
+      "site": "Google Play CDN",
+      "domain": "gvt1.com",
+      "optimal_group": "🌊大流量0.1x",
+      "avg_ms": 295.5,
+      "score": 348.2
+    },
+    {
+      "site": "GitHub Releases",
+      "domain": "objects.githubusercontent.com",
+      "optimal_group": "🌊大流量0.1x",
+      "avg_ms": 334.0,
+      "score": 380.0
+    },
+    {
+      "site": "Docker Hub",
+      "domain": "docker.io",
+      "optimal_group": "🌊大流量0.1x",
+      "avg_ms": 193.0,
+      "score": 233.0
+    },
+    {
+      "site": "HuggingFace",
+      "domain": "huggingface.co",
+      "optimal_group": "🌊大流量0.1x",
+      "avg_ms": 132.5,
+      "score": 173.2
+    },
+    {
+      "site": "ChatGPT",
+      "domain": "chatgpt.com",
+      "optimal_group": "🍄MoguChat-JP",
+      "avg_ms": 200.0,
+      "score": 225.5
+    },
+    {
+      "site": "OpenAI API",
+      "domain": "api.openai.com",
+      "optimal_group": "🍄MoguChat-JP",
+      "avg_ms": 92.0,
+      "score": 107.0
+    },
+    {
+      "site": "Gemini API",
+      "domain": "generativelanguage.googleapis.com",
+      "optimal_group": "🤖AI自动",
+      "avg_ms": 84.0,
+      "score": 108.0
+    },
+    {
+      "site": "MoguChat",
+      "domain": "api.moguchat.ai",
+      "optimal_group": "🍄MoguChat-JP",
+      "avg_ms": 98.5,
+      "score": 114.2
+    },
+    {
+      "site": "OpenMarket WS",
+      "domain": "openmarket.xyz",
+      "optimal_group": "📈低延迟实时WS",
+      "avg_ms": 78.0,
+      "score": 126.0
+    },
+    {
+      "site": "Telegram DC5",
+      "domain": "91.108.56.181",
+      "optimal_group": "📱TG-DC5-亚太",
+      "avg_ms": 72.5,
+      "score": 119.8
+    },
+    {
+      "site": "Google",
+      "domain": "www.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "avg_ms": 61.5,
+      "score": 78.8
+    },
+    {
+      "site": "Play Console",
+      "domain": "play.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "avg_ms": 1099.5,
+      "score": 1118.2
+    },
+    {
+      "site": "OKX",
+      "domain": "www.okx.com",
+      "optimal_group": "🤖oixCloud自动",
+      "avg_ms": 120.0,
+      "score": 177.0
+    },
+    {
+      "site": "GitHub Web",
+      "domain": "github.com",
+      "optimal_group": "🤖AI自动",
+      "avg_ms": 79.5,
+      "score": 96.8
+    },
+    {
+      "site": "Figma",
+      "domain": "www.figma.com",
+      "optimal_group": "🤖oixCloud自动",
+      "avg_ms": 62.0,
+      "score": 77.0
+    }
+  ]
+}
