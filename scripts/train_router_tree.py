@@ -25,13 +25,15 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
+import math
 import os
 import re
+import statistics
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 # 7 orthogonal capability x region routing tiers.
@@ -47,20 +49,46 @@ GROUP_META = {
 }
 
 FEATURE_NAMES = [
+    # 1. Domain semantic & policy flags (5)
     "is_cn",
     "is_bulk",
     "is_ai_geo",
     "is_high_risk",
     "is_realtime",
+    # 2. Multi-round median RTT across tiers (6)
     "direct_rtt_ms",
     "tw_rtt_ms",
     "jp_rtt_ms",
     "sg_rtt_ms",
     "us01x_rtt_ms",
     "jp01x_rtt_ms",
+    # 3. Relative latency margins & scale-invariant ratios (9)
     "jp_minus_sg_ms",
     "jp01x_minus_us01x_ms",
+    "tw_minus_sg_ms",
+    "tw_minus_jp_ms",
+    "jp01x_minus_tw_ms",
+    "jp01x_minus_sg_ms",
+    "best_overseas_rtt_ms",
+    "bulk_cost_saving_ratio",
+    "direct_speedup_ratio",
+    # 4. Multi-round stability: jitter & failure rates (8)
+    "tw_jitter_ms",
+    "jp_jitter_ms",
+    "sg_jitter_ms",
+    "us01x_jitter_ms",
+    "jp01x_jitter_ms",
+    "us01x_fail_rate",
+    "jp01x_fail_rate",
+    "max_overseas_fail_rate",
+    # 5. Live traffic intensity & temporal peak-hour context (4)
+    "log_traffic_kb",
+    "conn_count",
+    "is_peak_hour",
+    "hour_of_day",
 ]
+
+CST = timezone(timedelta(hours=8))
 
 # Full-scale real-world corpus (142 domains across all traffic classes)
 CORPUS: list[tuple[str, str, list[int]]] = [
@@ -240,30 +268,38 @@ def ingest_live_domains(
     except Exception:
         return extras, stats
 
-    counts: Counter[str] = Counter()
-    byte_totals: Counter[str] = Counter()
+    all_counts: Counter[str] = Counter()
+    all_bytes: Counter[str] = Counter()
+    new_counts: Counter[str] = Counter()
     rule_map: dict[str, str] = {}
     for c in conns:
         m = c.get("metadata", {})
         h = (m.get("host") or "").strip().lower()
-        if not h or h in existing or ":" in h or re.match(r"^\d+\.\d+\.\d+\.\d+$", h):
+        if not h or ":" in h or re.match(r"^\d+\.\d+\.\d+\.\d+$", h):
             continue
         if any(h.endswith(sfx) for sfx in PRIVATE_SUFFIXES):
             continue
-        if str(m.get("destinationPort")) != "443":
+        total_b = int(c.get("download", 0)) + int(c.get("upload", 0))
+        all_counts[h] += 1
+        all_bytes[h] += total_b
+        if h in existing or str(m.get("destinationPort")) != "443":
             continue
-        counts[h] += 1
-        byte_totals[h] += int(c.get("download", 0)) + int(c.get("upload", 0))
+        new_counts[h] += 1
         rule_map[h] = f"{c.get('rule')}({c.get('rulePayload')})"
 
-    for h, cnt in counts.most_common(max_extra):
+    for h in all_counts:
+        stats[h] = {"conns": all_counts[h], "bytes": all_bytes[h]}
+
+    for h, cnt in new_counts.most_common(max_extra):
         r = rule_map.get(h, "")
         is_cn = 1 if ("GeoSite(cn)" in r or "GeoIP(cn)" in r or h.endswith(".cn")) else 0
         is_ai = 1 if ("category-ai" in r or h.endswith(".ai")) else 0
-        is_bulk = 1 if any(k in h for k in ("cdn", "video", "media", "static", "img", "dl.")) else 0
+        is_bulk = 1 if (
+            any(k in h for k in ("cdn", "video", "media", "static", "img", "dl."))
+            or all_bytes[h] >= 10 * 1024 * 1024
+        ) else 0
         is_rt = 1 if any(k in h for k in ("ws.", "wss.", "push.", "chat", "signal")) else 0
         extras.append((h, f"https://{h}/", [is_cn, is_bulk, is_ai, 0, is_rt]))
-        stats[h] = {"conns": cnt, "bytes": byte_totals[h]}
     return extras, stats
 
 
@@ -284,7 +320,32 @@ def probe_one(base: str, secret: str, group: str, url: str, live_groups: set[str
         return 9999.0
 
 
-def pick_optimal_group(domain: str, flags: list[int], rtts: dict[str, float]) -> tuple[str, float]:
+def probe_multi_round(
+    base: str, secret: str, group: str, url: str, live_groups: set[str], rounds: int = 2
+) -> tuple[float, float, float]:
+    """Run `rounds` probes and return (median_rtt_ms, jitter_ms, fail_rate)."""
+    samples = [probe_one(base, secret, group, url, live_groups) for _ in range(max(1, rounds))]
+    valid = [s for s in samples if s < 9000.0]
+    fail_rate = (len(samples) - len(valid)) / len(samples)
+    if not valid:
+        return 9999.0, 999.0, 1.0
+    med_rtt = float(statistics.median(valid))
+    if len(valid) >= 2:
+        jitter = float(max(valid) - min(valid))
+    elif fail_rate > 0:
+        jitter = 500.0
+    else:
+        jitter = 0.0
+    return med_rtt, jitter, fail_rate
+
+
+def pick_optimal_group(
+    domain: str,
+    flags: list[int],
+    rtts: dict[str, float],
+    jitters: dict[str, float],
+    fail_rates: dict[str, float],
+) -> tuple[str, float]:
     is_cn, is_bulk, is_ai_geo, is_high_risk, is_rt = flags
     best_g, best_sc = "🤖oixCloud自动", 1e18
 
@@ -305,13 +366,19 @@ def pick_optimal_group(domain: str, flags: list[int], rtts: dict[str, float]) ->
         if not is_rt and meta["quota_cost"] >= 3.0:
             continue
 
+        jitter_pen = jitters.get(g, 0.0) * 1.5
+        fail_pen = fail_rates.get(g, 0.0) * 2000.0
         quota_pen = meta["quota_cost"] * (500.0 if is_bulk else 18.0)
-        sc = rtt + quota_pen
+        sc = rtt + jitter_pen + fail_pen + quota_pen
         if sc < best_sc:
             best_sc, best_g = sc, g
 
     if best_sc >= 1e17:
-        valid = [(rtt, g) for g, rtt in rtts.items() if rtt < 9000 and (is_cn or g != "DIRECT") and GROUP_META[g]["quota_cost"] <= 1.0]
+        valid = [
+            (rtt + jitters.get(g, 0.0) * 1.5 + fail_rates.get(g, 0.0) * 2000.0, g)
+            for g, rtt in rtts.items()
+            if rtt < 9000 and (is_cn or g != "DIRECT") and GROUP_META[g]["quota_cost"] <= 1.0
+        ]
         if valid:
             best_sc, best_g = min(valid)
         else:
@@ -464,10 +531,11 @@ def format_tree(node: Node, indent: str = "") -> str:
             + f"{indent}else ({fn} == 0):\n"
             + format_tree(node.left, indent + "  ")
         )
+    fmt = f"{t:.2f}" if (fn.endswith("_ratio") or fn.endswith("_rate") or fn.startswith("log_")) else f"{t:.1f}"
     return (
-        f"{indent}if {fn} <= {t:.1f}:\n"
+        f"{indent}if {fn} <= {fmt}:\n"
         + format_tree(node.left, indent + "  ")
-        + f"{indent}else ({fn} > {t:.1f}):\n"
+        + f"{indent}else ({fn} > {fmt}):\n"
         + format_tree(node.right, indent + "  ")
     )
 
@@ -548,8 +616,10 @@ def apply_rules_to_template(
 
 def main():
     parser = argparse.ArgumentParser(description="Full-scale CART Decision Tree Router Optimizer")
-    parser.add_argument("--controller", default=os.environ.get("MIHOMO_CONTROLLER", "http://192.168.31.2:9090"))
+    parser.add_argument("--controller", default=os.environ.get("MIHOMO_CONTROLLER", "http://127.0.0.1:9090"))
     parser.add_argument("--secret", default=os.environ.get("MIHOMO_SECRET", ""))
+    parser.add_argument("--rounds", type=int, default=2, help="Probe rounds per (domain, tier) for jitter & fail_rate")
+    parser.add_argument("--workers", type=int, default=48, help="Concurrent probe worker threads")
     parser.add_argument("--include-live", action="store_true", help="Also ingest active public domains from /connections")
     parser.add_argument("--export", default="", help="Export trained model JSON path")
     parser.add_argument("--doc", default="", help="Auto-render Markdown report path")
@@ -570,33 +640,93 @@ def main():
         print(f"Dataset size: {len(items)} domains")
 
     probe_jobs = [(d, g, url) for d, url, _ in items for g in candidate_groups]
-    print(f"Running {len(probe_jobs)} live probes across {len(candidate_groups)} orthogonal tiers (32 workers)...")
+    total_probes = len(probe_jobs) * max(1, args.rounds)
+    print(
+        f"Running {total_probes} live probes ({len(probe_jobs)} pairs x {args.rounds} rounds) "
+        f"across {len(candidate_groups)} orthogonal tiers ({args.workers} workers)..."
+    )
 
     rtts_by_domain: dict[str, dict[str, float]] = defaultdict(dict)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=32) as ex:
+    jitters_by_domain: dict[str, dict[str, float]] = defaultdict(dict)
+    fails_by_domain: dict[str, dict[str, float]] = defaultdict(dict)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
         fut_map = {
-            ex.submit(probe_one, args.controller, args.secret, g, url, live_groups): (d, g)
+            ex.submit(probe_multi_round, args.controller, args.secret, g, url, live_groups, args.rounds): (d, g)
             for d, g, url in probe_jobs
         }
         for fut in concurrent.futures.as_completed(fut_map):
             d, g = fut_map[fut]
-            rtts_by_domain[d][g] = fut.result()
+            med_rtt, jitter, fail_rate = fut.result()
+            rtts_by_domain[d][g] = med_rtt
+            jitters_by_domain[d][g] = jitter
+            fails_by_domain[d][g] = fail_rate
+
+    now_cst = datetime.now(CST)
+    hour_of_day = float(now_cst.hour)
+    is_peak_hour = 1.0 if 19 <= now_cst.hour <= 23 else 0.0
 
     X, y, records = [], [], []
     for d, url, flags in items:
         rtts = rtts_by_domain[d]
-        opt_g, _ = pick_optimal_group(d, flags, rtts)
+        jitters = jitters_by_domain[d]
+        fails = fails_by_domain[d]
+        opt_g, _ = pick_optimal_group(d, flags, rtts, jitters, fails)
+
         direct_rtt = rtts.get("DIRECT", 9999.0)
         tw_rtt = rtts.get("🤖oixCloud自动", 9999.0)
         jp_rtt = rtts.get("🗾JP-高速", 9999.0)
         sg_rtt = rtts.get("🇸🇬SG-高速", 9999.0)
         us01x_rtt = rtts.get("🌊大流量0.1x", 9999.0)
         jp01x_rtt = rtts.get("🌊JP-0.1x大流量", 9999.0)
+
         jp_minus_sg = (jp_rtt - sg_rtt) if (jp_rtt < 9000 and sg_rtt < 9000) else 0.0
         jp01x_minus_us01x = (jp01x_rtt - us01x_rtt) if (jp01x_rtt < 9000 and us01x_rtt < 9000) else 0.0
+        tw_minus_sg = (tw_rtt - sg_rtt) if (tw_rtt < 9000 and sg_rtt < 9000) else 0.0
+        tw_minus_jp = (tw_rtt - jp_rtt) if (tw_rtt < 9000 and jp_rtt < 9000) else 0.0
+        jp01x_minus_tw = (jp01x_rtt - tw_rtt) if (jp01x_rtt < 9000 and tw_rtt < 9000) else 0.0
+        jp01x_minus_sg = (jp01x_rtt - sg_rtt) if (jp01x_rtt < 9000 and sg_rtt < 9000) else 0.0
+
+        overseas_valid = [v for v in (tw_rtt, jp_rtt, sg_rtt, us01x_rtt, jp01x_rtt) if v < 9000]
+        best_overseas_rtt = min(overseas_valid) if overseas_valid else 9999.0
+
+        bulk_valid = [v for v in (us01x_rtt, jp01x_rtt) if v < 9000]
+        best_bulk_rtt = min(bulk_valid) if bulk_valid else 9999.0
+        bulk_cost_saving_ratio = (
+            min(10.0, best_bulk_rtt / max(1.0, best_overseas_rtt))
+            if (best_bulk_rtt < 9000 and best_overseas_rtt < 9000)
+            else 10.0
+        )
+        direct_speedup_ratio = (
+            min(10.0, direct_rtt / max(1.0, best_overseas_rtt))
+            if (direct_rtt < 9000 and best_overseas_rtt < 9000)
+            else 10.0
+        )
+
+        tw_jitter = jitters.get("🤖oixCloud自动", 999.0)
+        jp_jitter = jitters.get("🗾JP-高速", 999.0)
+        sg_jitter = jitters.get("🇸🇬SG-高速", 999.0)
+        us01x_jitter = jitters.get("🌊大流量0.1x", 999.0)
+        jp01x_jitter = jitters.get("🌊JP-0.1x大流量", 999.0)
+
+        us01x_fail = fails.get("🌊大流量0.1x", 1.0)
+        jp01x_fail = fails.get("🌊JP-0.1x大流量", 1.0)
+        max_overseas_fail = max(
+            fails.get(g, 1.0)
+            for g in ("🤖oixCloud自动", "🗾JP-高速", "🇸🇬SG-高速", "🌊大流量0.1x", "🌊JP-0.1x大流量")
+        )
+
+        st = live_stats.get(d, {"conns": 0, "bytes": 0})
+        log_traffic_kb = math.log10(1.0 + st["bytes"] / 1024.0)
+        conn_count = float(st["conns"])
 
         feat = [float(v) for v in flags] + [
-            direct_rtt, tw_rtt, jp_rtt, sg_rtt, us01x_rtt, jp01x_rtt, jp_minus_sg, jp01x_minus_us01x
+            direct_rtt, tw_rtt, jp_rtt, sg_rtt, us01x_rtt, jp01x_rtt,
+            jp_minus_sg, jp01x_minus_us01x, tw_minus_sg, tw_minus_jp,
+            jp01x_minus_tw, jp01x_minus_sg,
+            best_overseas_rtt, bulk_cost_saving_ratio, direct_speedup_ratio,
+            tw_jitter, jp_jitter, sg_jitter, us01x_jitter, jp01x_jitter,
+            us01x_fail, jp01x_fail, max_overseas_fail,
+            log_traffic_kb, conn_count, is_peak_hour, hour_of_day,
         ]
         X.append(feat)
         y.append(opt_g)
@@ -604,7 +734,10 @@ def main():
             "domain": d,
             "optimal_group": opt_g,
             "optimal_rtt_ms": round(rtts.get(opt_g, 9999.0), 1),
+            "optimal_jitter_ms": round(jitters.get(opt_g, 999.0), 1),
+            "optimal_fail_rate": round(fails.get(opt_g, 1.0), 2),
             "rtts": {g: round(v, 1) for g, v in rtts.items() if v < 9000},
+            "jitters": {g: round(v, 1) for g, v in jitters.items() if v < 900},
         })
 
     tree = fit_cart(X, y, max_depth=7, min_samples_leaf=2)
@@ -615,7 +748,10 @@ def main():
     imps = feature_importances(tree)
     tree_text = format_tree(tree)
 
-    print(f"\n=== EVALUATION ({len(y)} domains, {len(probe_jobs)} live probes, 7 orthogonal tiers) ===")
+    print(
+        f"\n=== EVALUATION ({len(y)} domains, {total_probes} live probes, "
+        f"{len(FEATURE_NAMES)} features, 7 orthogonal tiers) ==="
+    )
     print(f"  Train Accuracy:   {train_acc*100:.1f}%")
     print(f"  5-Fold CV Acc:    {cv_acc*100:.1f}%")
     print("  Class Distribution & CV F1:")
@@ -630,9 +766,11 @@ def main():
         os.makedirs(os.path.dirname(args.export) or ".", exist_ok=True)
         payload = {
             "trained_at": now_iso,
-            "algorithm": "CART (Gini Impurity, 7 orthogonal capability x region tiers)",
+            "algorithm": "CART (Gini Impurity, 7 orthogonal capability x region tiers, stability-aware)",
             "sample_count": len(y),
-            "total_probes": len(probe_jobs),
+            "probe_rounds": args.rounds,
+            "total_probes": total_probes,
+            "feature_count": len(FEATURE_NAMES),
             "features": FEATURE_NAMES,
             "train_accuracy": round(train_acc, 4),
             "cv5_accuracy": round(cv_acc, 4),
@@ -648,11 +786,23 @@ def main():
     if args.doc:
         os.makedirs(os.path.dirname(args.doc) or ".", exist_ok=True)
         lines = [
-            "# Full-Scale CART Decision Tree Router Model (7 Orthogonal Tiers)",
+            f"# Full-Scale CART Decision Tree Router Model (7 Orthogonal Tiers, {len(FEATURE_NAMES)} Features)",
             "",
-            f"- **Last Trained (UTC)**: `{now_iso}`",
-            f"- **Dataset Size**: **{len(y)} domains** × {len(candidate_groups)} tiers = **{len(probe_jobs)} live probes**",
+            f"- **Last Trained (UTC)**: `{now_iso}` (CST hour `{int(hour_of_day):02d}:00`, peak=`{int(is_peak_hour)}`)",
+            f"- **Dataset Size**: **{len(y)} domains** × {len(candidate_groups)} tiers × {args.rounds} rounds = **{total_probes} live probes**",
+            f"- **Feature Space**: **{len(FEATURE_NAMES)} features** (semantic flags, multi-round median RTT, relative margins/ratios, jitter & fail rate, live traffic intensity, peak-hour context)",
+            f"- **Oracle Cost Function**: `score = median_rtt_ms + 1.5 * jitter_ms + 2000 * fail_rate + quota_cost * (500 if bulk else 18)`",
             f"- **Training Accuracy**: **{train_acc*100:.1f}%** | **5-Fold Stratified CV Accuracy**: **{cv_acc*100:.1f}%**",
+            "",
+            f"## Feature Groups ({len(FEATURE_NAMES)} Total)",
+            "",
+            "| Category | Count | Features |",
+            "|---|---:|---|",
+            "| Semantic & Policy Flags | 5 | `is_cn`, `is_bulk`, `is_ai_geo`, `is_high_risk`, `is_realtime` |",
+            "| Multi-Round Median RTT | 6 | `direct_rtt_ms`, `tw_rtt_ms`, `jp_rtt_ms`, `sg_rtt_ms`, `us01x_rtt_ms`, `jp01x_rtt_ms` |",
+            "| Margins & Speedup Ratios | 9 | `jp_minus_sg_ms`, `jp01x_minus_us01x_ms`, `tw_minus_sg_ms`, `tw_minus_jp_ms`, `jp01x_minus_tw_ms`, `jp01x_minus_sg_ms`, `best_overseas_rtt_ms`, `bulk_cost_saving_ratio`, `direct_speedup_ratio` |",
+            "| Stability (Jitter & Fail Rate) | 8 | `tw_jitter_ms`, `jp_jitter_ms`, `sg_jitter_ms`, `us01x_jitter_ms`, `jp01x_jitter_ms`, `us01x_fail_rate`, `jp01x_fail_rate`, `max_overseas_fail_rate` |",
+            "| Live Traffic & Peak-Hour | 4 | `log_traffic_kb`, `conn_count`, `is_peak_hour`, `hour_of_day` |",
             "",
             "## Per-Class 5-Fold Cross-Validation Metrics",
             "",
