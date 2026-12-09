@@ -62,6 +62,7 @@ dns:
     - "+.local"
     - "+.ts.net"
     - "+.${EXTRA_DIRECT_DOMAIN}"
+    - "+.push.apple.com"
     - "time.*.com"
     - "time.*.gov"
     - "time.*.edu.cn"
@@ -182,6 +183,16 @@ proxy-groups:
       - 自建
       - oixCloud
     filter: "AWS新加坡0[234]|AWS日本0[14]|自建-jp年付$|United States \\(Misaka\\) 1|Taiwan \\(CHT\\) 2"
+
+  - name: "📈低延迟实时WS"
+    type: fallback
+    hidden: false
+    use:
+      - 自建
+      - oixCloud
+    filter: "较少流量-自建新加坡-ipv6|较少流量-自建新加坡2-ipv6|自建-jp年付$|Taiwan \\(CHT\\) 2"
+    url: https://openmarket.xyz/
+    interval: 180
 
   - name: "🤖AI自动"
     type: url-test
@@ -483,6 +494,7 @@ rules:
   - DOMAIN-SUFFIX,ggpht.com,🛍️Google Play
   - DOMAIN-SUFFIX,fonts.googleapis.com,❗选择节点
   - DOMAIN-SUFFIX,gstatic.com,❗选择节点
+  - DOMAIN-SUFFIX,push.apple.com,DIRECT # APNs 推送直连（实测 59ms，避免切节点丢推送）
   - DOMAIN-SUFFIX,steamcontent.com,DIRECT
   - IP-CIDR,${EXTRA_PROXY_IP},❗选择节点
   - DOMAIN-SUFFIX,applovin.com,❗选择节点
@@ -495,9 +507,13 @@ rules:
   # Bing 始终走 bing 策略组（必须在 GEOIP,CN 之前）
   - GEOSITE,bing,bing
   - GEOSITE,category-ai-!cn,💬 AI 服务
+  - DOMAIN-SUFFIX,moguchat.ai,💬 AI 服务
+  # 低延迟实时 WebSocket 行情（新加坡 ap-sin 机房，实测 201ms -> 112ms）
+  - DOMAIN-SUFFIX,openmarket.xyz,📈低延迟实时WS
   # 开发/大流量/流媒体走稳定高速组（url-test 自动择优，避开波动节点）
   - GEOSITE,github,⚡高速下载聚合
   - GEOSITE,youtube,⚡高速下载聚合
+  - DOMAIN-SUFFIX,figma.com,⚡高速下载聚合
   - DOMAIN-SUFFIX,docker.io,⚡高速下载聚合
   - DOMAIN-SUFFIX,docker.com,⚡高速下载聚合
   - DOMAIN-SUFFIX,npmjs.org,⚡高速下载聚合
