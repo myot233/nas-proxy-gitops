@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os, shutil, string, subprocess, sys, tempfile, time, urllib.request
+import os, re, shutil, subprocess, sys, tempfile, time, urllib.request
 
 STAGE_DIR = sys.argv[1] if len(sys.argv) > 1 else "/tmp/proxy-gitops-stage"
 ENV_FILE = "/etc/mihomo/.env"
@@ -58,7 +58,15 @@ def main():
 
     env = load_env(ENV_FILE)
     with open(tmpl_path, "r", encoding="utf-8") as f:
-        rendered = string.Template(f.read()).substitute(env)
+        tmpl = f.read()
+
+    def repl(m):
+        k = m.group(1)
+        if k not in env:
+            raise KeyError(f"Missing env var in {ENV_FILE}: {k}")
+        return env[k]
+
+    rendered = re.sub(r"\$\{([A-Z0-9_]+)\}", repl, tmpl)
 
     # Gate 1: Validate rendered config before touching live file
     with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False, encoding="utf-8") as tf:

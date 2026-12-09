@@ -45,7 +45,7 @@ jobs:
               else:
                   dummy[k] = "dummy-value"
 
-          rendered = string.Template(tmpl).substitute(dummy)
+          rendered = re.sub(r"\$\{([A-Z0-9_]+)\}", lambda m: dummy[m.group(1)], tmpl)
           parsed = yaml.safe_load(rendered)
           assert isinstance(parsed, dict), "Rendered YAML is not a mapping"
           for required in ("dns", "proxy-groups", "proxy-providers", "rules"):
