@@ -194,6 +194,18 @@ proxy-groups:
     url: https://openmarket.xyz/
     interval: 180
 
+  - name: "🍄MoguChat-JP"
+    type: url-test
+    hidden: false
+    use:
+      - 机场2
+      - 自建
+    filter: "AWS日本0[1239]|自建-jp年付$"
+    url: https://api.moguchat.ai/
+    interval: 120
+    tolerance: 20
+    max-failed-times: 2
+
   - name: "🤖AI自动"
     type: url-test
     hidden: false
@@ -507,7 +519,8 @@ rules:
   # Bing 始终走 bing 策略组（必须在 GEOIP,CN 之前）
   - GEOSITE,bing,bing
   - GEOSITE,category-ai-!cn,💬 AI 服务
-  - DOMAIN-SUFFIX,moguchat.ai,💬 AI 服务
+  # MoguChat 锁定东京 NRT 最近节点（HTTP ~98-104ms，网络 RTT ~50ms 物理极限）
+  - DOMAIN-SUFFIX,moguchat.ai,🍄MoguChat-JP
   # 低延迟实时 WebSocket 行情（新加坡 ap-sin 机房，实测 201ms -> 112ms）
   - DOMAIN-SUFFIX,openmarket.xyz,📈低延迟实时WS
   # 开发/大流量/流媒体走稳定高速组（url-test 自动择优，避开波动节点）
