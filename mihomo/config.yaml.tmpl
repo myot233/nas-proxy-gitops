@@ -162,8 +162,9 @@ proxy-groups:
     type: url-test
     hidden: false
     use:
+      - iKuuu
       - 机场2
-    filter: "AWS日本0[14]|AWS新加坡0[1-4]"
+    filter: "日本Y0[1-4789] \\| IEPL|日本Y1[01] \\| IEPL|AWS日本0[14]|AWS新加坡0[1-4]"
     url: https://cp.cloudflare.com
     interval: 120
     tolerance: 30
@@ -216,8 +217,9 @@ proxy-groups:
     type: url-test
     hidden: false
     use:
+      - iKuuu
       - 机场2
-    filter: "日本东京0[2345]-0\\.1倍"
+    filter: "日本Y0[56].*x0\\.01|日本东京0[2345]-0\\.1倍"
     url: https://www.youtube.com/generate_204
     interval: 120
     tolerance: 30
@@ -227,8 +229,9 @@ proxy-groups:
     type: url-test
     hidden: false
     use:
+      - iKuuu
       - 机场2
-    filter: "AWS日本0[12349]"
+    filter: "日本Y0[1-4789] \\| IEPL|日本Y1[01] \\| IEPL|AWS日本0[12349]"
     url: https://api.openai.com/
     interval: 120
     tolerance: 25
@@ -282,9 +285,10 @@ proxy-groups:
     type: url-test
     hidden: false
     use:
+      - iKuuu
       - 机场2
       - 自建
-    filter: "AWS日本0[1239]|自建-jp年付$"
+    filter: "日本Y0[1-4789] \\| IEPL|日本Y1[01] \\| IEPL|AWS日本0[1239]|自建-jp年付$"
     url: https://api.moguchat.ai/
     interval: 120
     tolerance: 20
@@ -345,6 +349,12 @@ proxy-groups:
     tolerance: 40
     max-failed-times: 3
 
+  - name: "✈️iKuuu"
+    type: select
+    hidden: false
+    use:
+      - iKuuu
+
   - name: ❗选择节点
     type: select
     hidden: false
@@ -353,6 +363,7 @@ proxy-groups:
     proxies:
       - 🏠家宽专线落地
       - ✈️oixCloud
+      - ✈️iKuuu
       - 🌀Tailnet-WARP
       - ⚡高速下载聚合
       - 🤖自动选择所有
@@ -361,6 +372,7 @@ proxy-groups:
     type: url-test
     use:
       - oixCloud
+      - iKuuu
       - 机场2
       - JMS
       - 自建
@@ -508,6 +520,22 @@ proxy-providers:
       interval: 300
       lazy: true
       url: https://cp.cloudflare.com/
+  iKuuu:
+    type: http
+    url: "${SUB_IKUUU}"
+    interval: 3600
+    proxy: DIRECT
+    header:
+      User-Agent:
+        - "clash.meta"
+    override:
+      udp: true
+    health-check:
+      enable: true
+      interval: 300
+      lazy: true
+      url: https://cp.cloudflare.com/
+
   机场2:
     type: http
     url: "${SUB_JICHANG2}"
