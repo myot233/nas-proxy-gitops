@@ -9,7 +9,7 @@ set -euo pipefail
 REPO_DIR="${REPO_DIR:-/home/rainbit/nas-proxy-gitops}"
 ENV_FILE="/etc/mihomo/.env"
 
-if [[ -f "$ENV_FILE" ]]; then
+if [[ -z "${MIHOMO_SECRET:-}" && -r "$ENV_FILE" ]]; then
   MIHOMO_SECRET="$(grep -E '^MIHOMO_SECRET=' "$ENV_FILE" | cut -d= -f2-)"
   export MIHOMO_SECRET
 fi
