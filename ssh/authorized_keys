@@ -1,0 +1,5 @@
+# Managed by nas-proxy-gitops (.github/workflows/deploy.yml)
+# Any manual changes on NAS will be overwritten on next GitOps deploy.
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHhdDD5+5qqwSYjr7KjAK+FyojwdI07g/jZ7G/YsA+Zm id_ed25519
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ6fBsBUzMbXpVyPh+RlLz7I+/mtf3AS3Lxf8S7kFUXQ id_ed25519_myot
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICqCHSgbBTVzKGjyTyCkp9e354d0Ayab5I7tspnrWRSz github-actions-proxy-gitops

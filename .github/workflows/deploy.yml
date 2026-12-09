@@ -6,6 +6,7 @@ on:
     paths:
       - "mihomo/**"
       - "sysctl/**"
+      - "ssh/**"
       - ".github/workflows/deploy.yml"
   pull_request:
     branches: [main]
@@ -53,6 +54,18 @@ jobs:
           print(f"YAML syntax OK: {len(parsed['proxy-groups'])} groups, {len(parsed['proxy-providers'])} providers, {len(parsed['rules'])} rules")
           PY
 
+      - name: Validate SSH authorized_keys
+        run: |
+          python3 - <<'PY'
+          with open("ssh/authorized_keys", "r", encoding="utf-8") as f:
+              keys = [ln.strip() for ln in f if ln.strip() and not ln.strip().startswith("#")]
+          assert keys, "ssh/authorized_keys must not be empty"
+          for k in keys:
+              assert k.startswith(("ssh-ed25519 ", "ssh-rsa ", "ecdsa-sha2-")), f"Invalid SSH key line: {k[:40]}"
+          assert any("github-actions-proxy-gitops" in k for k in keys), "Must retain github-actions-proxy-gitops deploy key"
+          print(f"SSH authorized_keys OK: {len(keys)} allowed keys")
+          PY
+
   deploy:
     name: Deploy to NAS over Tailnet
     needs: validate
@@ -89,3 +102,13 @@ jobs:
           scp $SSH_OPTS mihomo/config.yaml.tmpl "$NAS_USER@$NAS_HOST:$STAGE/mihomo/config.yaml.tmpl"
           scp $SSH_OPTS sysctl/99-proxy-perf.conf "$NAS_USER@$NAS_HOST:$STAGE/sysctl/99-proxy-perf.conf"
           ssh $SSH_OPTS "$NAS_USER@$NAS_HOST" "sudo /usr/local/bin/proxy-reconcile $STAGE && rm -rf $STAGE"
+
+      - name: Sync SSH authorized_keys on NAS
+        env:
+          NAS_HOST: ${{ secrets.NAS_TAILSCALE_HOST }}
+          NAS_USER: ${{ secrets.NAS_SSH_USER }}
+        run: |
+          SSH_OPTS="-i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15"
+          ssh $SSH_OPTS "$NAS_USER@$NAS_HOST" "mkdir -p ~/.ssh && chmod 700 ~/.ssh"
+          scp $SSH_OPTS ssh/authorized_keys "$NAS_USER@$NAS_HOST:~/.ssh/authorized_keys.gitops"
+          ssh $SSH_OPTS "$NAS_USER@$NAS_HOST" "chmod 600 ~/.ssh/authorized_keys.gitops && mv -f ~/.ssh/authorized_keys.gitops ~/.ssh/authorized_keys"
