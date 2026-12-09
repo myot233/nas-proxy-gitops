@@ -127,6 +127,35 @@ dns:
 proxies:
   - name: "dns-out"
     type: dns
+  # warp2tailscale 节点（经 Tailnet P2P 直连，支持单连接按需切换 BBR / TCP Brutal，零机场流量消耗）
+  - name: "🚀WARP-LAX-Brutal"
+    type: socks5
+    server: ${WARP_LAX_IP}
+    port: 1080
+    username: speed
+    password: "300@2.5"
+    udp: true
+  - name: "🚀WARP-LAX-BBR"
+    type: socks5
+    server: ${WARP_LAX_IP}
+    port: 1080
+    username: speed
+    password: "bbr"
+    udp: true
+  - name: "🚀WARP-Tokyo-BBR"
+    type: socks5
+    server: ${WARP_TOKYO_IP}
+    port: 1080
+    username: speed
+    password: "bbr"
+    udp: true
+  - name: "🚀WARP-Tokyo-Brutal"
+    type: socks5
+    server: ${WARP_TOKYO_IP}
+    port: 1080
+    username: speed
+    password: "200@2.0"
+    udp: true
 
 proxy-groups:
   - name: "✈️专线中转"
@@ -178,11 +207,23 @@ proxy-groups:
     hidden: false
     proxies:
       - 🤖AI自动
+      - 🚀WARP-LAX-BBR
+      - 🚀WARP-LAX-Brutal
+      - 🚀WARP-Tokyo-BBR
     use:
       - 机场2
       - 自建
       - oixCloud
     filter: "AWS新加坡0[234]|AWS日本0[14]|自建-jp年付$|United States \\(Misaka\\) 1|Taiwan \\(CHT\\) 2"
+
+  - name: "🌀Tailnet-WARP"
+    type: select
+    hidden: false
+    proxies:
+      - 🚀WARP-LAX-Brutal
+      - 🚀WARP-LAX-BBR
+      - 🚀WARP-Tokyo-BBR
+      - 🚀WARP-Tokyo-Brutal
 
   - name: "📈低延迟实时WS"
     type: fallback
@@ -269,6 +310,7 @@ proxy-groups:
     proxies:
       - 🏠家宽专线落地
       - ✈️oixCloud
+      - 🌀Tailnet-WARP
       - ⚡高速下载聚合
       - 🤖自动选择所有
 
