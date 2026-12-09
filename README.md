@@ -21,4 +21,6 @@ Public GitOps repository for managing a home Linux soft-router (`mihomo` TProxy 
 - `mihomo/config.yaml.tmpl` — Sanitized `mihomo` configuration template
 - `sysctl/99-proxy-perf.conf` — Linux kernel TCP/BBR/CAKE performance tuning
 - `scripts/proxy-reconcile` — Reference copy of `/usr/local/bin/proxy-reconcile` installed on NAS
+- `scripts/bench.py` — 10-site latency baseline benchmark script
+- `docs/BASELINE.md` — Recorded 10-site baseline measurements
 - `.github/workflows/deploy.yml` — CI validation & Tailnet deployment pipeline
