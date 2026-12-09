@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily mihomo CART Decision Tree Optimization & GitOps Commit
+After=network-online.target mihomo.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=rainbit
+ExecStart=/home/rainbit/nas-proxy-gitops/scripts/daily-optimize.sh
+StandardOutput=journal
+StandardError=journal
