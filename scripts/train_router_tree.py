@@ -230,14 +230,18 @@ def api_get(base: str, secret: str, path: str, timeout: int = 6) -> Any:
         return json.loads(r.read().decode())
 
 
-def ingest_live_domains(base: str, secret: str, existing: set[str], max_extra: int = 35) -> list[tuple[str, str, list[int]]]:
+def ingest_live_domains(
+    base: str, secret: str, existing: set[str], max_extra: int = 35
+) -> tuple[list[tuple[str, str, list[int]]], dict[str, dict[str, int]]]:
     extras = []
+    stats: dict[str, dict[str, int]] = {}
     try:
         conns = api_get(base, secret, "/connections", timeout=5).get("connections", [])
     except Exception:
-        return extras
+        return extras, stats
 
     counts: Counter[str] = Counter()
+    byte_totals: Counter[str] = Counter()
     rule_map: dict[str, str] = {}
     for c in conns:
         m = c.get("metadata", {})
@@ -249,16 +253,18 @@ def ingest_live_domains(base: str, secret: str, existing: set[str], max_extra: i
         if str(m.get("destinationPort")) != "443":
             continue
         counts[h] += 1
+        byte_totals[h] += int(c.get("download", 0)) + int(c.get("upload", 0))
         rule_map[h] = f"{c.get('rule')}({c.get('rulePayload')})"
 
-    for h, _ in counts.most_common(max_extra):
+    for h, cnt in counts.most_common(max_extra):
         r = rule_map.get(h, "")
         is_cn = 1 if ("GeoSite(cn)" in r or "GeoIP(cn)" in r or h.endswith(".cn")) else 0
         is_ai = 1 if ("category-ai" in r or h.endswith(".ai")) else 0
         is_bulk = 1 if any(k in h for k in ("cdn", "video", "media", "static", "img", "dl.")) else 0
         is_rt = 1 if any(k in h for k in ("ws.", "wss.", "push.", "chat", "signal")) else 0
         extras.append((h, f"https://{h}/", [is_cn, is_bulk, is_ai, 0, is_rt]))
-    return extras
+        stats[h] = {"conns": cnt, "bytes": byte_totals[h]}
+    return extras, stats
 
 
 def probe_one(base: str, secret: str, group: str, url: str, live_groups: set[str]) -> float:
@@ -466,43 +472,78 @@ def format_tree(node: Node, indent: str = "") -> str:
     )
 
 
-def apply_rules_to_template(tmpl_path: str, records: list[dict], corpus_domains: set[str]):
-    """Write optimal non-default, non-DIRECT rules into the managed block of config.yaml.tmpl."""
+def apply_rules_to_template(
+    tmpl_path: str,
+    records: list[dict],
+    corpus_domains: set[str],
+    live_stats: dict[str, dict[str, int]],
+    max_rules: int = 100,
+):
+    """Write optimal rules into the managed block of config.yaml.tmpl.
+
+    - Curated corpus domains use their verified optimal tier.
+    - Newly discovered live domains are auto-promoted via CART `tree_prediction`
+      when they exceed frequency/traffic thresholds (conns >= 2 or bytes >= 1MB),
+      capped at `max_rules` total to prevent rule bloat.
+    """
     begin_marker = "  # BEGIN AUTO-OPTIMIZED RULES (managed by scripts/train_router_tree.py)"
     end_marker = "  # END AUTO-OPTIMIZED RULES"
     with open(tmpl_path, "r", encoding="utf-8") as f:
         txt = f.read()
     assert begin_marker in txt and end_marker in txt, "Managed rule markers not found in template"
 
-    # Collect domains already explicitly ruled BEFORE the managed block
     prefix = txt[: txt.index(begin_marker)]
     already_ruled = set(re.findall(r"DOMAIN(?:-SUFFIX)?,([^,]+),", prefix))
 
-    # Only emit stable curated corpus domains that benefit from explicit fine-grained tiers
     target_groups = {"🌊大流量0.1x", "🌊JP-0.1x大流量", "🗾JP-高速", "🇸🇬SG-高速"}
-    lines = [begin_marker]
-    emitted = 0
-    for r in sorted(records, key=lambda x: (x["optimal_group"], x["domain"])):
+    corpus_rules: list[tuple[str, str]] = []
+    live_rules: list[tuple[int, int, str, str]] = []
+
+    for r in records:
         d = r["domain"]
-        g = r["optimal_group"]
-        if d not in corpus_domains or g not in target_groups:
-            continue
         if r["optimal_rtt_ms"] >= 9000:
             continue
-        # Skip if exact domain or parent suffix already has an explicit rule above
         if any(d == ex or d.endswith("." + ex) for ex in already_ruled):
             continue
-        # Skip Telegram/YouTube/GitHub already covered by GEOSITE above
         if any(k in d for k in ("youtube.com", "ytimg.com", "telegram.org", "t.me", "github.com", "githubusercontent.com")):
             continue
+
+        if d in corpus_domains:
+            g = r["optimal_group"]
+            if g in target_groups:
+                corpus_rules.append((g, d))
+        else:
+            st = live_stats.get(d, {"conns": 0, "bytes": 0})
+            if st["conns"] >= 2 or st["bytes"] >= 1_048_576:
+                g = r.get("tree_prediction", r["optimal_group"])
+                if g in target_groups:
+                    live_rules.append((st["bytes"], st["conns"], g, d))
+
+    corpus_rules.sort()
+    live_rules.sort(reverse=True)
+
+    lines = [begin_marker]
+    emitted = 0
+    for g, d in corpus_rules:
+        if emitted >= max_rules:
+            break
         lines.append(f"  - DOMAIN,{d},{g}")
         emitted += 1
+
+    promoted = 0
+    for _, _, g, d in live_rules:
+        if emitted >= max_rules:
+            break
+        lines.append(f"  - DOMAIN,{d},{g} # auto-promoted live")
+        emitted += 1
+        promoted += 1
+
     lines.append(end_marker)
 
     new_txt = txt[: txt.index(begin_marker)] + "\n".join(lines) + txt[txt.index(end_marker) + len(end_marker) :]
     with open(tmpl_path, "w", encoding="utf-8") as f:
         f.write(new_txt)
-    print(f"Applied {emitted} auto-optimized domain rules into {tmpl_path}")
+    print(f"Applied {emitted} auto-optimized domain rules ({promoted} auto-promoted live) into {tmpl_path}")
 
 
 def main():
@@ -520,8 +561,9 @@ def main():
 
     items = list(CORPUS)
     corpus_domains = {d for d, _, _ in CORPUS}
+    live_stats: dict[str, dict[str, int]] = {}
     if args.include_live:
-        live = ingest_live_domains(args.controller, args.secret, corpus_domains, max_extra=35)
+        live, live_stats = ingest_live_domains(args.controller, args.secret, corpus_domains, max_extra=35)
         items.extend(live)
         print(f"Dataset size: {len(CORPUS)} corpus + {len(live)} live NAS domains = {len(items)} domains")
     else:
@@ -566,7 +608,9 @@ def main():
         })
 
     tree = fit_cart(X, y, max_depth=7, min_samples_leaf=2)
-    train_acc = sum(1 for x, label in zip(X, y) if predict(tree, x) == label) / len(y)
+    for rec, x in zip(records, X):
+        rec["tree_prediction"] = predict(tree, x)
+    train_acc = sum(1 for rec, label in zip(records, y) if rec["tree_prediction"] == label) / len(y)
     cv_acc, per_class = stratified_kfold_cv(X, y, k=5)
     imps = feature_importances(tree)
     tree_text = format_tree(tree)
@@ -640,7 +684,7 @@ def main():
         print(f"Rendered report to {args.doc}")
 
     if args.apply_config:
-        apply_rules_to_template(args.apply_config, records, corpus_domains)
+        apply_rules_to_template(args.apply_config, records, corpus_domains, live_stats)
 
 
 if __name__ == "__main__":
