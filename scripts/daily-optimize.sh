@@ -23,14 +23,15 @@ git reset --hard origin/main
 python3 scripts/train_router_tree.py \
   --include-live \
   --export model/router_tree.json \
-  --doc docs/ROUTER_TREE.md
+  --doc docs/ROUTER_TREE.md \
+  --apply-config mihomo/config.yaml.tmpl
 
-if git diff --quiet model/router_tree.json docs/ROUTER_TREE.md; then
-  echo "No model/doc changes detected today; skipping commit."
+if git diff --quiet model/router_tree.json docs/ROUTER_TREE.md mihomo/config.yaml.tmpl; then
+  echo "No model/rule changes detected today; skipping commit."
   exit 0
 fi
 
-git add model/router_tree.json docs/ROUTER_TREE.md
-git commit -m "chore(ml): daily CART router tree update ($(date +%F))"
+git add model/router_tree.json docs/ROUTER_TREE.md mihomo/config.yaml.tmpl
+git commit -m "chore(ml): daily CART router tree & auto-optimized rules ($(date +%F))"
 git push origin main
 echo "Daily router tree update pushed to GitHub."
