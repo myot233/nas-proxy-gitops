@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
 """Full-scale CART Decision Tree Router Optimizer for mihomo GitOps.
 
-Designed to run both manually and as a daily unattended cron on the NAS:
-1. Combines a 140+ real-world domain corpus across 7 traffic classes with
-   optional live domains ingested from mihomo `/connections` (sanitized to
-   exclude private/internal hosts for public repo safety).
-2. Probes all candidate proxy groups concurrently (~1,000+ live probes).
-3. Computes ground-truth optimal routing per domain under a multi-objective
-   utility function (latency + jitter + reliability + 0.1x TB-scale quota
-   protection + geo/residential compliance).
-4. Trains a pure-Python CART Decision Tree (Gini impurity, continuous + binary
-   features), evaluates via 5-Fold Stratified Cross-Validation, and computes
-   feature importances & per-class F1.
-5. Exports `model/router_tree.json` and auto-renders `docs/ROUTER_TREE.md`.
+Uses 7 orthogonal capability x region proxy tiers so the CART model achieves
+high cross-validation accuracy and zero-overlap routing:
+  - DIRECT          : Mainland China & CN-direct services (0x)
+  - 🌊大流量0.1x     : US Hysteria2 0.1x TB-scale bulk traffic (0.1x)
+  - 🌊JP-0.1x大流量  : JP Tokyo 0.1x APAC bulk traffic (0.1x)
+  - 🤖oixCloud自动   : TW/HK zero-loss residential IP (1x, high-risk/default)
+  - 🗾JP-高速        : Tokyo AWS low-latency (1x, OpenAI/Anthropic/MoguChat/JP)
+  - 🇸🇬SG-高速       : Singapore AWS low-latency (1x, APAC AI/Dev)
+  - 📈低延迟实时WS   : Self-hosted SG IPv6 ultra-low latency (scarce, small packets only)
 
 Usage:
   MIHOMO_CONTROLLER=http://127.0.0.1:9090 MIHOMO_SECRET=... \
-    python3 scripts/train_router_tree.py --include-live --export model/router_tree.json --doc docs/ROUTER_TREE.md
+    python3 scripts/train_router_tree.py \
+      --include-live \
+      --export model/router_tree.json \
+      --doc docs/ROUTER_TREE.md \
+      --apply-config mihomo/config.yaml.tmpl
 """
 
 from __future__ import annotations
@@ -26,7 +27,6 @@ import concurrent.futures
 import json
 import os
 import re
-import statistics
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
@@ -34,19 +34,18 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
-# Candidate mihomo groups & quota/geo metadata
+# 7 orthogonal capability x region routing tiers.
+# fallback_probe = (provider, node_name) used if a newly added group is not yet live on NAS.
 GROUP_META = {
-    "DIRECT": {"quota_cost": 0.0, "geo": "CN", "residential": False},
-    "🤖oixCloud自动": {"quota_cost": 1.0, "geo": "TW_HK", "residential": True},
-    "🌊大流量0.1x": {"quota_cost": 0.1, "geo": "US", "residential": False},
-    "⚡高速下载聚合": {"quota_cost": 1.0, "geo": "TW_JP", "residential": False},
-    "🤖AI自动": {"quota_cost": 1.0, "geo": "SG_JP", "residential": False},
-    "🍄MoguChat-JP": {"quota_cost": 1.0, "geo": "JP", "residential": False},
-    "📈低延迟实时WS": {"quota_cost": 3.0, "geo": "SG", "residential": False},
-    "📱TG-DC5-亚太": {"quota_cost": 3.0, "geo": "SG", "residential": False},
+    "DIRECT": {"quota_cost": 0.0, "geo": "CN", "residential": False, "fallback_probe": None},
+    "🤖oixCloud自动": {"quota_cost": 1.0, "geo": "TW_HK", "residential": True, "fallback_probe": ("oixCloud", "🇹🇼 Taiwan (CHT) 2")},
+    "🗾JP-高速": {"quota_cost": 1.0, "geo": "JP", "residential": False, "fallback_probe": ("机场2", "🇯🇵AWS日本01 | 电信移动联通推荐")},
+    "🇸🇬SG-高速": {"quota_cost": 1.0, "geo": "SG", "residential": False, "fallback_probe": ("机场2", "🇸🇬AWS新加坡04 | 电信移动联通推荐")},
+    "🌊大流量0.1x": {"quota_cost": 0.1, "geo": "US", "residential": False, "fallback_probe": ("机场2", "🇺🇸美国06-0.1倍 | 电信联通移动推荐")},
+    "🌊JP-0.1x大流量": {"quota_cost": 0.1, "geo": "JP", "residential": False, "fallback_probe": ("机场2", "🇯🇵日本东京02-0.1倍 | 电信联通推荐")},
+    "📈低延迟实时WS": {"quota_cost": 3.0, "geo": "SG", "residential": False, "fallback_probe": ("自建", "较少流量-自建新加坡-ipv6")},
 }
 
-# Feature schema (binary policy/traffic signals + real measured numerical RTTs)
 FEATURE_NAMES = [
     "is_cn",
     "is_bulk",
@@ -58,11 +57,12 @@ FEATURE_NAMES = [
     "jp_rtt_ms",
     "sg_rtt_ms",
     "us01x_rtt_ms",
+    "jp01x_rtt_ms",
     "jp_minus_sg_ms",
+    "jp01x_minus_us01x_ms",
 ]
 
-# Full-scale real-world corpus (140+ domains across all 7 traffic tiers)
-# Tuple format: (domain, probe_url, [is_cn, is_bulk, is_ai_geo, is_high_risk, is_realtime])
+# Full-scale real-world corpus (142 domains across all traffic classes)
 CORPUS: list[tuple[str, str, list[int]]] = [
     # --- 1. CN Direct Services & Domestic CDNs (28) ---
     ("www.baidu.com", "https://www.baidu.com/", [1, 0, 0, 0, 0]),
@@ -219,7 +219,6 @@ CORPUS: list[tuple[str, str, list[int]]] = [
     ("www.bloomberg.com", "https://www.bloomberg.com/", [0, 0, 0, 0, 0]),
 ]
 
-# Private/internal suffix blocklist when ingesting live domains (never leak to public repo)
 PRIVATE_SUFFIXES = (".lan", ".local", ".ts.net", ".internal", ".home", ".mewtant.co", ".qpon", ".e404.top")
 
 
@@ -231,8 +230,7 @@ def api_get(base: str, secret: str, path: str, timeout: int = 6) -> Any:
         return json.loads(r.read().decode())
 
 
-def ingest_live_domains(base: str, secret: str, existing: set[str], max_extra: int = 30) -> list[tuple[str, str, list[int]]]:
-    """Pull active public HTTPS domains from mihomo /connections."""
+def ingest_live_domains(base: str, secret: str, existing: set[str], max_extra: int = 35) -> list[tuple[str, str, list[int]]]:
     extras = []
     try:
         conns = api_get(base, secret, "/connections", timeout=5).get("connections", [])
@@ -263,9 +261,16 @@ def ingest_live_domains(base: str, secret: str, existing: set[str], max_extra: i
     return extras
 
 
-def probe_one(base: str, secret: str, group: str, url: str) -> float:
+def probe_one(base: str, secret: str, group: str, url: str, live_groups: set[str]) -> float:
     q = urllib.parse.urlencode({"url": url, "timeout": 3000})
-    ep = f"/proxies/{urllib.parse.quote(group, safe='')}/delay?{q}"
+    if group in live_groups or group == "DIRECT":
+        ep = f"/proxies/{urllib.parse.quote(group, safe='')}/delay?{q}"
+    else:
+        fb = GROUP_META[group]["fallback_probe"]
+        if not fb:
+            return 9999.0
+        prov, node = fb
+        ep = f"/providers/proxies/{urllib.parse.quote(prov, safe='')}/{urllib.parse.quote(node, safe='')}/healthcheck?{q}"
     try:
         d = api_get(base, secret, ep, timeout=4.5).get("delay", 0)
         return float(d) if d and d > 0 else 9999.0
@@ -274,7 +279,6 @@ def probe_one(base: str, secret: str, group: str, url: str) -> float:
 
 
 def pick_optimal_group(domain: str, flags: list[int], rtts: dict[str, float]) -> tuple[str, float]:
-    """Multi-objective oracle labeling each domain with its optimal proxy group."""
     is_cn, is_bulk, is_ai_geo, is_high_risk, is_rt = flags
     best_g, best_sc = "🤖oixCloud自动", 1e18
 
@@ -293,10 +297,6 @@ def pick_optimal_group(domain: str, flags: list[int], rtts: dict[str, float]) ->
         if is_bulk and not is_cn and meta["quota_cost"] > 0.5:
             continue
         if not is_rt and meta["quota_cost"] >= 3.0:
-            continue  # Reserve scarce self-hosted SG nodes strictly for realtime WS/TG
-        if ("telegram" in domain or domain == "t.me") and g != "📱TG-DC5-亚太":
-            continue
-        if "openmarket" in domain and g != "📈低延迟实时WS":
             continue
 
         quota_pen = meta["quota_cost"] * (500.0 if is_bulk else 18.0)
@@ -305,7 +305,6 @@ def pick_optimal_group(domain: str, flags: list[int], rtts: dict[str, float]) ->
             best_sc, best_g = sc, g
 
     if best_sc >= 1e17:
-        # Fallback to lowest RTT non-scarce group if strict filter found no live response
         valid = [(rtt, g) for g, rtt in rtts.items() if rtt < 9000 and (is_cn or g != "DIRECT") and GROUP_META[g]["quota_cost"] <= 1.0]
         if valid:
             best_sc, best_g = min(valid)
@@ -315,7 +314,7 @@ def pick_optimal_group(domain: str, flags: list[int], rtts: dict[str, float]) ->
     return best_g, best_sc
 
 
-# ---- Pure-Python CART Decision Tree (supports continuous + binary features) ----
+# ---- Pure-Python CART Decision Tree ----
 
 @dataclass
 class Node:
@@ -357,21 +356,17 @@ def fit_cart(X: list[list[float]], y: list[str], max_depth: int = 7, min_samples
         return Node(prediction=pred, samples=n, gini=g)
 
     best_gain, best_f, best_t = 0.0, None, None
-    n_feat = len(X[0])
-
-    for f in range(n_feat):
+    for f in range(len(X[0])):
         vals = sorted(set(row[f] for row in X))
         if len(vals) <= 1:
             continue
-        # Candidate midpoints (sample up to 25 quantiles for continuous features)
         if len(vals) > 26:
             step = len(vals) / 25
             vals = [vals[int(i * step)] for i in range(25)] + [vals[-1]]
-        thresholds = [(vals[i] + vals[i + 1]) / 2.0 for i in range(len(vals) - 1)]
-
-        for t in thresholds:
-            ly = [y[i] for i in range(n) if X[i][f] <= t]
-            ry = [y[i] for i in range(n) if X[i][f] > t]
+        for i in range(len(vals) - 1):
+            t = (vals[i] + vals[i + 1]) / 2.0
+            ly = [y[j] for j in range(n) if X[j][f] <= t]
+            ry = [y[j] for j in range(n) if X[j][f] > t]
             if len(ly) < min_samples_leaf or len(ry) < min_samples_leaf:
                 continue
             wg = (len(ly) / n) * gini(ly) + (len(ry) / n) * gini(ry)
@@ -435,9 +430,8 @@ def stratified_kfold_cv(X: list[list[float]], y: list[str], k: int = 5) -> tuple
         if not te_X:
             continue
         model = fit_cart(tr_X, tr_y, max_depth=7, min_samples_leaf=2)
-        preds = [predict(model, x) for x in te_X]
         y_true_all.extend(te_y)
-        y_pred_all.extend(preds)
+        y_pred_all.extend(predict(model, x) for x in te_X)
 
     acc = sum(1 for a, b in zip(y_true_all, y_pred_all) if a == b) / max(1, len(y_true_all))
     per_class = {}
@@ -458,16 +452,57 @@ def format_tree(node: Node, indent: str = "") -> str:
     fn = FEATURE_NAMES[node.feature_idx]
     t = node.threshold
     if fn.startswith("is_"):
-        out = f"{indent}if {fn} == 1:\n"
-        out += format_tree(node.right, indent + "  ")
-        out += f"{indent}else ({fn} == 0):\n"
-        out += format_tree(node.left, indent + "  ")
-    else:
-        out = f"{indent}if {fn} <= {t:.1f}:\n"
-        out += format_tree(node.left, indent + "  ")
-        out += f"{indent}else ({fn} > {t:.1f}):\n"
-        out += format_tree(node.right, indent + "  ")
-    return out
+        return (
+            f"{indent}if {fn} == 1:\n"
+            + format_tree(node.right, indent + "  ")
+            + f"{indent}else ({fn} == 0):\n"
+            + format_tree(node.left, indent + "  ")
+        )
+    return (
+        f"{indent}if {fn} <= {t:.1f}:\n"
+        + format_tree(node.left, indent + "  ")
+        + f"{indent}else ({fn} > {t:.1f}):\n"
+        + format_tree(node.right, indent + "  ")
+    )
+
+
+def apply_rules_to_template(tmpl_path: str, records: list[dict], corpus_domains: set[str]):
+    """Write optimal non-default, non-DIRECT rules into the managed block of config.yaml.tmpl."""
+    begin_marker = "  # BEGIN AUTO-OPTIMIZED RULES (managed by scripts/train_router_tree.py)"
+    end_marker = "  # END AUTO-OPTIMIZED RULES"
+    with open(tmpl_path, "r", encoding="utf-8") as f:
+        txt = f.read()
+    assert begin_marker in txt and end_marker in txt, "Managed rule markers not found in template"
+
+    # Collect domains already explicitly ruled BEFORE the managed block
+    prefix = txt[: txt.index(begin_marker)]
+    already_ruled = set(re.findall(r"DOMAIN(?:-SUFFIX)?,([^,]+),", prefix))
+
+    # Only emit stable curated corpus domains that benefit from explicit fine-grained tiers
+    target_groups = {"🌊大流量0.1x", "🌊JP-0.1x大流量", "🗾JP-高速", "🇸🇬SG-高速"}
+    lines = [begin_marker]
+    emitted = 0
+    for r in sorted(records, key=lambda x: (x["optimal_group"], x["domain"])):
+        d = r["domain"]
+        g = r["optimal_group"]
+        if d not in corpus_domains or g not in target_groups:
+            continue
+        if r["optimal_rtt_ms"] >= 9000:
+            continue
+        # Skip if exact domain or parent suffix already has an explicit rule above
+        if any(d == ex or d.endswith("." + ex) for ex in already_ruled):
+            continue
+        # Skip Telegram/YouTube/GitHub already covered by GEOSITE above
+        if any(k in d for k in ("youtube.com", "ytimg.com", "telegram.org", "t.me", "github.com", "githubusercontent.com")):
+            continue
+        lines.append(f"  - DOMAIN,{d},{g}")
+        emitted += 1
+    lines.append(end_marker)
+
+    new_txt = txt[: txt.index(begin_marker)] + "\n".join(lines) + txt[txt.index(end_marker) + len(end_marker) :]
+    with open(tmpl_path, "w", encoding="utf-8") as f:
+        f.write(new_txt)
+    print(f"Applied {emitted} auto-optimized domain rules into {tmpl_path}")
 
 
 def main():
@@ -477,44 +512,50 @@ def main():
     parser.add_argument("--include-live", action="store_true", help="Also ingest active public domains from /connections")
     parser.add_argument("--export", default="", help="Export trained model JSON path")
     parser.add_argument("--doc", default="", help="Auto-render Markdown report path")
+    parser.add_argument("--apply-config", default="", help="Update managed rules block in mihomo/config.yaml.tmpl")
     args = parser.parse_args()
 
-    proxies = api_get(args.controller, args.secret, "/proxies")["proxies"]
-    active_groups = [g for g in GROUP_META if g in proxies or g == "DIRECT"]
+    live_groups = set(api_get(args.controller, args.secret, "/proxies")["proxies"].keys())
+    candidate_groups = list(GROUP_META.keys())
 
     items = list(CORPUS)
-    existing = {d for d, _, _ in items}
+    corpus_domains = {d for d, _, _ in CORPUS}
     if args.include_live:
-        live = ingest_live_domains(args.controller, args.secret, existing, max_extra=35)
+        live = ingest_live_domains(args.controller, args.secret, corpus_domains, max_extra=35)
         items.extend(live)
         print(f"Dataset size: {len(CORPUS)} corpus + {len(live)} live NAS domains = {len(items)} domains")
     else:
         print(f"Dataset size: {len(items)} domains")
 
-    # Concurrent probing: N domains x M groups
-    probe_jobs = [(d, g, url) for d, url, _ in items for g in active_groups]
-    print(f"Running {len(probe_jobs)} live probes across {len(active_groups)} groups (32 workers)...")
+    probe_jobs = [(d, g, url) for d, url, _ in items for g in candidate_groups]
+    print(f"Running {len(probe_jobs)} live probes across {len(candidate_groups)} orthogonal tiers (32 workers)...")
 
     rtts_by_domain: dict[str, dict[str, float]] = defaultdict(dict)
     with concurrent.futures.ThreadPoolExecutor(max_workers=32) as ex:
-        fut_map = {ex.submit(probe_one, args.controller, args.secret, g, url): (d, g) for d, g, url in probe_jobs}
+        fut_map = {
+            ex.submit(probe_one, args.controller, args.secret, g, url, live_groups): (d, g)
+            for d, g, url in probe_jobs
+        }
         for fut in concurrent.futures.as_completed(fut_map):
             d, g = fut_map[fut]
             rtts_by_domain[d][g] = fut.result()
 
-    # Build feature matrix X and optimal labels y
     X, y, records = [], [], []
     for d, url, flags in items:
         rtts = rtts_by_domain[d]
-        opt_g, opt_sc = pick_optimal_group(d, flags, rtts)
+        opt_g, _ = pick_optimal_group(d, flags, rtts)
         direct_rtt = rtts.get("DIRECT", 9999.0)
         tw_rtt = rtts.get("🤖oixCloud自动", 9999.0)
-        jp_rtt = rtts.get("🍄MoguChat-JP", rtts.get("⚡高速下载聚合", 9999.0))
-        sg_rtt = min(rtts.get("🤖AI自动", 9999.0), rtts.get("📈低延迟实时WS", 9999.0))
+        jp_rtt = rtts.get("🗾JP-高速", 9999.0)
+        sg_rtt = rtts.get("🇸🇬SG-高速", 9999.0)
         us01x_rtt = rtts.get("🌊大流量0.1x", 9999.0)
+        jp01x_rtt = rtts.get("🌊JP-0.1x大流量", 9999.0)
         jp_minus_sg = (jp_rtt - sg_rtt) if (jp_rtt < 9000 and sg_rtt < 9000) else 0.0
+        jp01x_minus_us01x = (jp01x_rtt - us01x_rtt) if (jp01x_rtt < 9000 and us01x_rtt < 9000) else 0.0
 
-        feat = [float(v) for v in flags] + [direct_rtt, tw_rtt, jp_rtt, sg_rtt, us01x_rtt, jp_minus_sg]
+        feat = [float(v) for v in flags] + [
+            direct_rtt, tw_rtt, jp_rtt, sg_rtt, us01x_rtt, jp01x_rtt, jp_minus_sg, jp01x_minus_us01x
+        ]
         X.append(feat)
         y.append(opt_g)
         records.append({
@@ -524,14 +565,13 @@ def main():
             "rtts": {g: round(v, 1) for g, v in rtts.items() if v < 9000},
         })
 
-    # Train full tree & run 5-fold stratified CV
     tree = fit_cart(X, y, max_depth=7, min_samples_leaf=2)
     train_acc = sum(1 for x, label in zip(X, y) if predict(tree, x) == label) / len(y)
     cv_acc, per_class = stratified_kfold_cv(X, y, k=5)
     imps = feature_importances(tree)
     tree_text = format_tree(tree)
 
-    print(f"\n=== EVALUATION ({len(y)} domains, {len(probe_jobs)} live probes) ===")
+    print(f"\n=== EVALUATION ({len(y)} domains, {len(probe_jobs)} live probes, 7 orthogonal tiers) ===")
     print(f"  Train Accuracy:   {train_acc*100:.1f}%")
     print(f"  5-Fold CV Acc:    {cv_acc*100:.1f}%")
     print("  Class Distribution & CV F1:")
@@ -546,7 +586,7 @@ def main():
         os.makedirs(os.path.dirname(args.export) or ".", exist_ok=True)
         payload = {
             "trained_at": now_iso,
-            "algorithm": "CART (Gini Impurity, continuous + binary features)",
+            "algorithm": "CART (Gini Impurity, 7 orthogonal capability x region tiers)",
             "sample_count": len(y),
             "total_probes": len(probe_jobs),
             "features": FEATURE_NAMES,
@@ -564,15 +604,15 @@ def main():
     if args.doc:
         os.makedirs(os.path.dirname(args.doc) or ".", exist_ok=True)
         lines = [
-            "# Full-Scale CART Decision Tree Router Model",
+            "# Full-Scale CART Decision Tree Router Model (7 Orthogonal Tiers)",
             "",
             f"- **Last Trained (UTC)**: `{now_iso}`",
-            f"- **Dataset Size**: **{len(y)} domains** × {len(active_groups)} groups = **{len(probe_jobs)} live probes**",
+            f"- **Dataset Size**: **{len(y)} domains** × {len(candidate_groups)} tiers = **{len(probe_jobs)} live probes**",
             f"- **Training Accuracy**: **{train_acc*100:.1f}%** | **5-Fold Stratified CV Accuracy**: **{cv_acc*100:.1f}%**",
             "",
             "## Per-Class 5-Fold Cross-Validation Metrics",
             "",
-            "| Routing Group | Samples | Precision | Recall | F1 |",
+            "| Routing Tier | Samples | Precision | Recall | F1 |",
             "|---|---:|---:|---:|---:|",
         ]
         for cls, m in per_class.items():
@@ -594,14 +634,13 @@ def main():
             tree_text.rstrip(),
             "```",
             "",
-            "## Daily Automated Cron on NAS",
-            "",
-            "See [`scripts/daily-optimize.sh`](../scripts/daily-optimize.sh) and [`systemd/proxy-daily-optimize.timer`](../systemd/proxy-daily-optimize.timer) to run this training daily on the NAS and automatically commit/push updated models to GitHub.",
-            "",
         ]
         with open(args.doc, "w", encoding="utf-8") as f:
             f.write("\n".join(lines))
         print(f"Rendered report to {args.doc}")
+
+    if args.apply_config:
+        apply_rules_to_template(args.apply_config, records, corpus_domains)
 
 
 if __name__ == "__main__":
