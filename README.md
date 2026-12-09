@@ -22,5 +22,8 @@ Public GitOps repository for managing a home Linux soft-router (`mihomo` TProxy 
 - `sysctl/99-proxy-perf.conf` — Linux kernel TCP/BBR/CAKE performance tuning
 - `scripts/proxy-reconcile` — Reference copy of `/usr/local/bin/proxy-reconcile` installed on NAS
 - `scripts/bench.py` — 10-site latency baseline benchmark script
+- `scripts/train_router_tree.py` — Data-driven CART decision tree router optimizer
+- `model/router_tree.json` — Trained CART routing policy model
 - `docs/BASELINE.md` — Recorded 10-site baseline measurements
+- `docs/ROUTER_TREE.md` — Learned decision tree rules & retraining guide
 - `.github/workflows/deploy.yml` — CI validation & Tailnet deployment pipeline

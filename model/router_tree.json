@@ -1,0 +1,2771 @@
+{
+  "trained_at": "2026-12-09T17:21:16.285564+00:00",
+  "algorithm": "CART (Gini Impurity, continuous + binary features)",
+  "sample_count": 177,
+  "total_probes": 1416,
+  "features": [
+    "is_cn",
+    "is_bulk",
+    "is_ai_geo",
+    "is_high_risk",
+    "is_realtime",
+    "direct_rtt_ms",
+    "tw_rtt_ms",
+    "jp_rtt_ms",
+    "sg_rtt_ms",
+    "us01x_rtt_ms",
+    "jp_minus_sg_ms"
+  ],
+  "train_accuracy": 0.8983,
+  "cv5_accuracy": 0.7401,
+  "per_class_cv": {
+    "DIRECT": {
+      "support": 39,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "⚡高速下载聚合": {
+      "support": 6,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "🌊大流量0.1x": {
+      "support": 59,
+      "precision": 0.823,
+      "recall": 0.864,
+      "f1": 0.843
+    },
+    "🍄MoguChat-JP": {
+      "support": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "📈低延迟实时WS": {
+      "support": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "📱TG-DC5-亚太": {
+      "support": 5,
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1": 0.4
+    },
+    "🤖AI自动": {
+      "support": 11,
+      "precision": 0.417,
+      "recall": 0.455,
+      "f1": 0.435
+    },
+    "🤖oixCloud自动": {
+      "support": 44,
+      "precision": 0.708,
+      "recall": 0.773,
+      "f1": 0.739
+    }
+  },
+  "feature_importances": {
+    "is_cn": 0.3475,
+    "is_bulk": 0.1764,
+    "is_high_risk": 0.1024,
+    "sg_rtt_ms": 0.0982,
+    "tw_rtt_ms": 0.0817,
+    "jp_minus_sg_ms": 0.061,
+    "is_ai_geo": 0.0397,
+    "direct_rtt_ms": 0.0383,
+    "is_realtime": 0.0355,
+    "us01x_rtt_ms": 0.0191
+  },
+  "tree": {
+    "feature": "is_cn",
+    "threshold": 0.5,
+    "samples": 177,
+    "gini": 0.7693,
+    "left_le": {
+      "feature": "is_bulk",
+      "threshold": 0.5,
+      "samples": 138,
+      "gini": 0.7003,
+      "left_le": {
+        "feature": "is_high_risk",
+        "threshold": 0.5,
+        "samples": 104,
+        "gini": 0.7363,
+        "left_le": {
+          "feature": "sg_rtt_ms",
+          "threshold": 227.0,
+          "samples": 82,
+          "gini": 0.7918,
+          "left_le": {
+            "feature": "is_ai_geo",
+            "threshold": 0.5,
+            "samples": 41,
+            "gini": 0.7186,
+            "left_le": {
+              "feature": "is_realtime",
+              "threshold": 0.5,
+              "samples": 29,
+              "gini": 0.6017,
+              "left_le": {
+                "feature": "tw_rtt_ms",
+                "threshold": 83.0,
+                "samples": 25,
+                "gini": 0.4768,
+                "left_le": {
+                  "leaf": "🤖oixCloud自动",
+                  "samples": 9,
+                  "gini": 0.0
+                },
+                "right_gt": {
+                  "leaf": "🤖oixCloud自动",
+                  "samples": 16,
+                  "gini": 0.6016
+                }
+              },
+              "right_gt": {
+                "feature": "direct_rtt_ms",
+                "threshold": 5167.0,
+                "samples": 4,
+                "gini": 0.625,
+                "left_le": {
+                  "leaf": "📈低延迟实时WS",
+                  "samples": 2,
+                  "gini": 0.0
+                },
+                "right_gt": {
+                  "leaf": "📱TG-DC5-亚太",
+                  "samples": 2,
+                  "gini": 0.5
+                }
+              }
+            },
+            "right_gt": {
+              "feature": "jp_minus_sg_ms",
+              "threshold": 24.0,
+              "samples": 12,
+              "gini": 0.625,
+              "left_le": {
+                "feature": "direct_rtt_ms",
+                "threshold": 196.5,
+                "samples": 7,
+                "gini": 0.4082,
+                "left_le": {
+                  "leaf": "🤖AI自动",
+                  "samples": 2,
+                  "gini": 0.0
+                },
+                "right_gt": {
+                  "leaf": "🍄MoguChat-JP",
+                  "samples": 5,
+                  "gini": 0.0
+                }
+              },
+              "right_gt": {
+                "feature": "tw_rtt_ms",
+                "threshold": 250.0,
+                "samples": 5,
+                "gini": 0.48,
+                "left_le": {
+                  "leaf": "⚡高速下载聚合",
+                  "samples": 2,
+                  "gini": 0.0
+                },
+                "right_gt": {
+                  "leaf": "🤖AI自动",
+                  "samples": 3,
+                  "gini": 0.0
+                }
+              }
+            }
+          },
+          "right_gt": {
+            "feature": "jp_minus_sg_ms",
+            "threshold": 100.0,
+            "samples": 41,
+            "gini": 0.5925,
+            "left_le": {
+              "feature": "us01x_rtt_ms",
+              "threshold": 914.0,
+              "samples": 31,
+              "gini": 0.3871,
+              "left_le": {
+                "feature": "is_realtime",
+                "threshold": 0.5,
+                "samples": 29,
+                "gini": 0.3044,
+                "left_le": {
+                  "leaf": "🌊大流量0.1x",
+                  "samples": 24,
+                  "gini": 0.2257
+                },
+                "right_gt": {
+                  "leaf": "🌊大流量0.1x",
+                  "samples": 5,
+                  "gini": 0.48
+                }
+              },
+              "right_gt": {
+                "leaf": "🍄MoguChat-JP",
+                "samples": 2,
+                "gini": 0.5
+              }
+            },
+            "right_gt": {
+              "feature": "tw_rtt_ms",
+              "threshold": 262.5,
+              "samples": 10,
+              "gini": 0.76,
+              "left_le": {
+                "leaf": "🤖oixCloud自动",
+                "samples": 4,
+                "gini": 0.0
+              },
+              "right_gt": {
+                "feature": "tw_rtt_ms",
+                "threshold": 301.0,
+                "samples": 6,
+                "gini": 0.7778,
+                "left_le": {
+                  "leaf": "📱TG-DC5-亚太",
+                  "samples": 2,
+                  "gini": 0.0
+                },
+                "right_gt": {
+                  "leaf": "🌊大流量0.1x",
+                  "samples": 4,
+                  "gini": 0.75
+                }
+              }
+            }
+          }
+        },
+        "right_gt": {
+          "leaf": "🤖oixCloud自动",
+          "samples": 22,
+          "gini": 0.0
+        }
+      },
+      "right_gt": {
+        "leaf": "🌊大流量0.1x",
+        "samples": 34,
+        "gini": 0.0
+      }
+    },
+    "right_gt": {
+      "leaf": "DIRECT",
+      "samples": 39,
+      "gini": 0.0
+    }
+  },
+  "domain_decisions": [
+    {
+      "domain": "www.baidu.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 12.0,
+      "rtts": {
+        "DIRECT": 12.0,
+        "🤖oixCloud自动": 90.0,
+        "📈低延迟实时WS": 149.0,
+        "📱TG-DC5-亚太": 136.0,
+        "🍄MoguChat-JP": 197.0,
+        "⚡高速下载聚合": 211.0,
+        "🌊大流量0.1x": 321.0,
+        "🤖AI自动": 270.0
+      }
+    },
+    {
+      "domain": "www.bilibili.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 37.0,
+      "rtts": {
+        "DIRECT": 37.0,
+        "📈低延迟实时WS": 141.0,
+        "🤖oixCloud自动": 188.0,
+        "📱TG-DC5-亚太": 154.0,
+        "🌊大流量0.1x": 325.0,
+        "⚡高速下载聚合": 179.0,
+        "🍄MoguChat-JP": 175.0,
+        "🤖AI自动": 180.0
+      }
+    },
+    {
+      "domain": "www.zhihu.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 87.0,
+      "rtts": {
+        "DIRECT": 87.0,
+        "🤖oixCloud自动": 154.0,
+        "📈低延迟实时WS": 174.0,
+        "📱TG-DC5-亚太": 173.0,
+        "🍄MoguChat-JP": 199.0,
+        "🌊大流量0.1x": 335.0,
+        "⚡高速下载聚合": 200.0,
+        "🤖AI自动": 214.0
+      }
+    },
+    {
+      "domain": "www.taobao.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 15.0,
+      "rtts": {
+        "DIRECT": 15.0,
+        "🤖oixCloud自动": 84.0,
+        "⚡高速下载聚合": 96.0,
+        "🍄MoguChat-JP": 100.0,
+        "📈低延迟实时WS": 70.0,
+        "📱TG-DC5-亚太": 72.0,
+        "🌊大流量0.1x": 194.0,
+        "🤖AI自动": 118.0
+      }
+    },
+    {
+      "domain": "www.jd.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 6.0,
+      "rtts": {
+        "DIRECT": 6.0,
+        "🤖oixCloud自动": 64.0,
+        "⚡高速下载聚合": 89.0,
+        "🌊大流量0.1x": 179.0,
+        "🤖AI自动": 127.0,
+        "📱TG-DC5-亚太": 75.0,
+        "🍄MoguChat-JP": 87.0,
+        "📈低延迟实时WS": 76.0
+      }
+    },
+    {
+      "domain": "www.qq.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 13.0,
+      "rtts": {
+        "DIRECT": 13.0,
+        "🤖oixCloud自动": 93.0,
+        "📈低延迟实时WS": 113.0,
+        "⚡高速下载聚合": 157.0,
+        "🍄MoguChat-JP": 148.0,
+        "📱TG-DC5-亚太": 230.0,
+        "🌊大流量0.1x": 439.0,
+        "🤖AI自动": 142.0
+      }
+    },
+    {
+      "domain": "www.163.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 30.0,
+      "rtts": {
+        "DIRECT": 30.0,
+        "🤖oixCloud自动": 75.0,
+        "🌊大流量0.1x": 135.0,
+        "📈低延迟实时WS": 73.0,
+        "📱TG-DC5-亚太": 73.0,
+        "🍄MoguChat-JP": 89.0,
+        "⚡高速下载聚合": 86.0,
+        "🤖AI自动": 82.0
+      }
+    },
+    {
+      "domain": "www.sina.com.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 9.0,
+      "rtts": {
+        "DIRECT": 9.0,
+        "🤖oixCloud自动": 115.0,
+        "🌊大流量0.1x": 135.0,
+        "📱TG-DC5-亚太": 68.0,
+        "📈低延迟实时WS": 70.0,
+        "⚡高速下载聚合": 92.0,
+        "🤖AI自动": 70.0,
+        "🍄MoguChat-JP": 91.0
+      }
+    },
+    {
+      "domain": "www.weibo.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 30.0,
+      "rtts": {
+        "DIRECT": 30.0,
+        "🤖oixCloud自动": 215.0,
+        "📈低延迟实时WS": 207.0,
+        "📱TG-DC5-亚太": 222.0
+      }
+    },
+    {
+      "domain": "www.douyin.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 34.0,
+      "rtts": {
+        "DIRECT": 34.0,
+        "🤖oixCloud自动": 177.0,
+        "🌊大流量0.1x": 302.0,
+        "🍄MoguChat-JP": 281.0,
+        "📱TG-DC5-亚太": 370.0,
+        "⚡高速下载聚合": 277.0,
+        "📈低延迟实时WS": 816.0,
+        "🤖AI自动": 970.0
+      }
+    },
+    {
+      "domain": "www.xiaohongshu.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 17.0,
+      "rtts": {
+        "DIRECT": 17.0,
+        "🤖oixCloud自动": 166.0,
+        "📈低延迟实时WS": 268.0,
+        "📱TG-DC5-亚太": 270.0,
+        "⚡高速下载聚合": 226.0,
+        "🌊大流量0.1x": 476.0,
+        "🤖AI自动": 350.0,
+        "🍄MoguChat-JP": 236.0
+      }
+    },
+    {
+      "domain": "www.douban.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 25.0,
+      "rtts": {
+        "DIRECT": 25.0,
+        "🤖oixCloud自动": 241.0,
+        "📈低延迟实时WS": 147.0,
+        "📱TG-DC5-亚太": 147.0
+      }
+    },
+    {
+      "domain": "www.csdn.net",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 31.0,
+      "rtts": {
+        "DIRECT": 31.0,
+        "🤖oixCloud自动": 272.0,
+        "📈低延迟实时WS": 139.0,
+        "📱TG-DC5-亚太": 145.0
+      }
+    },
+    {
+      "domain": "juejin.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 138.0,
+      "rtts": {
+        "DIRECT": 138.0,
+        "🤖oixCloud自动": 295.0,
+        "📱TG-DC5-亚太": 163.0,
+        "📈低延迟实时WS": 163.0,
+        "⚡高速下载聚合": 292.0,
+        "🌊大流量0.1x": 481.0,
+        "🍄MoguChat-JP": 179.0
+      }
+    },
+    {
+      "domain": "gitee.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 42.0,
+      "rtts": {
+        "DIRECT": 42.0,
+        "🤖oixCloud自动": 245.0,
+        "📱TG-DC5-亚太": 165.0,
+        "📈低延迟实时WS": 173.0
+      }
+    },
+    {
+      "domain": "www.aliyun.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 12.0,
+      "rtts": {
+        "DIRECT": 12.0,
+        "🤖oixCloud自动": 80.0,
+        "🌊大流量0.1x": 142.0,
+        "📈低延迟实时WS": 73.0,
+        "📱TG-DC5-亚太": 72.0,
+        "⚡高速下载聚合": 99.0,
+        "🍄MoguChat-JP": 98.0,
+        "🤖AI自动": 83.0
+      }
+    },
+    {
+      "domain": "mirrors.aliyun.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 12.0,
+      "rtts": {
+        "DIRECT": 12.0,
+        "🤖oixCloud自动": 78.0,
+        "🌊大流量0.1x": 140.0,
+        "📈低延迟实时WS": 73.0,
+        "📱TG-DC5-亚太": 76.0,
+        "⚡高速下载聚合": 90.0,
+        "🤖AI自动": 73.0,
+        "🍄MoguChat-JP": 88.0
+      }
+    },
+    {
+      "domain": "mirrors.tuna.tsinghua.edu.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 29.0,
+      "rtts": {
+        "DIRECT": 29.0,
+        "📈低延迟实时WS": 176.0,
+        "📱TG-DC5-亚太": 179.0
+      }
+    },
+    {
+      "domain": "mirrors.ustc.edu.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 26.0,
+      "rtts": {
+        "DIRECT": 26.0,
+        "📱TG-DC5-亚太": 166.0,
+        "📈低延迟实时WS": 178.0
+      }
+    },
+    {
+      "domain": "cloud.tencent.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 63.0,
+      "rtts": {
+        "DIRECT": 63.0,
+        "🤖oixCloud自动": 273.0,
+        "📱TG-DC5-亚太": 212.0,
+        "⚡高速下载聚合": 309.0,
+        "📈低延迟实时WS": 220.0,
+        "🌊大流量0.1x": 573.0,
+        "🍄MoguChat-JP": 324.0
+      }
+    },
+    {
+      "domain": "www.feishu.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 59.0,
+      "rtts": {
+        "DIRECT": 59.0,
+        "🤖oixCloud自动": 135.0,
+        "🌊大流量0.1x": 350.0,
+        "📱TG-DC5-亚太": 171.0,
+        "📈低延迟实时WS": 172.0,
+        "⚡高速下载聚合": 190.0,
+        "🍄MoguChat-JP": 196.0
+      }
+    },
+    {
+      "domain": "www.dingtalk.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 32.0,
+      "rtts": {
+        "DIRECT": 32.0,
+        "📱TG-DC5-亚太": 239.0,
+        "📈低延迟实时WS": 243.0,
+        "🌊大流量0.1x": 615.0,
+        "⚡高速下载聚合": 344.0,
+        "🍄MoguChat-JP": 333.0,
+        "🤖oixCloud自动": 1023.0
+      }
+    },
+    {
+      "domain": "www.meituan.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 36.0,
+      "rtts": {
+        "DIRECT": 36.0,
+        "🤖oixCloud自动": 159.0,
+        "⚡高速下载聚合": 171.0,
+        "🍄MoguChat-JP": 175.0,
+        "🤖AI自动": 203.0,
+        "🌊大流量0.1x": 446.0,
+        "📱TG-DC5-亚太": 227.0,
+        "📈低延迟实时WS": 225.0
+      }
+    },
+    {
+      "domain": "www.mi.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 24.0,
+      "rtts": {
+        "DIRECT": 24.0,
+        "🍄MoguChat-JP": 105.0,
+        "⚡高速下载聚合": 100.0,
+        "📈低延迟实时WS": 87.0,
+        "📱TG-DC5-亚太": 99.0,
+        "🤖oixCloud自动": 309.0,
+        "🌊大流量0.1x": 219.0,
+        "🤖AI自动": 122.0
+      }
+    },
+    {
+      "domain": "www.vivo.com.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 60.0,
+      "rtts": {
+        "DIRECT": 60.0,
+        "🤖oixCloud自动": 325.0,
+        "📈低延迟实时WS": 343.0,
+        "📱TG-DC5-亚太": 359.0,
+        "⚡高速下载聚合": 390.0,
+        "🍄MoguChat-JP": 511.0,
+        "🌊大流量0.1x": 808.0,
+        "🤖AI自动": 431.0
+      }
+    },
+    {
+      "domain": "www.doubao.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 34.0,
+      "rtts": {
+        "DIRECT": 34.0,
+        "📈低延迟实时WS": 156.0,
+        "📱TG-DC5-亚太": 154.0,
+        "⚡高速下载聚合": 190.0,
+        "🌊大流量0.1x": 351.0,
+        "🍄MoguChat-JP": 179.0,
+        "🤖oixCloud自动": 540.0,
+        "🤖AI自动": 661.0
+      }
+    },
+    {
+      "domain": "www.kimi.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 59.0,
+      "rtts": {
+        "DIRECT": 59.0,
+        "🤖oixCloud自动": 377.0,
+        "⚡高速下载聚合": 440.0,
+        "🍄MoguChat-JP": 390.0,
+        "📱TG-DC5-亚太": 406.0,
+        "📈低延迟实时WS": 344.0,
+        "🌊大流量0.1x": 669.0,
+        "🤖AI自动": 335.0
+      }
+    },
+    {
+      "domain": "www.apple.com.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 66.0,
+      "rtts": {
+        "DIRECT": 66.0,
+        "🤖oixCloud自动": 52.0,
+        "🌊大流量0.1x": 141.0,
+        "⚡高速下载聚合": 91.0,
+        "🍄MoguChat-JP": 98.0,
+        "📈低延迟实时WS": 71.0,
+        "📱TG-DC5-亚太": 74.0,
+        "🤖AI自动": 117.0
+      }
+    },
+    {
+      "domain": "www.youtube.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 239.0,
+      "rtts": {
+        "🤖oixCloud自动": 64.0,
+        "📈低延迟实时WS": 74.0,
+        "📱TG-DC5-亚太": 75.0,
+        "⚡高速下载聚合": 89.0,
+        "🤖AI自动": 79.0,
+        "🍄MoguChat-JP": 90.0,
+        "🌊大流量0.1x": 239.0
+      }
+    },
+    {
+      "domain": "m.youtube.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 156.0,
+      "rtts": {
+        "🤖oixCloud自动": 54.0,
+        "📈低延迟实时WS": 67.0,
+        "📱TG-DC5-亚太": 77.0,
+        "⚡高速下载聚合": 88.0,
+        "🌊大流量0.1x": 156.0,
+        "🍄MoguChat-JP": 88.0,
+        "🤖AI自动": 72.0
+      }
+    },
+    {
+      "domain": "music.youtube.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 652.0,
+      "rtts": {
+        "🤖oixCloud自动": 347.0,
+        "📈低延迟实时WS": 317.0,
+        "📱TG-DC5-亚太": 308.0,
+        "🍄MoguChat-JP": 431.0,
+        "⚡高速下载聚合": 415.0,
+        "🌊大流量0.1x": 652.0,
+        "🤖AI自动": 180.0
+      }
+    },
+    {
+      "domain": "i.ytimg.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 164.0,
+      "rtts": {
+        "🤖oixCloud自动": 65.0,
+        "📈低延迟实时WS": 70.0,
+        "📱TG-DC5-亚太": 70.0,
+        "⚡高速下载聚合": 87.0,
+        "🍄MoguChat-JP": 88.0,
+        "🌊大流量0.1x": 164.0,
+        "🤖AI自动": 115.0
+      }
+    },
+    {
+      "domain": "yt3.ggpht.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 184.0,
+      "rtts": {
+        "🤖oixCloud自动": 57.0,
+        "📈低延迟实时WS": 76.0,
+        "📱TG-DC5-亚太": 75.0,
+        "🌊大流量0.1x": 184.0,
+        "🤖AI自动": 74.0,
+        "🍄MoguChat-JP": 127.0,
+        "⚡高速下载聚合": 130.0
+      }
+    },
+    {
+      "domain": "edgedl.me.gvt1.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 471.0,
+      "rtts": {
+        "🤖oixCloud自动": 148.0,
+        "📈低延迟实时WS": 82.0,
+        "📱TG-DC5-亚太": 86.0,
+        "⚡高速下载聚合": 163.0,
+        "🍄MoguChat-JP": 137.0,
+        "🌊大流量0.1x": 471.0,
+        "DIRECT": 455.0,
+        "🤖AI自动": 140.0
+      }
+    },
+    {
+      "domain": "redirector.gvt1.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 184.0,
+      "rtts": {
+        "DIRECT": 60.0,
+        "🤖oixCloud自动": 72.0,
+        "📈低延迟实时WS": 71.0,
+        "📱TG-DC5-亚太": 72.0,
+        "⚡高速下载聚合": 125.0,
+        "🌊大流量0.1x": 184.0,
+        "🍄MoguChat-JP": 129.0,
+        "🤖AI自动": 70.0
+      }
+    },
+    {
+      "domain": "dl.google.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 196.0,
+      "rtts": {
+        "🤖oixCloud自动": 78.0,
+        "DIRECT": 68.0,
+        "📱TG-DC5-亚太": 72.0,
+        "📈低延迟实时WS": 265.0,
+        "⚡高速下载聚合": 129.0,
+        "🌊大流量0.1x": 196.0,
+        "🍄MoguChat-JP": 223.0,
+        "🤖AI自动": 128.0
+      }
+    },
+    {
+      "domain": "objects.githubusercontent.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 295.0,
+      "rtts": {
+        "🤖oixCloud自动": 291.0,
+        "🌊大流量0.1x": 295.0,
+        "📈低延迟实时WS": 225.0,
+        "📱TG-DC5-亚太": 236.0,
+        "⚡高速下载聚合": 391.0,
+        "DIRECT": 488.0,
+        "🍄MoguChat-JP": 373.0,
+        "🤖AI自动": 499.0
+      }
+    },
+    {
+      "domain": "release-assets.githubusercontent.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 142.0,
+      "rtts": {
+        "📈低延迟实时WS": 68.0,
+        "📱TG-DC5-亚太": 69.0,
+        "🌊大流量0.1x": 142.0,
+        "⚡高速下载聚合": 91.0,
+        "🤖AI自动": 131.0,
+        "🤖oixCloud自动": 154.0,
+        "🍄MoguChat-JP": 91.0,
+        "DIRECT": 156.0
+      }
+    },
+    {
+      "domain": "ghcr.io",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 204.0,
+      "rtts": {
+        "🤖oixCloud自动": 233.0,
+        "🌊大流量0.1x": 204.0,
+        "DIRECT": 296.0,
+        "⚡高速下载聚合": 229.0,
+        "🍄MoguChat-JP": 233.0,
+        "📈低延迟实时WS": 270.0,
+        "📱TG-DC5-亚太": 289.0,
+        "🤖AI自动": 268.0
+      }
+    },
+    {
+      "domain": "registry-1.docker.io",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 204.0,
+      "rtts": {
+        "🌊大流量0.1x": 204.0,
+        "🤖oixCloud自动": 276.0,
+        "⚡高速下载聚合": 238.0,
+        "🍄MoguChat-JP": 241.0,
+        "📈低延迟实时WS": 287.0,
+        "📱TG-DC5-亚太": 293.0,
+        "🤖AI自动": 329.0
+      }
+    },
+    {
+      "domain": "hub.docker.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 244.0,
+      "rtts": {
+        "🤖oixCloud自动": 261.0,
+        "🌊大流量0.1x": 244.0,
+        "⚡高速下载聚合": 264.0,
+        "🍄MoguChat-JP": 274.0,
+        "📱TG-DC5-亚太": 330.0,
+        "📈低延迟实时WS": 344.0,
+        "🤖AI自动": 360.0
+      }
+    },
+    {
+      "domain": "registry.npmjs.org",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 149.0,
+      "rtts": {
+        "🌊大流量0.1x": 149.0,
+        "🤖oixCloud自动": 84.0,
+        "⚡高速下载聚合": 93.0,
+        "📱TG-DC5-亚太": 74.0,
+        "📈低延迟实时WS": 76.0,
+        "🍄MoguChat-JP": 94.0,
+        "DIRECT": 179.0,
+        "🤖AI自动": 111.0
+      }
+    },
+    {
+      "domain": "pypi.org",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 140.0,
+      "rtts": {
+        "🤖oixCloud自动": 113.0,
+        "🌊大流量0.1x": 140.0,
+        "📈低延迟实时WS": 80.0,
+        "📱TG-DC5-亚太": 78.0,
+        "⚡高速下载聚合": 91.0,
+        "🍄MoguChat-JP": 91.0,
+        "🤖AI自动": 89.0,
+        "DIRECT": 106.0
+      }
+    },
+    {
+      "domain": "files.pythonhosted.org",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 292.0,
+      "rtts": {
+        "🤖oixCloud自动": 244.0,
+        "📱TG-DC5-亚太": 230.0,
+        "📈低延迟实时WS": 249.0,
+        "🌊大流量0.1x": 292.0,
+        "🍄MoguChat-JP": 375.0,
+        "⚡高速下载聚合": 393.0,
+        "🤖AI自动": 665.0,
+        "DIRECT": 1790.0
+      }
+    },
+    {
+      "domain": "huggingface.co",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 142.0,
+      "rtts": {
+        "🤖oixCloud自动": 70.0,
+        "🌊大流量0.1x": 142.0,
+        "📱TG-DC5-亚太": 70.0,
+        "🍄MoguChat-JP": 93.0,
+        "📈低延迟实时WS": 79.0,
+        "⚡高速下载聚合": 88.0
+      }
+    },
+    {
+      "domain": "cdn-lfs.hf.co",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 140.0,
+      "rtts": {
+        "🤖oixCloud自动": 49.0,
+        "🌊大流量0.1x": 140.0,
+        "📈低延迟实时WS": 61.0,
+        "⚡高速下载聚合": 89.0,
+        "📱TG-DC5-亚太": 75.0,
+        "🍄MoguChat-JP": 92.0,
+        "DIRECT": 197.0
+      }
+    },
+    {
+      "domain": "crates.io",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 146.0,
+      "rtts": {
+        "📈低延迟实时WS": 73.0,
+        "🌊大流量0.1x": 146.0,
+        "📱TG-DC5-亚太": 79.0,
+        "⚡高速下载聚合": 91.0,
+        "🍄MoguChat-JP": 94.0,
+        "🤖oixCloud自动": 125.0,
+        "🤖AI自动": 121.0
+      }
+    },
+    {
+      "domain": "static.crates.io",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 147.0,
+      "rtts": {
+        "🤖oixCloud自动": 100.0,
+        "📈低延迟实时WS": 79.0,
+        "📱TG-DC5-亚太": 86.0,
+        "🌊大流量0.1x": 147.0,
+        "⚡高速下载聚合": 90.0,
+        "🍄MoguChat-JP": 89.0,
+        "🤖AI自动": 111.0,
+        "DIRECT": 170.0
+      }
+    },
+    {
+      "domain": "proxy.golang.org",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 141.0,
+      "rtts": {
+        "🤖oixCloud自动": 88.0,
+        "📱TG-DC5-亚太": 67.0,
+        "📈低延迟实时WS": 74.0,
+        "🌊大流量0.1x": 141.0,
+        "⚡高速下载聚合": 92.0,
+        "🍄MoguChat-JP": 92.0,
+        "🤖AI自动": 69.0,
+        "DIRECT": 175.0
+      }
+    },
+    {
+      "domain": "repo1.maven.org",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 154.0,
+      "rtts": {
+        "🤖oixCloud自动": 76.0,
+        "📈低延迟实时WS": 79.0,
+        "🌊大流量0.1x": 154.0,
+        "📱TG-DC5-亚太": 87.0,
+        "⚡高速下载聚合": 98.0,
+        "🍄MoguChat-JP": 100.0,
+        "DIRECT": 193.0,
+        "🤖AI自动": 101.0
+      }
+    },
+    {
+      "domain": "www.twitch.tv",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 144.0,
+      "rtts": {
+        "📈低延迟实时WS": 77.0,
+        "📱TG-DC5-亚太": 69.0,
+        "🤖oixCloud自动": 104.0,
+        "🌊大流量0.1x": 144.0,
+        "🤖AI自动": 69.0,
+        "⚡高速下载聚合": 93.0,
+        "🍄MoguChat-JP": 92.0
+      }
+    },
+    {
+      "domain": "www.netflix.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 244.0,
+      "rtts": {
+        "DIRECT": 194.0,
+        "🤖oixCloud自动": 258.0,
+        "🌊大流量0.1x": 244.0,
+        "📱TG-DC5-亚太": 313.0,
+        "📈低延迟实时WS": 319.0,
+        "⚡高速下载聚合": 673.0,
+        "🍄MoguChat-JP": 557.0
+      }
+    },
+    {
+      "domain": "www.spotify.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 203.0,
+      "rtts": {
+        "📈低延迟实时WS": 120.0,
+        "🤖oixCloud自动": 152.0,
+        "📱TG-DC5-亚太": 123.0,
+        "🌊大流量0.1x": 203.0,
+        "⚡高速下载聚合": 135.0,
+        "🍄MoguChat-JP": 134.0,
+        "DIRECT": 194.0,
+        "🤖AI自动": 145.0
+      }
+    },
+    {
+      "domain": "vimeo.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 147.0,
+      "rtts": {
+        "📈低延迟实时WS": 73.0,
+        "📱TG-DC5-亚太": 84.0,
+        "🌊大流量0.1x": 147.0,
+        "⚡高速下载聚合": 91.0,
+        "🍄MoguChat-JP": 93.0,
+        "🤖oixCloud自动": 94.0,
+        "🤖AI自动": 97.0
+      }
+    },
+    {
+      "domain": "archive.org",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 150.0,
+      "rtts": {
+        "🌊大流量0.1x": 150.0,
+        "🤖oixCloud自动": 221.0,
+        "⚡高速下载聚合": 199.0,
+        "🤖AI自动": 294.0,
+        "📈低延迟实时WS": 261.0,
+        "📱TG-DC5-亚太": 263.0,
+        "🍄MoguChat-JP": 235.0
+      }
+    },
+    {
+      "domain": "releases.ubuntu.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 206.0,
+      "rtts": {
+        "🌊大流量0.1x": 206.0,
+        "DIRECT": 186.0,
+        "🤖oixCloud自动": 273.0,
+        "🍄MoguChat-JP": 293.0,
+        "⚡高速下载聚合": 300.0,
+        "📱TG-DC5-亚太": 313.0,
+        "📈低延迟实时WS": 299.0
+      }
+    },
+    {
+      "domain": "chatgpt.com",
+      "optimal_group": "🍄MoguChat-JP",
+      "optimal_rtt_ms": 206.0,
+      "rtts": {
+        "⚡高速下载聚合": 215.0,
+        "🌊大流量0.1x": 352.0,
+        "🤖AI自动": 249.0,
+        "📈低延迟实时WS": 213.0,
+        "🍄MoguChat-JP": 206.0,
+        "📱TG-DC5-亚太": 234.0,
+        "🤖oixCloud自动": 542.0
+      }
+    },
+    {
+      "domain": "api.openai.com",
+      "optimal_group": "🍄MoguChat-JP",
+      "optimal_rtt_ms": 93.0,
+      "rtts": {
+        "🌊大流量0.1x": 143.0,
+        "⚡高速下载聚合": 96.0,
+        "📈低延迟实时WS": 70.0,
+        "📱TG-DC5-亚太": 72.0,
+        "🍄MoguChat-JP": 93.0,
+        "🤖oixCloud自动": 208.0,
+        "🤖AI自动": 189.0
+      }
+    },
+    {
+      "domain": "platform.openai.com",
+      "optimal_group": "🍄MoguChat-JP",
+      "optimal_rtt_ms": 228.0,
+      "rtts": {
+        "🌊大流量0.1x": 249.0,
+        "DIRECT": 182.0,
+        "⚡高速下载聚合": 248.0,
+        "🍄MoguChat-JP": 228.0,
+        "📱TG-DC5-亚太": 296.0,
+        "📈低延迟实时WS": 292.0,
+        "🤖oixCloud自动": 389.0
+      }
+    },
+    {
+      "domain": "cdn.oaistatic.com",
+      "optimal_group": "🍄MoguChat-JP",
+      "optimal_rtt_ms": 92.0,
+      "rtts": {
+        "📈低延迟实时WS": 81.0,
+        "📱TG-DC5-亚太": 86.0,
+        "🌊大流量0.1x": 149.0,
+        "🍄MoguChat-JP": 92.0,
+        "⚡高速下载聚合": 99.0,
+        "DIRECT": 207.0,
+        "🤖oixCloud自动": 352.0
+      }
+    },
+    {
+      "domain": "claude.ai",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 308.0,
+      "rtts": {
+        "🌊大流量0.1x": 308.0,
+        "📈低延迟实时WS": 260.0,
+        "⚡高速下载聚合": 397.0,
+        "📱TG-DC5-亚太": 266.0,
+        "🤖oixCloud自动": 607.0,
+        "🍄MoguChat-JP": 371.0,
+        "DIRECT": 194.0,
+        "🤖AI自动": 1091.0
+      }
+    },
+    {
+      "domain": "api.anthropic.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 216.0,
+      "rtts": {
+        "🌊大流量0.1x": 216.0,
+        "DIRECT": 195.0,
+        "⚡高速下载聚合": 244.0,
+        "🍄MoguChat-JP": 242.0,
+        "📈低延迟实时WS": 280.0,
+        "📱TG-DC5-亚太": 286.0,
+        "🤖oixCloud自动": 275.0,
+        "🤖AI自动": 328.0
+      }
+    },
+    {
+      "domain": "console.anthropic.com",
+      "optimal_group": "🍄MoguChat-JP",
+      "optimal_rtt_ms": 89.0,
+      "rtts": {
+        "📱TG-DC5-亚太": 72.0,
+        "📈低延迟实时WS": 75.0,
+        "🌊大流量0.1x": 147.0,
+        "🍄MoguChat-JP": 89.0,
+        "⚡高速下载聚合": 97.0,
+        "🤖oixCloud自动": 210.0,
+        "DIRECT": 197.0
+      }
+    },
+    {
+      "domain": "generativelanguage.googleapis.com",
+      "optimal_group": "⚡高速下载聚合",
+      "optimal_rtt_ms": 121.0,
+      "rtts": {
+        "🤖oixCloud自动": 69.0,
+        "📈低延迟实时WS": 76.0,
+        "📱TG-DC5-亚太": 72.0,
+        "⚡高速下载聚合": 121.0,
+        "🌊大流量0.1x": 164.0,
+        "🍄MoguChat-JP": 132.0,
+        "🤖AI自动": 138.0
+      }
+    },
+    {
+      "domain": "aistudio.google.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 245.0,
+      "rtts": {
+        "🌊大流量0.1x": 245.0,
+        "🤖oixCloud自动": 264.0,
+        "⚡高速下载聚合": 250.0,
+        "🍄MoguChat-JP": 257.0,
+        "📱TG-DC5-亚太": 322.0,
+        "📈低延迟实时WS": 1361.0
+      }
+    },
+    {
+      "domain": "gemini.google.com",
+      "optimal_group": "🤖AI自动",
+      "optimal_rtt_ms": 190.0,
+      "rtts": {
+        "🤖oixCloud自动": 290.0,
+        "📱TG-DC5-亚太": 211.0,
+        "📈低延迟实时WS": 328.0,
+        "🌊大流量0.1x": 468.0,
+        "🍄MoguChat-JP": 307.0,
+        "⚡高速下载聚合": 324.0,
+        "🤖AI自动": 190.0
+      }
+    },
+    {
+      "domain": "api.moguchat.ai",
+      "optimal_group": "🍄MoguChat-JP",
+      "optimal_rtt_ms": 106.0,
+      "rtts": {
+        "🤖oixCloud自动": 129.0,
+        "🍄MoguChat-JP": 106.0,
+        "⚡高速下载聚合": 109.0,
+        "📈低延迟实时WS": 186.0,
+        "🌊大流量0.1x": 308.0,
+        "📱TG-DC5-亚太": 207.0,
+        "DIRECT": 367.0,
+        "🤖AI自动": 188.0
+      }
+    },
+    {
+      "domain": "moguchat.ai",
+      "optimal_group": "🍄MoguChat-JP",
+      "optimal_rtt_ms": 639.0,
+      "rtts": {
+        "🍄MoguChat-JP": 639.0,
+        "📈低延迟实时WS": 691.0,
+        "⚡高速下载聚合": 644.0,
+        "🤖oixCloud自动": 843.0,
+        "📱TG-DC5-亚太": 784.0,
+        "🤖AI自动": 758.0,
+        "🌊大流量0.1x": 968.0,
+        "DIRECT": 919.0
+      }
+    },
+    {
+      "domain": "www.perplexity.ai",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 342.0,
+      "rtts": {
+        "🌊大流量0.1x": 342.0,
+        "⚡高速下载聚合": 416.0,
+        "📈低延迟实时WS": 284.0,
+        "📱TG-DC5-亚太": 261.0,
+        "🍄MoguChat-JP": 371.0,
+        "🤖oixCloud自动": 599.0,
+        "🤖AI自动": 895.0
+      }
+    },
+    {
+      "domain": "grok.com",
+      "optimal_group": "🍄MoguChat-JP",
+      "optimal_rtt_ms": 576.0,
+      "rtts": {
+        "📱TG-DC5-亚太": 276.0,
+        "📈低延迟实时WS": 288.0,
+        "🤖AI自动": 1213.0,
+        "🍄MoguChat-JP": 576.0,
+        "🌊大流量0.1x": 754.0,
+        "⚡高速下载聚合": 780.0,
+        "🤖oixCloud自动": 809.0
+      }
+    },
+    {
+      "domain": "api.x.ai",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 252.0,
+      "rtts": {
+        "🌊大流量0.1x": 252.0,
+        "⚡高速下载聚合": 240.0,
+        "🤖oixCloud自动": 265.0,
+        "🍄MoguChat-JP": 251.0,
+        "📈低延迟实时WS": 299.0,
+        "📱TG-DC5-亚太": 314.0,
+        "🤖AI自动": 307.0
+      }
+    },
+    {
+      "domain": "api.groq.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 201.0,
+      "rtts": {
+        "DIRECT": 183.0,
+        "🌊大流量0.1x": 201.0,
+        "🤖oixCloud自动": 239.0,
+        "⚡高速下载聚合": 202.0,
+        "🍄MoguChat-JP": 199.0,
+        "📱TG-DC5-亚太": 266.0,
+        "📈低延迟实时WS": 275.0,
+        "🤖AI自动": 279.0
+      }
+    },
+    {
+      "domain": "api.mistral.ai",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 321.0,
+      "rtts": {
+        "🌊大流量0.1x": 321.0,
+        "⚡高速下载聚合": 343.0,
+        "📱TG-DC5-亚太": 1099.0,
+        "🍄MoguChat-JP": 550.0,
+        "📈低延迟实时WS": 689.0,
+        "🤖oixCloud自动": 786.0
+      }
+    },
+    {
+      "domain": "openrouter.ai",
+      "optimal_group": "🤖AI自动",
+      "optimal_rtt_ms": 118.0,
+      "rtts": {
+        "📱TG-DC5-亚太": 121.0,
+        "📈低延迟实时WS": 132.0,
+        "🌊大流量0.1x": 213.0,
+        "🤖AI自动": 118.0,
+        "🍄MoguChat-JP": 143.0,
+        "DIRECT": 224.0,
+        "⚡高速下载聚合": 163.0,
+        "🤖oixCloud自动": 281.0
+      }
+    },
+    {
+      "domain": "poe.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 331.0,
+      "rtts": {
+        "🤖oixCloud自动": 198.0,
+        "🌊大流量0.1x": 331.0,
+        "⚡高速下载聚合": 371.0,
+        "📈低延迟实时WS": 279.0,
+        "📱TG-DC5-亚太": 270.0,
+        "🍄MoguChat-JP": 377.0,
+        "🤖AI自动": 1498.0
+      }
+    },
+    {
+      "domain": "www.cursor.com",
+      "optimal_group": "🤖AI自动",
+      "optimal_rtt_ms": 80.0,
+      "rtts": {
+        "DIRECT": 78.0,
+        "🌊大流量0.1x": 162.0,
+        "📈低延迟实时WS": 83.0,
+        "📱TG-DC5-亚太": 93.0,
+        "⚡高速下载聚合": 92.0,
+        "🍄MoguChat-JP": 93.0,
+        "🤖oixCloud自动": 221.0,
+        "🤖AI自动": 80.0
+      }
+    },
+    {
+      "domain": "api.together.xyz",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 194.0,
+      "rtts": {
+        "🤖oixCloud自动": 221.0,
+        "🌊大流量0.1x": 194.0,
+        "🍄MoguChat-JP": 194.0,
+        "📈低延迟实时WS": 257.0,
+        "⚡高速下载聚合": 213.0,
+        "📱TG-DC5-亚太": 249.0,
+        "DIRECT": 190.0,
+        "🤖AI自动": 274.0
+      }
+    },
+    {
+      "domain": "replicate.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 404.0,
+      "rtts": {
+        "🌊大流量0.1x": 404.0,
+        "🤖oixCloud自动": 411.0,
+        "DIRECT": 410.0,
+        "⚡高速下载聚合": 413.0,
+        "🍄MoguChat-JP": 400.0,
+        "📈低延迟实时WS": 451.0,
+        "📱TG-DC5-亚太": 475.0,
+        "🤖AI自动": 456.0
+      }
+    },
+    {
+      "domain": "www.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 63.0,
+      "rtts": {
+        "🤖oixCloud自动": 63.0,
+        "📈低延迟实时WS": 70.0,
+        "🌊大流量0.1x": 151.0,
+        "📱TG-DC5-亚太": 69.0,
+        "⚡高速下载聚合": 91.0,
+        "🤖AI自动": 115.0,
+        "🍄MoguChat-JP": 89.0
+      }
+    },
+    {
+      "domain": "accounts.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 79.0,
+      "rtts": {
+        "🤖oixCloud自动": 79.0,
+        "📱TG-DC5-亚太": 76.0,
+        "📈低延迟实时WS": 79.0,
+        "⚡高速下载聚合": 134.0,
+        "🍄MoguChat-JP": 135.0,
+        "🌊大流量0.1x": 228.0,
+        "🤖AI自动": 130.0
+      }
+    },
+    {
+      "domain": "mail.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 207.0,
+      "rtts": {
+        "🤖oixCloud自动": 207.0,
+        "🌊大流量0.1x": 182.0,
+        "⚡高速下载聚合": 191.0,
+        "🍄MoguChat-JP": 189.0,
+        "🤖AI自动": 262.0,
+        "📈低延迟实时WS": 245.0,
+        "📱TG-DC5-亚太": 288.0
+      }
+    },
+    {
+      "domain": "drive.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 257.0,
+      "rtts": {
+        "🌊大流量0.1x": 212.0,
+        "🤖oixCloud自动": 257.0,
+        "⚡高速下载聚合": 245.0,
+        "🍄MoguChat-JP": 239.0,
+        "📈低延迟实时WS": 316.0,
+        "📱TG-DC5-亚太": 317.0,
+        "🤖AI自动": 304.0
+      }
+    },
+    {
+      "domain": "docs.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 248.0,
+      "rtts": {
+        "🤖oixCloud自动": 248.0,
+        "🌊大流量0.1x": 215.0,
+        "⚡高速下载聚合": 246.0,
+        "📈低延迟实时WS": 289.0,
+        "🍄MoguChat-JP": 242.0,
+        "📱TG-DC5-亚太": 295.0,
+        "🤖AI自动": 362.0
+      }
+    },
+    {
+      "domain": "play.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 1125.0,
+      "rtts": {
+        "🌊大流量0.1x": 217.0,
+        "📈低延迟实时WS": 287.0,
+        "🍄MoguChat-JP": 312.0,
+        "⚡高速下载聚合": 1191.0,
+        "🤖AI自动": 1350.0,
+        "📱TG-DC5-亚太": 1329.0,
+        "🤖oixCloud自动": 1125.0
+      }
+    },
+    {
+      "domain": "console.cloud.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 105.0,
+      "rtts": {
+        "🤖oixCloud自动": 105.0,
+        "📈低延迟实时WS": 103.0,
+        "📱TG-DC5-亚太": 101.0,
+        "🌊大流量0.1x": 212.0,
+        "🍄MoguChat-JP": 160.0,
+        "⚡高速下载聚合": 180.0
+      }
+    },
+    {
+      "domain": "console.firebase.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 360.0,
+      "rtts": {
+        "📈低延迟实时WS": 78.0,
+        "📱TG-DC5-亚太": 85.0,
+        "🤖AI自动": 126.0,
+        "🤖oixCloud自动": 360.0,
+        "🌊大流量0.1x": 535.0,
+        "⚡高速下载聚合": 492.0,
+        "🍄MoguChat-JP": 527.0
+      }
+    },
+    {
+      "domain": "play.googleapis.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 162.0,
+      "rtts": {
+        "🤖oixCloud自动": 162.0,
+        "📈低延迟实时WS": 165.0,
+        "📱TG-DC5-亚太": 166.0,
+        "🤖AI自动": 183.0,
+        "⚡高速下载聚合": 194.0,
+        "🍄MoguChat-JP": 192.0,
+        "🌊大流量0.1x": 272.0
+      }
+    },
+    {
+      "domain": "play-fe.googleapis.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 169.0,
+      "rtts": {
+        "🤖oixCloud自动": 169.0,
+        "📈低延迟实时WS": 170.0,
+        "📱TG-DC5-亚太": 169.0,
+        "🌊大流量0.1x": 256.0,
+        "⚡高速下载聚合": 193.0,
+        "🍄MoguChat-JP": 191.0,
+        "🤖AI自动": 251.0
+      }
+    },
+    {
+      "domain": "www.okx.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 110.0,
+      "rtts": {
+        "🤖oixCloud自动": 110.0,
+        "📈低延迟实时WS": 116.0,
+        "📱TG-DC5-亚太": 146.0,
+        "🍄MoguChat-JP": 167.0,
+        "⚡高速下载聚合": 248.0,
+        "🌊大流量0.1x": 321.0,
+        "🤖AI自动": 175.0
+      }
+    },
+    {
+      "domain": "www.binance.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 79.0,
+      "rtts": {
+        "🤖oixCloud自动": 79.0,
+        "🌊大流量0.1x": 156.0,
+        "🍄MoguChat-JP": 91.0,
+        "⚡高速下载聚合": 100.0,
+        "📈低延迟实时WS": 74.0,
+        "📱TG-DC5-亚太": 66.0,
+        "🤖AI自动": 157.0
+      }
+    },
+    {
+      "domain": "www.bybit.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 158.0,
+      "rtts": {
+        "🤖oixCloud自动": 158.0,
+        "📈低延迟实时WS": 228.0,
+        "📱TG-DC5-亚太": 237.0,
+        "⚡高速下载聚合": 396.0,
+        "🍄MoguChat-JP": 414.0,
+        "🌊大流量0.1x": 565.0,
+        "🤖AI自动": 874.0
+      }
+    },
+    {
+      "domain": "www.coinbase.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 148.0,
+      "rtts": {
+        "🤖oixCloud自动": 148.0,
+        "📱TG-DC5-亚太": 269.0,
+        "📈低延迟实时WS": 273.0,
+        "🌊大流量0.1x": 322.0,
+        "⚡高速下载聚合": 399.0,
+        "🍄MoguChat-JP": 404.0,
+        "🤖AI自动": 1229.0
+      }
+    },
+    {
+      "domain": "dashboard.stripe.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 225.0,
+      "rtts": {
+        "🌊大流量0.1x": 198.0,
+        "🤖oixCloud自动": 225.0,
+        "DIRECT": 275.0,
+        "📈低延迟实时WS": 276.0,
+        "⚡高速下载聚合": 233.0,
+        "🍄MoguChat-JP": 230.0,
+        "📱TG-DC5-亚太": 279.0,
+        "🤖AI自动": 362.0
+      }
+    },
+    {
+      "domain": "api.stripe.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 94.0,
+      "rtts": {
+        "DIRECT": 68.0,
+        "🤖oixCloud自动": 94.0,
+        "📈低延迟实时WS": 63.0,
+        "⚡高速下载聚合": 90.0,
+        "🍄MoguChat-JP": 94.0,
+        "🌊大流量0.1x": 172.0,
+        "📱TG-DC5-亚太": 71.0,
+        "🤖AI自动": 72.0
+      }
+    },
+    {
+      "domain": "www.paypal.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 303.0,
+      "rtts": {
+        "🌊大流量0.1x": 315.0,
+        "📈低延迟实时WS": 198.0,
+        "📱TG-DC5-亚太": 207.0,
+        "⚡高速下载聚合": 373.0,
+        "🍄MoguChat-JP": 370.0,
+        "🤖oixCloud自动": 303.0,
+        "DIRECT": 286.0,
+        "🤖AI自动": 1379.0
+      }
+    },
+    {
+      "domain": "wise.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 1174.0,
+      "rtts": {
+        "📈低延迟实时WS": 660.0,
+        "📱TG-DC5-亚太": 666.0,
+        "🍄MoguChat-JP": 711.0,
+        "⚡高速下载聚合": 730.0,
+        "DIRECT": 765.0,
+        "🌊大流量0.1x": 1175.0,
+        "🤖AI自动": 684.0,
+        "🤖oixCloud自动": 1174.0
+      }
+    },
+    {
+      "domain": "appstoreconnect.apple.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 224.0,
+      "rtts": {
+        "🍄MoguChat-JP": 88.0,
+        "⚡高速下载聚合": 87.0,
+        "📈低延迟实时WS": 70.0,
+        "📱TG-DC5-亚太": 72.0,
+        "🤖oixCloud自动": 224.0,
+        "🌊大流量0.1x": 222.0,
+        "DIRECT": 739.0,
+        "🤖AI自动": 333.0
+      }
+    },
+    {
+      "domain": "developer.apple.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 61.0,
+      "rtts": {
+        "DIRECT": 32.0,
+        "🤖oixCloud自动": 61.0,
+        "🌊大流量0.1x": 152.0,
+        "📈低延迟实时WS": 66.0,
+        "📱TG-DC5-亚太": 75.0,
+        "⚡高速下载聚合": 90.0,
+        "🍄MoguChat-JP": 92.0,
+        "🤖AI自动": 395.0
+      }
+    },
+    {
+      "domain": "www.amazon.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 247.0,
+      "rtts": {
+        "🤖oixCloud自动": 247.0,
+        "🌊大流量0.1x": 229.0,
+        "⚡高速下载聚合": 251.0,
+        "DIRECT": 257.0,
+        "🍄MoguChat-JP": 266.0,
+        "📱TG-DC5-亚太": 295.0,
+        "📈低延迟实时WS": 300.0,
+        "🤖AI自动": 388.0
+      }
+    },
+    {
+      "domain": "x.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 240.0,
+      "rtts": {
+        "🤖oixCloud自动": 240.0,
+        "🌊大流量0.1x": 225.0,
+        "⚡高速下载聚合": 255.0,
+        "🍄MoguChat-JP": 249.0,
+        "📈低延迟实时WS": 303.0,
+        "📱TG-DC5-亚太": 294.0,
+        "🤖AI自动": 329.0
+      }
+    },
+    {
+      "domain": "flora.web.telegram.org",
+      "optimal_group": "📱TG-DC5-亚太",
+      "optimal_rtt_ms": 72.0,
+      "rtts": {
+        "🤖oixCloud自动": 122.0,
+        "📱TG-DC5-亚太": 72.0,
+        "📈低延迟实时WS": 73.0,
+        "🍄MoguChat-JP": 147.0,
+        "⚡高速下载聚合": 166.0,
+        "🤖AI自动": 99.0,
+        "🌊大流量0.1x": 352.0
+      }
+    },
+    {
+      "domain": "venus.web.telegram.org",
+      "optimal_group": "📱TG-DC5-亚太",
+      "optimal_rtt_ms": 265.0,
+      "rtts": {
+        "🤖oixCloud自动": 263.0,
+        "🌊大流量0.1x": 286.0,
+        "📈低延迟实时WS": 261.0,
+        "📱TG-DC5-亚太": 265.0,
+        "⚡高速下载聚合": 428.0,
+        "🍄MoguChat-JP": 434.0,
+        "🤖AI自动": 273.0
+      }
+    },
+    {
+      "domain": "pluto.web.telegram.org",
+      "optimal_group": "📱TG-DC5-亚太",
+      "optimal_rtt_ms": 282.0,
+      "rtts": {
+        "🌊大流量0.1x": 211.0,
+        "🤖oixCloud自动": 276.0,
+        "⚡高速下载聚合": 253.0,
+        "🍄MoguChat-JP": 259.0,
+        "📱TG-DC5-亚太": 282.0,
+        "📈低延迟实时WS": 292.0,
+        "🤖AI自动": 303.0
+      }
+    },
+    {
+      "domain": "api.telegram.org",
+      "optimal_group": "📱TG-DC5-亚太",
+      "optimal_rtt_ms": 317.0,
+      "rtts": {
+        "🌊大流量0.1x": 286.0,
+        "🤖oixCloud自动": 285.0,
+        "🤖AI自动": 287.0,
+        "⚡高速下载聚合": 358.0,
+        "📈低延迟实时WS": 266.0,
+        "📱TG-DC5-亚太": 317.0,
+        "🍄MoguChat-JP": 428.0
+      }
+    },
+    {
+      "domain": "t.me",
+      "optimal_group": "📱TG-DC5-亚太",
+      "optimal_rtt_ms": 342.0,
+      "rtts": {
+        "🤖oixCloud自动": 281.0,
+        "🌊大流量0.1x": 326.0,
+        "⚡高速下载聚合": 353.0,
+        "🤖AI自动": 287.0,
+        "🍄MoguChat-JP": 384.0,
+        "📈低延迟实时WS": 291.0,
+        "📱TG-DC5-亚太": 342.0
+      }
+    },
+    {
+      "domain": "openmarket.xyz",
+      "optimal_group": "📈低延迟实时WS",
+      "optimal_rtt_ms": 87.0,
+      "rtts": {
+        "🤖oixCloud自动": 155.0,
+        "📈低延迟实时WS": 87.0,
+        "📱TG-DC5-亚太": 85.0,
+        "⚡高速下载聚合": 182.0,
+        "DIRECT": 236.0,
+        "🍄MoguChat-JP": 161.0,
+        "🌊大流量0.1x": 353.0,
+        "🤖AI自动": 134.0
+      }
+    },
+    {
+      "domain": "chart-edge.openmarket.xyz",
+      "optimal_group": "📈低延迟实时WS",
+      "optimal_rtt_ms": 252.0,
+      "rtts": {
+        "📈低延迟实时WS": 252.0,
+        "🌊大流量0.1x": 336.0,
+        "🤖oixCloud自动": 317.0,
+        "📱TG-DC5-亚太": 264.0,
+        "🍄MoguChat-JP": 348.0,
+        "🤖AI自动": 246.0,
+        "⚡高速下载聚合": 360.0,
+        "DIRECT": 408.0
+      }
+    },
+    {
+      "domain": "discord.com",
+      "optimal_group": "🍄MoguChat-JP",
+      "optimal_rtt_ms": 131.0,
+      "rtts": {
+        "🤖oixCloud自动": 237.0,
+        "📱TG-DC5-亚太": 114.0,
+        "📈低延迟实时WS": 133.0,
+        "🌊大流量0.1x": 200.0,
+        "⚡高速下载聚合": 132.0,
+        "🍄MoguChat-JP": 131.0,
+        "🤖AI自动": 159.0
+      }
+    },
+    {
+      "domain": "gateway.discord.gg",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 234.0,
+      "rtts": {
+        "🌊大流量0.1x": 234.0,
+        "⚡高速下载聚合": 267.0,
+        "🤖oixCloud自动": 277.0,
+        "🍄MoguChat-JP": 262.0,
+        "📈低延迟实时WS": 314.0,
+        "📱TG-DC5-亚太": 343.0,
+        "🤖AI自动": 336.0
+      }
+    },
+    {
+      "domain": "web.whatsapp.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 185.0,
+      "rtts": {
+        "🌊大流量0.1x": 185.0,
+        "📈低延迟实时WS": 234.0,
+        "⚡高速下载聚合": 236.0,
+        "📱TG-DC5-亚太": 265.0,
+        "🍄MoguChat-JP": 290.0,
+        "🤖AI自动": 280.0
+      }
+    },
+    {
+      "domain": "github.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 102.0,
+      "rtts": {
+        "DIRECT": 91.0,
+        "🤖oixCloud自动": 102.0,
+        "🌊大流量0.1x": 173.0,
+        "⚡高速下载聚合": 104.0,
+        "📈低延迟实时WS": 78.0,
+        "📱TG-DC5-亚太": 81.0,
+        "🍄MoguChat-JP": 107.0,
+        "🤖AI自动": 108.0
+      }
+    },
+    {
+      "domain": "api.github.com",
+      "optimal_group": "🤖AI自动",
+      "optimal_rtt_ms": 74.0,
+      "rtts": {
+        "DIRECT": 92.0,
+        "🤖AI自动": 74.0,
+        "📈低延迟实时WS": 71.0,
+        "📱TG-DC5-亚太": 74.0,
+        "⚡高速下载聚合": 92.0,
+        "🍄MoguChat-JP": 95.0,
+        "🌊大流量0.1x": 173.0,
+        "🤖oixCloud自动": 211.0
+      }
+    },
+    {
+      "domain": "raw.githubusercontent.com",
+      "optimal_group": "🤖AI自动",
+      "optimal_rtt_ms": 71.0,
+      "rtts": {
+        "DIRECT": 153.0,
+        "🌊大流量0.1x": 155.0,
+        "⚡高速下载聚合": 89.0,
+        "📈低延迟实时WS": 69.0,
+        "🤖AI自动": 71.0,
+        "🍄MoguChat-JP": 89.0,
+        "📱TG-DC5-亚太": 76.0,
+        "🤖oixCloud自动": 123.0
+      }
+    },
+    {
+      "domain": "gist.github.com",
+      "optimal_group": "⚡高速下载聚合",
+      "optimal_rtt_ms": 95.0,
+      "rtts": {
+        "⚡高速下载聚合": 95.0,
+        "🤖oixCloud自动": 96.0,
+        "🌊大流量0.1x": 174.0,
+        "📈低延迟实时WS": 79.0,
+        "📱TG-DC5-亚太": 81.0,
+        "🍄MoguChat-JP": 97.0,
+        "🤖AI自动": 98.0
+      }
+    },
+    {
+      "domain": "gitlab.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 304.0,
+      "rtts": {
+        "🤖oixCloud自动": 311.0,
+        "🌊大流量0.1x": 304.0,
+        "⚡高速下载聚合": 328.0,
+        "🍄MoguChat-JP": 295.0,
+        "DIRECT": 322.0,
+        "📱TG-DC5-亚太": 383.0,
+        "📈低延迟实时WS": 382.0,
+        "🤖AI自动": 382.0
+      }
+    },
+    {
+      "domain": "bitbucket.org",
+      "optimal_group": "⚡高速下载聚合",
+      "optimal_rtt_ms": 392.0,
+      "rtts": {
+        "🤖oixCloud自动": 419.0,
+        "⚡高速下载聚合": 392.0,
+        "🍄MoguChat-JP": 455.0,
+        "DIRECT": 622.0,
+        "🌊大流量0.1x": 489.0,
+        "📈低延迟实时WS": 492.0,
+        "🤖AI自动": 519.0,
+        "📱TG-DC5-亚太": 609.0
+      }
+    },
+    {
+      "domain": "www.figma.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 64.0,
+      "rtts": {
+        "🤖oixCloud自动": 64.0,
+        "🌊大流量0.1x": 156.0,
+        "⚡高速下载聚合": 96.0,
+        "🍄MoguChat-JP": 96.0,
+        "DIRECT": 178.0,
+        "📈低延迟实时WS": 71.0,
+        "🤖AI自动": 160.0,
+        "📱TG-DC5-亚太": 76.0
+      }
+    },
+    {
+      "domain": "vercel.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 124.0,
+      "rtts": {
+        "DIRECT": 120.0,
+        "🤖oixCloud自动": 124.0,
+        "📈低延迟实时WS": 123.0,
+        "⚡高速下载聚合": 132.0,
+        "🌊大流量0.1x": 187.0,
+        "📱TG-DC5-亚太": 127.0,
+        "🍄MoguChat-JP": 163.0,
+        "🤖AI自动": 178.0
+      }
+    },
+    {
+      "domain": "www.netlify.com",
+      "optimal_group": "🤖AI自动",
+      "optimal_rtt_ms": 87.0,
+      "rtts": {
+        "🤖oixCloud自动": 111.0,
+        "DIRECT": 83.0,
+        "📈低延迟实时WS": 72.0,
+        "📱TG-DC5-亚太": 75.0,
+        "⚡高速下载聚合": 94.0,
+        "🌊大流量0.1x": 160.0,
+        "🍄MoguChat-JP": 103.0,
+        "🤖AI自动": 87.0
+      }
+    },
+    {
+      "domain": "dash.cloudflare.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 138.0,
+      "rtts": {
+        "🤖oixCloud自动": 138.0,
+        "📈低延迟实时WS": 271.0,
+        "🌊大流量0.1x": 335.0,
+        "📱TG-DC5-亚太": 274.0,
+        "⚡高速下载聚合": 410.0,
+        "🍄MoguChat-JP": 391.0,
+        "🤖AI自动": 1531.0
+      }
+    },
+    {
+      "domain": "cp.cloudflare.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 65.0,
+      "rtts": {
+        "🤖oixCloud自动": 65.0,
+        "📈低延迟实时WS": 72.0,
+        "⚡高速下载聚合": 91.0,
+        "📱TG-DC5-亚太": 88.0,
+        "🌊大流量0.1x": 158.0,
+        "🍄MoguChat-JP": 91.0,
+        "🤖AI自动": 105.0,
+        "DIRECT": 184.0
+      }
+    },
+    {
+      "domain": "supabase.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 110.0,
+      "rtts": {
+        "🤖oixCloud自动": 110.0,
+        "DIRECT": 117.0,
+        "📱TG-DC5-亚太": 100.0,
+        "📈低延迟实时WS": 112.0,
+        "⚡高速下载聚合": 131.0,
+        "🤖AI自动": 126.0,
+        "🍄MoguChat-JP": 142.0,
+        "🌊大流量0.1x": 327.0
+      }
+    },
+    {
+      "domain": "linear.app",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 253.0,
+      "rtts": {
+        "🤖oixCloud自动": 295.0,
+        "🌊大流量0.1x": 253.0,
+        "⚡高速下载聚合": 286.0,
+        "📱TG-DC5-亚太": 356.0,
+        "DIRECT": 285.0,
+        "📈低延迟实时WS": 349.0,
+        "🍄MoguChat-JP": 285.0,
+        "🤖AI自动": 377.0
+      }
+    },
+    {
+      "domain": "www.notion.so",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 62.0,
+      "rtts": {
+        "🤖oixCloud自动": 62.0,
+        "📱TG-DC5-亚太": 70.0,
+        "🌊大流量0.1x": 162.0,
+        "⚡高速下载聚合": 96.0,
+        "DIRECT": 141.0,
+        "🍄MoguChat-JP": 90.0,
+        "📈低延迟实时WS": 76.0,
+        "🤖AI自动": 117.0
+      }
+    },
+    {
+      "domain": "slack.com",
+      "optimal_group": "⚡高速下载聚合",
+      "optimal_rtt_ms": 94.0,
+      "rtts": {
+        "⚡高速下载聚合": 94.0,
+        "🤖oixCloud自动": 285.0,
+        "🌊大流量0.1x": 271.0,
+        "🍄MoguChat-JP": 245.0,
+        "📱TG-DC5-亚太": 287.0,
+        "DIRECT": 327.0,
+        "📈低延迟实时WS": 298.0,
+        "🤖AI自动": 350.0
+      }
+    },
+    {
+      "domain": "stackoverflow.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 232.0,
+      "rtts": {
+        "📈低延迟实时WS": 264.0,
+        "📱TG-DC5-亚太": 268.0,
+        "🤖oixCloud自动": 241.0,
+        "DIRECT": 656.0,
+        "🌊大流量0.1x": 232.0,
+        "⚡高速下载聚合": 243.0,
+        "🍄MoguChat-JP": 230.0,
+        "🤖AI自动": 833.0
+      }
+    },
+    {
+      "domain": "developer.mozilla.org",
+      "optimal_group": "🤖AI自动",
+      "optimal_rtt_ms": 81.0,
+      "rtts": {
+        "🤖oixCloud自动": 97.0,
+        "⚡高速下载聚合": 90.0,
+        "🌊大流量0.1x": 155.0,
+        "📱TG-DC5-亚太": 69.0,
+        "🍄MoguChat-JP": 95.0,
+        "📈低延迟实时WS": 81.0,
+        "DIRECT": 161.0,
+        "🤖AI自动": 81.0
+      }
+    },
+    {
+      "domain": "developer.android.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 860.0,
+      "rtts": {
+        "🌊大流量0.1x": 860.0,
+        "🤖oixCloud自动": 1244.0,
+        "⚡高速下载聚合": 909.0,
+        "📈低延迟实时WS": 1138.0,
+        "🤖AI自动": 1286.0
+      }
+    },
+    {
+      "domain": "news.ycombinator.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 161.0,
+      "rtts": {
+        "🌊大流量0.1x": 161.0,
+        "🤖oixCloud自动": 197.0,
+        "⚡高速下载聚合": 209.0,
+        "🍄MoguChat-JP": 215.0,
+        "📈低延迟实时WS": 235.0,
+        "📱TG-DC5-亚太": 254.0,
+        "🤖AI自动": 277.0
+      }
+    },
+    {
+      "domain": "www.reddit.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 251.0,
+      "rtts": {
+        "🤖oixCloud自动": 251.0,
+        "📈低延迟实时WS": 214.0,
+        "📱TG-DC5-亚太": 207.0,
+        "🌊大流量0.1x": 319.0,
+        "⚡高速下载聚合": 367.0,
+        "🍄MoguChat-JP": 376.0,
+        "🤖AI自动": 416.0
+      }
+    },
+    {
+      "domain": "en.wikipedia.org",
+      "optimal_group": "🤖AI自动",
+      "optimal_rtt_ms": 73.0,
+      "rtts": {
+        "🤖oixCloud自动": 118.0,
+        "🌊大流量0.1x": 152.0,
+        "📈低延迟实时WS": 69.0,
+        "📱TG-DC5-亚太": 64.0,
+        "🍄MoguChat-JP": 156.0,
+        "⚡高速下载聚合": 168.0,
+        "🤖AI自动": 73.0
+      }
+    },
+    {
+      "domain": "medium.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 70.0,
+      "rtts": {
+        "🤖oixCloud自动": 70.0,
+        "⚡高速下载聚合": 92.0,
+        "🌊大流量0.1x": 165.0,
+        "📈低延迟实时WS": 70.0,
+        "📱TG-DC5-亚太": 75.0,
+        "🍄MoguChat-JP": 95.0,
+        "🤖AI自动": 130.0
+      }
+    },
+    {
+      "domain": "substack.com",
+      "optimal_group": "⚡高速下载聚合",
+      "optimal_rtt_ms": 476.0,
+      "rtts": {
+        "⚡高速下载聚合": 476.0,
+        "🌊大流量0.1x": 767.0,
+        "📱TG-DC5-亚太": 560.0,
+        "🍄MoguChat-JP": 946.0,
+        "🤖oixCloud自动": 903.0,
+        "📈低延迟实时WS": 722.0,
+        "🤖AI自动": 979.0
+      }
+    },
+    {
+      "domain": "aws.amazon.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 200.0,
+      "rtts": {
+        "🌊大流量0.1x": 200.0,
+        "🤖oixCloud自动": 301.0,
+        "DIRECT": 174.0,
+        "⚡高速下载聚合": 221.0,
+        "📈低延迟实时WS": 268.0,
+        "📱TG-DC5-亚太": 349.0,
+        "🍄MoguChat-JP": 217.0,
+        "🤖AI自动": 366.0
+      }
+    },
+    {
+      "domain": "portal.azure.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 69.0,
+      "rtts": {
+        "DIRECT": 64.0,
+        "🤖oixCloud自动": 69.0,
+        "🌊大流量0.1x": 156.0,
+        "⚡高速下载聚合": 91.0,
+        "📈低延迟实时WS": 74.0,
+        "🍄MoguChat-JP": 89.0,
+        "📱TG-DC5-亚太": 77.0,
+        "🤖AI自动": 72.0
+      }
+    },
+    {
+      "domain": "www.datadoghq.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 72.0,
+      "rtts": {
+        "🤖oixCloud自动": 72.0,
+        "🌊大流量0.1x": 154.0,
+        "📱TG-DC5-亚太": 66.0,
+        "📈低延迟实时WS": 74.0,
+        "🤖AI自动": 73.0,
+        "DIRECT": 183.0,
+        "⚡高速下载聚合": 430.0,
+        "🍄MoguChat-JP": 432.0
+      }
+    },
+    {
+      "domain": "sentry.io",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 218.0,
+      "rtts": {
+        "🤖oixCloud自动": 251.0,
+        "🌊大流量0.1x": 218.0,
+        "DIRECT": 265.0,
+        "📈低延迟实时WS": 287.0,
+        "⚡高速下载聚合": 246.0,
+        "📱TG-DC5-亚太": 293.0,
+        "🍄MoguChat-JP": 250.0,
+        "🤖AI自动": 307.0
+      }
+    },
+    {
+      "domain": "tailscale.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 133.0,
+      "rtts": {
+        "🤖oixCloud自动": 133.0,
+        "🤖AI自动": 173.0,
+        "DIRECT": 270.0,
+        "🍄MoguChat-JP": 147.0,
+        "🌊大流量0.1x": 302.0,
+        "⚡高速下载聚合": 269.0,
+        "📈低延迟实时WS": 210.0,
+        "📱TG-DC5-亚太": 199.0
+      }
+    },
+    {
+      "domain": "www.npmjs.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 147.0,
+      "rtts": {
+        "🤖oixCloud自动": 147.0,
+        "🌊大流量0.1x": 344.0,
+        "📱TG-DC5-亚太": 271.0,
+        "📈低延迟实时WS": 272.0,
+        "DIRECT": 469.0,
+        "🤖AI自动": 373.0,
+        "⚡高速下载聚合": 440.0,
+        "🍄MoguChat-JP": 408.0
+      }
+    },
+    {
+      "domain": "pkg.go.dev",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 252.0,
+      "rtts": {
+        "🤖oixCloud自动": 308.0,
+        "🌊大流量0.1x": 252.0,
+        "📱TG-DC5-亚太": 308.0,
+        "🍄MoguChat-JP": 258.0,
+        "⚡高速下载聚合": 271.0,
+        "📈低延迟实时WS": 317.0,
+        "DIRECT": 284.0,
+        "🤖AI自动": 349.0
+      }
+    },
+    {
+      "domain": "docs.rs",
+      "optimal_group": "🍄MoguChat-JP",
+      "optimal_rtt_ms": 103.0,
+      "rtts": {
+        "🤖oixCloud自动": 109.0,
+        "🍄MoguChat-JP": 103.0,
+        "🌊大流量0.1x": 165.0,
+        "⚡高速下载聚合": 109.0,
+        "📱TG-DC5-亚太": 91.0,
+        "📈低延迟实时WS": 88.0,
+        "🤖AI自动": 111.0,
+        "DIRECT": 139.0
+      }
+    },
+    {
+      "domain": "www.bloomberg.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 262.0,
+      "rtts": {
+        "🤖oixCloud自动": 262.0,
+        "📈低延迟实时WS": 302.0,
+        "📱TG-DC5-亚太": 325.0,
+        "⚡高速下载聚合": 403.0,
+        "🍄MoguChat-JP": 406.0,
+        "🌊大流量0.1x": 436.0,
+        "🤖AI自动": 727.0
+      }
+    },
+    {
+      "domain": "e31084.a.akamaiedge.net",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 9999.0,
+      "rtts": {}
+    },
+    {
+      "domain": "vcode-od.vivo.com.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 48.0,
+      "rtts": {
+        "DIRECT": 48.0,
+        "🤖oixCloud自动": 152.0,
+        "📈低延迟实时WS": 174.0,
+        "📱TG-DC5-亚太": 170.0
+      }
+    },
+    {
+      "domain": "log.tailscale.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 213.0,
+      "rtts": {
+        "🌊大流量0.1x": 213.0,
+        "DIRECT": 246.0,
+        "⚡高速下载聚合": 229.0,
+        "🤖oixCloud自动": 271.0,
+        "🍄MoguChat-JP": 236.0,
+        "🤖AI自动": 326.0,
+        "📱TG-DC5-亚太": 287.0,
+        "📈低延迟实时WS": 289.0
+      }
+    },
+    {
+      "domain": "signaler-pa.clients6.google.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 194.0,
+      "rtts": {
+        "🤖oixCloud自动": 215.0,
+        "🌊大流量0.1x": 194.0,
+        "📱TG-DC5-亚太": 252.0,
+        "📈低延迟实时WS": 269.0,
+        "🍄MoguChat-JP": 280.0,
+        "🤖AI自动": 284.0,
+        "⚡高速下载聚合": 285.0,
+        "DIRECT": 445.0
+      }
+    },
+    {
+      "domain": "nexus-websocket-a.intercom.io",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 224.0,
+      "rtts": {
+        "🌊大流量0.1x": 224.0,
+        "⚡高速下载聚合": 245.0,
+        "🍄MoguChat-JP": 246.0,
+        "🤖oixCloud自动": 269.0,
+        "🤖AI自动": 357.0,
+        "📈低延迟实时WS": 295.0,
+        "📱TG-DC5-亚太": 304.0
+      }
+    },
+    {
+      "domain": "connectivitycheck.gstatic.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 274.0,
+      "rtts": {
+        "DIRECT": 50.0,
+        "🤖oixCloud自动": 66.0,
+        "📈低延迟实时WS": 75.0,
+        "📱TG-DC5-亚太": 70.0,
+        "⚡高速下载聚合": 94.0,
+        "🍄MoguChat-JP": 92.0,
+        "🤖AI自动": 99.0,
+        "🌊大流量0.1x": 274.0
+      }
+    },
+    {
+      "domain": "p.qlogo.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 25.0,
+      "rtts": {
+        "DIRECT": 25.0,
+        "🤖oixCloud自动": 81.0,
+        "⚡高速下载聚合": 139.0,
+        "🍄MoguChat-JP": 145.0,
+        "📱TG-DC5-亚太": 116.0,
+        "📈低延迟实时WS": 124.0,
+        "🤖AI自动": 180.0
+      }
+    },
+    {
+      "domain": "ssl.gstatic.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 170.0,
+      "rtts": {
+        "DIRECT": 50.0,
+        "🤖oixCloud自动": 74.0,
+        "📈低延迟实时WS": 72.0,
+        "📱TG-DC5-亚太": 72.0,
+        "🍄MoguChat-JP": 89.0,
+        "⚡高速下载聚合": 99.0,
+        "🌊大流量0.1x": 170.0,
+        "🤖AI自动": 124.0
+      }
+    },
+    {
+      "domain": "ttnet-dig.larksuite.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 94.0,
+      "rtts": {
+        "DIRECT": 94.0,
+        "📱TG-DC5-亚太": 354.0,
+        "📈低延迟实时WS": 399.0,
+        "🤖AI自动": 510.0,
+        "⚡高速下载聚合": 592.0,
+        "🤖oixCloud自动": 148.0,
+        "🌊大流量0.1x": 330.0,
+        "🍄MoguChat-JP": 187.0
+      }
+    },
+    {
+      "domain": "internal-api-security-sg.larksuite.com.ttdns2.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 9999.0,
+      "rtts": {}
+    },
+    {
+      "domain": "bridge.claudeusercontent.com",
+      "optimal_group": "🤖AI自动",
+      "optimal_rtt_ms": 79.0,
+      "rtts": {
+        "📱TG-DC5-亚太": 72.0,
+        "📈低延迟实时WS": 84.0,
+        "🌊大流量0.1x": 162.0,
+        "🤖AI自动": 79.0,
+        "⚡高速下载聚合": 96.0,
+        "🍄MoguChat-JP": 95.0,
+        "🤖oixCloud自动": 200.0,
+        "DIRECT": 196.0
+      }
+    },
+    {
+      "domain": "ab.chatgpt.com",
+      "optimal_group": "⚡高速下载聚合",
+      "optimal_rtt_ms": 91.0,
+      "rtts": {
+        "📈低延迟实时WS": 80.0,
+        "📱TG-DC5-亚太": 87.0,
+        "⚡高速下载聚合": 91.0,
+        "🤖AI自动": 113.0,
+        "🍄MoguChat-JP": 105.0,
+        "🌊大流量0.1x": 255.0,
+        "🤖oixCloud自动": 219.0
+      }
+    },
+    {
+      "domain": "vcode-or.vivo.com.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 31.0,
+      "rtts": {
+        "DIRECT": 31.0,
+        "📱TG-DC5-亚太": 142.0,
+        "📈低延迟实时WS": 154.0,
+        "🤖oixCloud自动": 198.0
+      }
+    },
+    {
+      "domain": "api5-normal-lf.doubao.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 40.0,
+      "rtts": {
+        "DIRECT": 40.0,
+        "📈低延迟实时WS": 151.0,
+        "📱TG-DC5-亚太": 152.0,
+        "⚡高速下载聚合": 190.0,
+        "🤖AI自动": 171.0,
+        "🍄MoguChat-JP": 191.0,
+        "🌊大流量0.1x": 349.0,
+        "🤖oixCloud自动": 258.0
+      }
+    },
+    {
+      "domain": "rr5---sn-aj2im9-5q.googlevideo.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 168.0,
+      "rtts": {
+        "🌊大流量0.1x": 168.0,
+        "⚡高速下载聚合": 195.0,
+        "🍄MoguChat-JP": 194.0,
+        "🤖oixCloud自动": 638.0,
+        "📱TG-DC5-亚太": 240.0,
+        "📈低延迟实时WS": 252.0,
+        "🤖AI自动": 295.0
+      }
+    },
+    {
+      "domain": "api.knock.app",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 208.0,
+      "rtts": {
+        "🌊大流量0.1x": 208.0,
+        "DIRECT": 235.0,
+        "🤖oixCloud自动": 259.0,
+        "⚡高速下载聚合": 224.0,
+        "🍄MoguChat-JP": 230.0,
+        "🤖AI自动": 305.0,
+        "📈低延迟实时WS": 277.0,
+        "📱TG-DC5-亚太": 273.0
+      }
+    },
+    {
+      "domain": "alive.github.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 324.0,
+      "rtts": {
+        "🌊大流量0.1x": 324.0,
+        "DIRECT": 346.0,
+        "🤖oixCloud自动": 377.0,
+        "⚡高速下载聚合": 340.0,
+        "🍄MoguChat-JP": 361.0,
+        "🤖AI自动": 426.0,
+        "📈低延迟实时WS": 429.0,
+        "📱TG-DC5-亚太": 479.0
+      }
+    },
+    {
+      "domain": "content-autofill.googleapis.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 64.0,
+      "rtts": {
+        "🤖oixCloud自动": 64.0,
+        "📈低延迟实时WS": 117.0,
+        "🤖AI自动": 147.0,
+        "📱TG-DC5-亚太": 128.0,
+        "⚡高速下载聚合": 132.0,
+        "🌊大流量0.1x": 212.0,
+        "🍄MoguChat-JP": 130.0
+      }
+    },
+    {
+      "domain": "xp.g.aaplimg.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 9999.0,
+      "rtts": {}
+    },
+    {
+      "domain": "wspri.okx.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 104.0,
+      "rtts": {
+        "🤖oixCloud自动": 104.0,
+        "📈低延迟实时WS": 113.0,
+        "📱TG-DC5-亚太": 123.0,
+        "🤖AI自动": 138.0,
+        "⚡高速下载聚合": 162.0,
+        "🍄MoguChat-JP": 147.0,
+        "🌊大流量0.1x": 326.0
+      }
+    },
+    {
+      "domain": "www.gstatic.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 171.0,
+      "rtts": {
+        "DIRECT": 51.0,
+        "🤖oixCloud自动": 66.0,
+        "📈低延迟实时WS": 67.0,
+        "📱TG-DC5-亚太": 72.0,
+        "🤖AI自动": 88.0,
+        "⚡高速下载聚合": 93.0,
+        "🍄MoguChat-JP": 88.0,
+        "🌊大流量0.1x": 171.0
+      }
+    },
+    {
+      "domain": "ap-sin3.ws.api.openmarket.xyz",
+      "optimal_group": "📈低延迟实时WS",
+      "optimal_rtt_ms": 70.0,
+      "rtts": {
+        "📈低延迟实时WS": 70.0,
+        "🤖oixCloud自动": 149.0,
+        "🤖AI自动": 75.0,
+        "📱TG-DC5-亚太": 69.0,
+        "⚡高速下载聚合": 162.0,
+        "🍄MoguChat-JP": 161.0,
+        "🌊大流量0.1x": 334.0,
+        "DIRECT": 335.0
+      }
+    },
+    {
+      "domain": "youtube.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 71.0,
+      "rtts": {
+        "🤖oixCloud自动": 71.0,
+        "📈低延迟实时WS": 86.0,
+        "📱TG-DC5-亚太": 88.0,
+        "🌊大流量0.1x": 199.0,
+        "⚡高速下载聚合": 143.0,
+        "🍄MoguChat-JP": 152.0,
+        "🤖AI自动": 88.0
+      }
+    },
+    {
+      "domain": "firebaselogging-pa.googleapis.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 165.0,
+      "rtts": {
+        "🤖oixCloud自动": 165.0,
+        "📈低延迟实时WS": 169.0,
+        "📱TG-DC5-亚太": 173.0,
+        "⚡高速下载聚合": 189.0,
+        "🍄MoguChat-JP": 188.0,
+        "🤖AI自动": 168.0,
+        "🌊大流量0.1x": 270.0
+      }
+    },
+    {
+      "domain": "internal-api-lark-api-sg.larksuite.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 82.0,
+      "rtts": {
+        "DIRECT": 82.0,
+        "🤖oixCloud自动": 152.0,
+        "🤖AI自动": 88.0,
+        "📱TG-DC5-亚太": 89.0,
+        "📈低延迟实时WS": 78.0,
+        "🍄MoguChat-JP": 168.0,
+        "⚡高速下载聚合": 325.0,
+        "🌊大流量0.1x": 400.0
+      }
+    },
+    {
+      "domain": "s16-imfile-sg.feishucdn.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 127.0,
+      "rtts": {
+        "🤖oixCloud自动": 68.0,
+        "DIRECT": 127.0,
+        "🤖AI自动": 93.0,
+        "🍄MoguChat-JP": 108.0,
+        "📈低延迟实时WS": 70.0,
+        "⚡高速下载聚合": 92.0,
+        "📱TG-DC5-亚太": 101.0,
+        "🌊大流量0.1x": 228.0
+      }
+    },
+    {
+      "domain": "www.dola.com",
+      "optimal_group": "🤖AI自动",
+      "optimal_rtt_ms": 83.0,
+      "rtts": {
+        "🤖AI自动": 83.0,
+        "📱TG-DC5-亚太": 73.0,
+        "📈低延迟实时WS": 75.0,
+        "🤖oixCloud自动": 427.0,
+        "⚡高速下载聚合": 183.0,
+        "🍄MoguChat-JP": 164.0,
+        "🌊大流量0.1x": 396.0
+      }
+    },
+    {
+      "domain": "ecs.office.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 79.0,
+      "rtts": {
+        "DIRECT": 62.0,
+        "🤖oixCloud自动": 79.0,
+        "📱TG-DC5-亚太": 67.0,
+        "📈低延迟实时WS": 69.0,
+        "⚡高速下载聚合": 91.0,
+        "🌊大流量0.1x": 153.0,
+        "🍄MoguChat-JP": 95.0,
+        "🤖AI自动": 201.0
+      }
+    },
+    {
+      "domain": "filter.appstore.vivo.com.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 44.0,
+      "rtts": {
+        "DIRECT": 44.0,
+        "🤖oixCloud自动": 445.0,
+        "🍄MoguChat-JP": 358.0,
+        "⚡高速下载聚合": 412.0,
+        "🌊大流量0.1x": 485.0,
+        "📱TG-DC5-亚太": 413.0,
+        "📈低延迟实时WS": 415.0,
+        "🤖AI自动": 461.0
+      }
+    },
+    {
+      "domain": "open.larksuite.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 75.0,
+      "rtts": {
+        "DIRECT": 75.0,
+        "🤖oixCloud自动": 138.0,
+        "📈低延迟实时WS": 120.0,
+        "📱TG-DC5-亚太": 102.0,
+        "⚡高速下载聚合": 179.0,
+        "🍄MoguChat-JP": 172.0,
+        "🤖AI自动": 142.0,
+        "🌊大流量0.1x": 403.0
+      }
+    },
+    {
+      "domain": "fonts.gstatic.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 171.0,
+      "rtts": {
+        "DIRECT": 61.0,
+        "🤖oixCloud自动": 66.0,
+        "📈低延迟实时WS": 73.0,
+        "📱TG-DC5-亚太": 73.0,
+        "⚡高速下载聚合": 90.0,
+        "🍄MoguChat-JP": 93.0,
+        "🌊大流量0.1x": 171.0,
+        "🤖AI自动": 126.0
+      }
+    },
+    {
+      "domain": "bam.eu01.nr-data.net",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 98.0,
+      "rtts": {
+        "DIRECT": 544.0,
+        "🌊大流量0.1x": 157.0,
+        "⚡高速下载聚合": 329.0,
+        "🍄MoguChat-JP": 342.0,
+        "📈低延迟实时WS": 271.0,
+        "🤖oixCloud自动": 98.0,
+        "📱TG-DC5-亚太": 273.0,
+        "🤖AI自动": 240.0
+      }
+    },
+    {
+      "domain": "b1.nel.goog",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 167.0,
+      "rtts": {
+        "🤖oixCloud自动": 167.0,
+        "📈低延迟实时WS": 203.0,
+        "📱TG-DC5-亚太": 207.0,
+        "🍄MoguChat-JP": 232.0,
+        "🌊大流量0.1x": 389.0,
+        "⚡高速下载聚合": 338.0,
+        "DIRECT": 421.0,
+        "🤖AI自动": 433.0
+      }
+    },
+    {
+      "domain": "waa-pa.clients6.google.com",
+      "optimal_group": "🤖AI自动",
+      "optimal_rtt_ms": 82.0,
+      "rtts": {
+        "🤖oixCloud自动": 87.0,
+        "🤖AI自动": 82.0,
+        "📈低延迟实时WS": 75.0,
+        "🌊大流量0.1x": 172.0,
+        "📱TG-DC5-亚太": 77.0,
+        "⚡高速下载聚合": 124.0,
+        "🍄MoguChat-JP": 129.0,
+        "DIRECT": 299.0
+      }
+    },
+    {
+      "domain": "direct-dualstack.eeft-lb-v3.lf.bytelb.net",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 9999.0,
+      "rtts": {}
+    }
+  ]
+}
