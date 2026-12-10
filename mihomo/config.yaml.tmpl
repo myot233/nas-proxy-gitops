@@ -185,10 +185,10 @@ proxy-groups:
     use:
       - oixCloud-专线落地
     filter: "Taiwan \\(CHT\\) 2|Taiwan \\(HINET\\) 2|Hong Kong \\(HKBN\\) 1|Hong Kong \\(HKT\\) 2"
-    url: https://www.google.com/generate_204
-    interval: 180
+    url: https://www.gstatic.com/generate_204
+    interval: 120
     tolerance: 40
-    max-failed-times: 3
+    max-failed-times: 2
 
   - name: "⚡高速下载聚合"
     type: url-test
@@ -343,10 +343,10 @@ proxy-groups:
     use:
       - oixCloud
     filter: "Taiwan \\(CHT\\) 2|Taiwan \\(HINET\\) 2|Hong Kong \\(HKBN\\) 1|Hong Kong \\(HKT\\) [23]"
-    url: https://www.google.com/generate_204
-    interval: 180
+    url: https://www.gstatic.com/generate_204
+    interval: 120
     tolerance: 40
-    max-failed-times: 3
+    max-failed-times: 2
 
   - name: "✈️iKuuu"
     type: select
@@ -503,7 +503,7 @@ proxy-providers:
       enable: true
       interval: 300
       lazy: true
-      url: https://www.google.com/generate_204
+      url: https://www.gstatic.com/generate_204
   oixCloud:
     type: http
     url: "${SUB_OIXCLOUD}"
@@ -617,10 +617,13 @@ rules:
   - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,🌊大流量0.1x
   - DOMAIN-SUFFIX,yt3.ggpht.com,🌊大流量0.1x
   - DOMAIN-SUFFIX,ggpht.com,🛍️Google Play
-  # Google 静态资源/CSS/字体/图片 CDN 走低延迟非 AnyTLS 节点，避免 oixCloud 1s TLS reset 导致页面无样式
+  # Google 与公共前端静态资源/CSS/字体/图片 CDN 走低延迟非 AnyTLS 节点，避免 oixCloud 1s TLS reset 导致页面无样式
   - DOMAIN-SUFFIX,fonts.googleapis.com,🇸🇬SG-高速
   - DOMAIN-SUFFIX,gstatic.com,🇸🇬SG-高速
   - DOMAIN-SUFFIX,googleusercontent.com,🇸🇬SG-高速
+  - DOMAIN-SUFFIX,jsdelivr.net,🇸🇬SG-高速
+  - DOMAIN-SUFFIX,cdnjs.cloudflare.com,🇸🇬SG-高速
+  - DOMAIN-SUFFIX,unpkg.com,🇸🇬SG-高速
   - DOMAIN-SUFFIX,push.apple.com,DIRECT # APNs 推送直连（实测 59ms，避免切节点丢推送）
   - DOMAIN-SUFFIX,steamcontent.com,DIRECT
   - IP-CIDR,${EXTRA_PROXY_IP},❗选择节点

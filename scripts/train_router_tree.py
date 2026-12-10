@@ -72,12 +72,13 @@ FEATURE_NAMES = [
     "best_overseas_rtt_ms",
     "bulk_cost_saving_ratio",
     "direct_speedup_ratio",
-    # 4. Multi-round stability: jitter & failure rates (8)
+    # 4. Multi-round stability: jitter & failure rates (9)
     "tw_jitter_ms",
     "jp_jitter_ms",
     "sg_jitter_ms",
     "us01x_jitter_ms",
     "jp01x_jitter_ms",
+    "tw_fail_rate",
     "us01x_fail_rate",
     "jp01x_fail_rate",
     "max_overseas_fail_rate",
@@ -245,6 +246,17 @@ CORPUS: list[tuple[str, str, list[int]]] = [
     ("pkg.go.dev", "https://pkg.go.dev/", [0, 0, 0, 0, 0]),
     ("docs.rs", "https://docs.rs/", [0, 0, 0, 0, 0]),
     ("www.bloomberg.com", "https://www.bloomberg.com/", [0, 0, 0, 0, 0]),
+
+    # --- 7. Critical Frontend Static / CSS / Font / Image CDNs (9) ---
+    ("www.gstatic.com", "https://www.gstatic.com/generate_204", [0, 0, 0, 0, 0]),
+    ("ssl.gstatic.com", "https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico", [0, 0, 0, 0, 0]),
+    ("fonts.gstatic.com", "https://fonts.gstatic.com/", [0, 0, 0, 0, 0]),
+    ("fonts.googleapis.com", "https://fonts.googleapis.com/css2?family=Roboto", [0, 0, 0, 0, 0]),
+    ("lh3.googleusercontent.com", "https://lh3.googleusercontent.com/", [0, 0, 0, 0, 0]),
+    ("cdn.jsdelivr.net", "https://cdn.jsdelivr.net/", [0, 0, 0, 0, 0]),
+    ("cdnjs.cloudflare.com", "https://cdnjs.cloudflare.com/", [0, 0, 0, 0, 0]),
+    ("unpkg.com", "https://unpkg.com/", [0, 0, 0, 0, 0]),
+    ("fonts.bunny.net", "https://fonts.bunny.net/", [0, 0, 0, 0, 0]),
 ]
 
 PRIVATE_SUFFIXES = (".lan", ".local", ".ts.net", ".internal", ".home", ".mewtant.co", ".qpon", ".e404.top")
@@ -565,7 +577,7 @@ def apply_rules_to_template(
 
     target_groups = {"🌊大流量0.1x", "🌊JP-0.1x大流量", "🗾JP-高速", "🇸🇬SG-高速"}
     corpus_rules: list[tuple[str, str]] = []
-    live_rules: list[tuple[int, int, str, str]] = []
+    live_rules: list[tuple[int, int, str, str, str]] = []
 
     for r in records:
         d = r["domain"]
@@ -582,10 +594,15 @@ def apply_rules_to_template(
                 corpus_rules.append((g, d))
         else:
             st = live_stats.get(d, {"conns": 0, "bytes": 0})
-            if st["conns"] >= 2 or st["bytes"] >= 1_048_576:
+            tw_broken = r.get("tw_fail_rate", 0.0) >= 0.5
+            if tw_broken:
+                g = r["optimal_group"]
+                if g in target_groups:
+                    live_rules.append((10**12 + st["bytes"], st["conns"], g, d, "circuit-breaker"))
+            elif st["conns"] >= 2 or st["bytes"] >= 1_048_576:
                 g = r.get("tree_prediction", r["optimal_group"])
                 if g in target_groups:
-                    live_rules.append((st["bytes"], st["conns"], g, d))
+                    live_rules.append((st["bytes"], st["conns"], g, d, "live"))
 
     corpus_rules.sort()
     live_rules.sort(reverse=True)
@@ -599,10 +616,10 @@ def apply_rules_to_template(
         emitted += 1
 
     promoted = 0
-    for _, _, g, d in live_rules:
+    for _, _, g, d, reason in live_rules:
         if emitted >= max_rules:
             break
-        lines.append(f"  - DOMAIN,{d},{g} # auto-promoted live")
+        lines.append(f"  - DOMAIN,{d},{g} # auto-promoted {reason}")
         emitted += 1
         promoted += 1
 
@@ -708,6 +725,7 @@ def main():
         us01x_jitter = jitters.get("🌊大流量0.1x", 999.0)
         jp01x_jitter = jitters.get("🌊JP-0.1x大流量", 999.0)
 
+        tw_fail = fails.get("🤖oixCloud自动", 1.0)
         us01x_fail = fails.get("🌊大流量0.1x", 1.0)
         jp01x_fail = fails.get("🌊JP-0.1x大流量", 1.0)
         max_overseas_fail = max(
@@ -725,7 +743,7 @@ def main():
             jp01x_minus_tw, jp01x_minus_sg,
             best_overseas_rtt, bulk_cost_saving_ratio, direct_speedup_ratio,
             tw_jitter, jp_jitter, sg_jitter, us01x_jitter, jp01x_jitter,
-            us01x_fail, jp01x_fail, max_overseas_fail,
+            tw_fail, us01x_fail, jp01x_fail, max_overseas_fail,
             log_traffic_kb, conn_count, is_peak_hour, hour_of_day,
         ]
         X.append(feat)
@@ -736,6 +754,7 @@ def main():
             "optimal_rtt_ms": round(rtts.get(opt_g, 9999.0), 1),
             "optimal_jitter_ms": round(jitters.get(opt_g, 999.0), 1),
             "optimal_fail_rate": round(fails.get(opt_g, 1.0), 2),
+            "tw_fail_rate": round(tw_fail, 2),
             "rtts": {g: round(v, 1) for g, v in rtts.items() if v < 9000},
             "jitters": {g: round(v, 1) for g, v in jitters.items() if v < 900},
         })
@@ -801,7 +820,7 @@ def main():
             "| Semantic & Policy Flags | 5 | `is_cn`, `is_bulk`, `is_ai_geo`, `is_high_risk`, `is_realtime` |",
             "| Multi-Round Median RTT | 6 | `direct_rtt_ms`, `tw_rtt_ms`, `jp_rtt_ms`, `sg_rtt_ms`, `us01x_rtt_ms`, `jp01x_rtt_ms` |",
             "| Margins & Speedup Ratios | 9 | `jp_minus_sg_ms`, `jp01x_minus_us01x_ms`, `tw_minus_sg_ms`, `tw_minus_jp_ms`, `jp01x_minus_tw_ms`, `jp01x_minus_sg_ms`, `best_overseas_rtt_ms`, `bulk_cost_saving_ratio`, `direct_speedup_ratio` |",
-            "| Stability (Jitter & Fail Rate) | 8 | `tw_jitter_ms`, `jp_jitter_ms`, `sg_jitter_ms`, `us01x_jitter_ms`, `jp01x_jitter_ms`, `us01x_fail_rate`, `jp01x_fail_rate`, `max_overseas_fail_rate` |",
+            "| Stability (Jitter & Fail Rate) | 9 | `tw_jitter_ms`, `jp_jitter_ms`, `sg_jitter_ms`, `us01x_jitter_ms`, `jp01x_jitter_ms`, `tw_fail_rate`, `us01x_fail_rate`, `jp01x_fail_rate`, `max_overseas_fail_rate` |",
             "| Live Traffic & Peak-Hour | 4 | `log_traffic_kb`, `conn_count`, `is_peak_hour`, `hour_of_day` |",
             "",
             "## Per-Class 5-Fold Cross-Validation Metrics",
