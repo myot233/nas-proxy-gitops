@@ -590,6 +590,7 @@ rules:
   - AND,((DST-PORT,22),(NETWORK,TCP)),DIRECT
   # OVPN（始终直连，需早于 QUIC 拦截）
   - IP-CIDR,${EXTRA_DIRECT_IP},DIRECT
+  - DOMAIN-SUFFIX,pixai.${EXTRA_DIRECT_DOMAIN},🤖oixCloud自动 # Cloudflare-backed web/admin services
   - DOMAIN-SUFFIX,${EXTRA_DIRECT_DOMAIN},DIRECT # OVPN domain
   - AND,((DST-PORT,6657),(NETWORK,UDP)),DIRECT # OVPN ps.${EXTRA_DIRECT_DOMAIN}
   # 全面拦截 QUIC，强制 TCP
