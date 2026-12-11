@@ -676,9 +676,9 @@ rules:
   - DOMAIN-SUFFIX,softbankbb.co.jp,🗾JP-高速
   - DOMAIN-SUFFIX,ymobile.jp,🗾JP-高速
   - DOMAIN-SUFFIX,linemo.jp,🗾JP-高速
-  # PixAI 及 Cloudflare Turnstile 质询统一走日本高速节点（与 Google 登录同出口，避开 oixCloud 共享 IP 风控）
+  # PixAI 正式站走日本高速节点；Cloudflare Turnstile 走 DIRECT 经 OVPN 与内网 *.elden.mewtant.co 对齐出口
   - DOMAIN-SUFFIX,pixai.art,🗾JP-高速
-  - DOMAIN-SUFFIX,challenges.cloudflare.com,🗾JP-高速
+  - DOMAIN-SUFFIX,challenges.cloudflare.com,DIRECT
   # BEGIN AUTO-OPTIMIZED RULES (managed by scripts/train_router_tree.py)
   - DOMAIN,api.mistral.ai,🇸🇬SG-高速
   - DOMAIN,api.openai.com,🇸🇬SG-高速
