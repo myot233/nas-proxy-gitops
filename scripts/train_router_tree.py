@@ -40,7 +40,7 @@ from typing import Any
 # fallback_probe = (provider, node_name) used if a newly added group is not yet live on NAS.
 GROUP_META = {
     "DIRECT": {"quota_cost": 0.0, "geo": "CN", "residential": False, "fallback_probe": None},
-    "🤖oixCloud自动": {"quota_cost": 1.0, "geo": "TW_HK", "residential": True, "fallback_probe": ("oixCloud", "🇹🇼 Taiwan (CHT) 2")},
+    "🤖oixCloud自动": {"quota_cost": 1.0, "geo": "TW_HK", "residential": True, "fallback_probe": ("oixCloud", "🇨🇳 台湾 CHT 2")},
     "🗾JP-高速": {"quota_cost": 1.0, "geo": "JP", "residential": False, "fallback_probe": ("机场2", "🇯🇵AWS日本01 | 电信移动联通推荐")},
     "🇸🇬SG-高速": {"quota_cost": 1.0, "geo": "SG", "residential": False, "fallback_probe": ("机场2", "🇸🇬AWS新加坡04 | 电信移动联通推荐")},
     "🌊大流量0.1x": {"quota_cost": 0.1, "geo": "US", "residential": False, "fallback_probe": ("机场2", "🇺🇸美国06-0.1倍 | 电信联通移动推荐")},
