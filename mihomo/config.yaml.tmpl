@@ -177,14 +177,14 @@ proxy-groups:
       - 🤖家宽专线自动
     use:
       - oixCloud-专线落地
-    filter: "Taiwan \\(CHT\\) [12]|Taiwan \\(HINET\\) 2|Hong Kong \\(HKBN\\) 1|Hong Kong \\(HKT\\) [23]|United States \\(Misaka\\) 1|Japan \\(Edge\\) [34]"
+    filter: "(?:Taiwan \\(CHT\\)|台湾 CHT) [12]|(?:Taiwan \\(HINET\\)|台湾 HINET) 2|(?:Hong Kong \\(HKBN\\)|香港 HKBN) 1|(?:Hong Kong \\(HKT\\)|香港 HKT) [23]|(?:United States \\(Misaka\\)|美国 Misaka) 1|(?:Japan \\(Edge\\)|日本 Edge) [34]"
 
   - name: "🤖家宽专线自动"
     type: url-test
     hidden: false
     use:
       - oixCloud-专线落地
-    filter: "Taiwan \\(CHT\\) 2|Taiwan \\(HINET\\) 2|Hong Kong \\(HKBN\\) 1|Hong Kong \\(HKT\\) 2"
+    filter: "(?:Taiwan \\(CHT\\)|台湾 CHT) 2|(?:Taiwan \\(HINET\\)|台湾 HINET) 2|(?:Hong Kong \\(HKBN\\)|香港 HKBN) 1|(?:Hong Kong \\(HKT\\)|香港 HKT) 2"
     url: https://www.gstatic.com/generate_204
     interval: 120
     tolerance: 40
@@ -196,7 +196,7 @@ proxy-groups:
     use:
       - oixCloud
       - 机场2
-    filter: "Taiwan \\(CHT\\) 2|AWS日本0[14]"
+    filter: "(?:Taiwan \\(CHT\\)|台湾 CHT) 2|AWS日本0[14]"
     url: https://github.com/
     interval: 120
     tolerance: 30
@@ -260,7 +260,7 @@ proxy-groups:
       - 机场2
       - 自建
       - oixCloud
-    filter: "AWS新加坡0[234]|AWS日本0[14]|自建-jp年付$|United States \\(Misaka\\) 1|Taiwan \\(CHT\\) 2"
+    filter: "AWS新加坡0[234]|AWS日本0[14]|自建-jp年付$|(?:United States \\(Misaka\\)|美国 Misaka) 1|(?:Taiwan \\(CHT\\)|台湾 CHT) 2"
 
   - name: "🌀Tailnet-WARP"
     type: select
@@ -277,7 +277,7 @@ proxy-groups:
     use:
       - 自建
       - oixCloud
-    filter: "较少流量-自建新加坡-ipv6|较少流量-自建新加坡2-ipv6|自建-jp年付$|Taiwan \\(CHT\\) 2"
+    filter: "较少流量-自建新加坡-ipv6|较少流量-自建新加坡2-ipv6|自建-jp年付$|(?:Taiwan \\(CHT\\)|台湾 CHT) 2"
     url: https://openmarket.xyz/
     interval: 180
 
@@ -342,7 +342,7 @@ proxy-groups:
     hidden: false
     use:
       - oixCloud
-    filter: "Taiwan \\(CHT\\) 2|Taiwan \\(HINET\\) 2|Hong Kong \\(HKBN\\) 1|Hong Kong \\(HKT\\) [23]"
+    filter: "(?:Taiwan \\(CHT\\)|台湾 CHT) 2|(?:Taiwan \\(HINET\\)|台湾 HINET) 2|(?:Hong Kong \\(HKBN\\)|香港 HKBN) 1|(?:Hong Kong \\(HKT\\)|香港 HKT) [23]"
     url: https://www.gstatic.com/generate_204
     interval: 120
     tolerance: 40
@@ -408,7 +408,7 @@ proxy-groups:
     use:
       - 自建
       - oixCloud
-    filter: "较少流量-自建新加坡2-ipv6|较少流量-自建新加坡-ipv6|自建-jp年付$|Taiwan \\(CHT\\) 2"
+    filter: "较少流量-自建新加坡2-ipv6|较少流量-自建新加坡-ipv6|自建-jp年付$|(?:Taiwan \\(CHT\\)|台湾 CHT) 2"
     url: https://flora.web.telegram.org/
     interval: 180
 
@@ -418,7 +418,7 @@ proxy-groups:
     use:
       - JMS
       - oixCloud
-    filter: "c16s5|France \\(Edge\\)|Germany \\(Edge\\)"
+    filter: "c16s5|(?:France \\(Edge\\)|法国 Edge)|(?:Germany \\(Edge\\)|德国 Edge)"
     url: https://api.telegram.org/
     interval: 180
 
