@@ -590,7 +590,7 @@ rules:
   - AND,((DST-PORT,22),(NETWORK,TCP)),DIRECT
   # OVPN（始终直连，需早于 QUIC 拦截）
   - IP-CIDR,${EXTRA_DIRECT_IP},DIRECT
-  - DOMAIN-SUFFIX,pixai.${EXTRA_DIRECT_DOMAIN},🤖oixCloud自动 # Cloudflare-backed web/admin services
+  - DOMAIN-SUFFIX,pixai.${EXTRA_DIRECT_DOMAIN},🗾JP-高速 # Cloudflare-backed web/admin services
   - DOMAIN-SUFFIX,${EXTRA_DIRECT_DOMAIN},DIRECT # OVPN domain
   - AND,((DST-PORT,6657),(NETWORK,UDP)),DIRECT # OVPN ps.${EXTRA_DIRECT_DOMAIN}
   # 全面拦截 QUIC，强制 TCP
@@ -676,6 +676,9 @@ rules:
   - DOMAIN-SUFFIX,softbankbb.co.jp,🗾JP-高速
   - DOMAIN-SUFFIX,ymobile.jp,🗾JP-高速
   - DOMAIN-SUFFIX,linemo.jp,🗾JP-高速
+  # PixAI 及 Cloudflare Turnstile 质询统一走日本高速节点（与 Google 登录同出口，避开 oixCloud 共享 IP 风控）
+  - DOMAIN-SUFFIX,pixai.art,🗾JP-高速
+  - DOMAIN-SUFFIX,challenges.cloudflare.com,🗾JP-高速
   # BEGIN AUTO-OPTIMIZED RULES (managed by scripts/train_router_tree.py)
   - DOMAIN,api.mistral.ai,🇸🇬SG-高速
   - DOMAIN,api.openai.com,🇸🇬SG-高速
