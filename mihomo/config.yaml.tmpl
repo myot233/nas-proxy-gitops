@@ -602,6 +602,9 @@ rules:
   - AND,((NETWORK,UDP),(IP-ASN,211157,no-resolve)),📱TG-DC2-欧洲
   - AND,((NETWORK,UDP),(IP-ASN,59930,no-resolve)),📱TG-DC1-美洲
   - AND,((NETWORK,UDP),(GEOIP,TELEGRAM,no-resolve)),📱TG-DC5-亚太
+  # 拦截 Cloudflare / Google WebRTC STUN 探测，防止 Turnstile 经直连 UDP 泄露真实国内 IP（不影响 Tailscale DERP STUN）
+  - AND,((NETWORK,UDP),(DOMAIN-SUFFIX,stun.cloudflare.com)),REJECT
+  - AND,((NETWORK,UDP),(DOMAIN-REGEX,^stun[0-9]*\.l\.google\.com$)),REJECT
   - AND,((SRC-PORT,1025-65535),(NETWORK,UDP)),DIRECT # Global high-source UDP direct (UDP/443 rejected first)
   # 特定域名/IP
   # Google Play 商店元数据（低延迟）与 APK 大文件下载 CDN（0.1x 省流量，必须在 GEOSITE,cn 之前）
