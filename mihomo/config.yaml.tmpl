@@ -631,7 +631,14 @@ rules:
   - DOMAIN-SUFFIX,cdnjs.cloudflare.com,🇸🇬SG-高速
   - DOMAIN-SUFFIX,unpkg.com,🇸🇬SG-高速
   - DOMAIN-SUFFIX,push.apple.com,DIRECT # APNs 推送直连（实测 59ms，避免切节点丢推送）
+  # Steam 客户端、商店及下载 CDN 全部直连（满速跑国内宽带且不消耗代理流量）
+  - GEOSITE,steam,DIRECT
   - DOMAIN-SUFFIX,steamcontent.com,DIRECT
+  - DOMAIN-SUFFIX,steamstatic.com,DIRECT
+  - DOMAIN-SUFFIX,steamserver.net,DIRECT
+  - DOMAIN-SUFFIX,steamusercontent.com,DIRECT
+  - DOMAIN-SUFFIX,steampowered.com,DIRECT
+  - DOMAIN-SUFFIX,steamchina.com,DIRECT
   - IP-CIDR,${EXTRA_PROXY_IP},❗选择节点
   - DOMAIN-SUFFIX,applovin.com,❗选择节点
   - DOMAIN-SUFFIX,amplitude.com,❗选择节点
