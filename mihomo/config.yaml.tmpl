@@ -225,16 +225,30 @@ proxy-groups:
     tolerance: 30
     max-failed-times: 2
 
-  - name: "🗾JP-高速"
+  - name: "🗾JP-高速主池"
     type: url-test
-    hidden: false
+    hidden: true
     use:
       - iKuuu
       - 机场2
-    filter: "日本Y0[1-4789] \\| IEPL|日本Y1[01] \\| IEPL|AWS日本0[12349]"
-    url: https://api.openai.com/
+      - 自建
+    filter: "日本Y0[1-4789] \\| IEPL|日本Y1[01] \\| IEPL|AWS日本0[12349]|自建-jp年付$"
+    url: https://www.gstatic.com/generate_204
     interval: 120
     tolerance: 25
+    max-failed-times: 2
+
+  - name: "🗾JP-高速"
+    type: fallback
+    hidden: false
+    proxies:
+      - 🗾JP-高速主池
+      - 🚀WARP-Tokyo-BBR
+      - 🌊JP-0.1x大流量
+      - 🇸🇬SG-高速
+      - 🤖oixCloud自动
+    url: https://www.gstatic.com/generate_204
+    interval: 60
     max-failed-times: 2
 
   - name: "🇸🇬SG-高速"
@@ -307,15 +321,16 @@ proxy-groups:
     max-failed-times: 2
 
   - name: "🛍️Google Play"
-    type: url-test
+    type: fallback
     hidden: false
-    use:
-      - iKuuu
-      - 机场2
-    filter: "日本Y0[1-4789] \\| IEPL|日本Y1[01] \\| IEPL|AWS日本0[12349]"
-    url: https://play.google.com/
-    interval: 120
-    tolerance: 30
+    proxies:
+      - 🗾JP-高速主池
+      - 🚀WARP-Tokyo-BBR
+      - 🌊JP-0.1x大流量
+      - 🇸🇬SG-高速
+      - 🤖oixCloud自动
+    url: https://www.gstatic.com/generate_204
+    interval: 60
     max-failed-times: 2
 
   - name: "🌐DNS专用"
@@ -621,11 +636,10 @@ rules:
   - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,🌊大流量0.1x
   - DOMAIN-SUFFIX,yt3.ggpht.com,🌊大流量0.1x
   - DOMAIN-SUFFIX,ggpht.com,🛍️Google Play
-  # Google 全部服务及静态资源统一走日本高速节点（避开 oixCloud TLS reset 且保持出口一致）
+  # Google 静态资源统一走日本高速节点（GEOSITE,google 置于 youtube 及自动优化规则之后，避免遮蔽）
   - DOMAIN-SUFFIX,fonts.googleapis.com,🗾JP-高速
   - DOMAIN-SUFFIX,gstatic.com,🗾JP-高速
   - DOMAIN-SUFFIX,googleusercontent.com,🗾JP-高速
-  - GEOSITE,google,🗾JP-高速
   # 其他公共前端静态资源 CDN 走新加坡高速
   - DOMAIN-SUFFIX,jsdelivr.net,🇸🇬SG-高速
   - DOMAIN-SUFFIX,cdnjs.cloudflare.com,🇸🇬SG-高速
@@ -750,6 +764,8 @@ rules:
   - DOMAIN,signaler-pa.clients6.google.com,🌊大流量0.1x # auto-promoted live
   - DOMAIN,nexus-websocket-a.intercom.io,🌊大流量0.1x # auto-promoted live
   # END AUTO-OPTIMIZED RULES
+  # Google 其余服务走日本高速（位于 youtube / 广告拦截 / 自动优化规则之后，避免遮蔽；位于 CN 之前）
+  - GEOSITE,google,🗾JP-高速
   # CN 流量直连
   - GEOSITE,cn,DIRECT
   - GEOIP,CN,DIRECT,no-resolve
