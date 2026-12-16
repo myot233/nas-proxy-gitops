@@ -66,6 +66,9 @@ jobs:
           print(f"SSH authorized_keys OK: {len(keys)} allowed keys")
           PY
 
+      - name: Run routing policy regression tests
+        run: python3 -m unittest discover -s tests -v
+
   deploy:
     name: Deploy to NAS over Tailnet
     needs: validate
