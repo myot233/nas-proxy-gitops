@@ -251,6 +251,20 @@ proxy-groups:
     interval: 60
     max-failed-times: 2
 
+  - name: "🗾JP-原生"
+    type: url-test
+    hidden: false
+    use:
+      - 机场2
+      - 自建
+      - oixCloud
+      - oixCloud-专线落地
+    filter: "AWS日本0[1-9]|AWS日本10|自建-jp年付$|(?:Japan \\(DMIT\\)|日本 DMIT)"
+    url: https://www.gstatic.com/generate_204
+    interval: 120
+    tolerance: 25
+    max-failed-times: 2
+
   - name: "🇸🇬SG-高速"
     type: url-test
     hidden: false
@@ -699,6 +713,10 @@ rules:
   - DOMAIN-SUFFIX,softbankbb.co.jp,🗾JP-高速
   - DOMAIN-SUFFIX,ymobile.jp,🗾JP-高速
   - DOMAIN-SUFFIX,linemo.jp,🗾JP-高速
+  # 佐川急便（Sagawa Express / SGX / SG Holdings）严格校验日本原生 GeoIP（避开 iKuuu IEPL 广播 IP 导致 Akamai 403）
+  - DOMAIN-SUFFIX,sagawa-exp.co.jp,🗾JP-原生
+  - DOMAIN-SUFFIX,sagawa-sgx.com,🗾JP-原生
+  - DOMAIN-SUFFIX,sg-hldgs.co.jp,🗾JP-原生
   # PixAI 正式站走日本高速节点；Cloudflare Turnstile 走 DIRECT 经 OVPN 与内网 *.elden.mewtant.co 对齐出口
   - DOMAIN-SUFFIX,pixai.art,🗾JP-高速
   - DOMAIN-SUFFIX,challenges.cloudflare.com,DIRECT
