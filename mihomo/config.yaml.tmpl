@@ -265,6 +265,21 @@ proxy-groups:
     tolerance: 25
     max-failed-times: 2
 
+  - name: "🗾JP-严选"
+    type: url-test
+    hidden: false
+    use:
+      - oixCloud-专线落地
+      - oixCloud
+      - iKuuu
+      - 机场2
+    filter: "(?:Japan \\(Edge\\)|日本 Edge) 1$|日本Y0[56].*x0\\.01|免费-日本[1-9]|日本东京0[1-5]-0\\.1倍"
+    url: https://livingassistnet.rakuten-sonpo.co.jp/lvasnet/stopselling.html
+    expected-status: 200
+    interval: 180
+    tolerance: 50
+    max-failed-times: 2
+
   - name: "🇸🇬SG-高速"
     type: url-test
     hidden: false
@@ -717,6 +732,10 @@ rules:
   - DOMAIN-SUFFIX,sagawa-exp.co.jp,🗾JP-原生
   - DOMAIN-SUFFIX,sagawa-sgx.com,🗾JP-原生
   - DOMAIN-SUFFIX,sg-hldgs.co.jp,🗾JP-原生
+  # 乐天损保（Rakuten Sonpo / Living Assist Net）及乐天 ID SSO 登录严格校验 F5 BIG-IP 本土 GeoIP（自建/DMIT/IEPL 返回 400、机场2 AWS 断连，由 expected-status: 200 自愈选路）
+  - DOMAIN-SUFFIX,rakuten-sonpo.co.jp,🗾JP-严选
+  - DOMAIN-SUFFIX,account.rakuten.com,🗾JP-严选
+  - DOMAIN-SUFFIX,id.rakuten.co.jp,🗾JP-严选
   # PixAI 正式站走日本高速节点；Cloudflare Turnstile 走 DIRECT 经 OVPN 与内网 *.elden.mewtant.co 对齐出口
   - DOMAIN-SUFFIX,pixai.art,🗾JP-高速
   - DOMAIN-SUFFIX,challenges.cloudflare.com,DIRECT
