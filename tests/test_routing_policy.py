@@ -20,12 +20,15 @@ PROVIDER_FIXTURES = {
         "🇯🇵 日本Y01 | IEPL",
         "🇯🇵 日本Y02 | IEPL",
         "🇯🇵 日本Y05 | 下载专用 | x0.01",
+        "🇯🇵 日本Y06 | 下载专用 | x0.01",
+        "🇯🇵 免费-日本1-Ver.7",
     ],
     "机场2": [
         "🇯🇵AWS日本01 | 电信移动联通推荐",
         "🇯🇵AWS日本03 | 电信移动联通推荐",
         "🇯🇵AWS日本10 | 电信移动联通推荐",
         "🇯🇵日本东京02-0.1倍 | 电信联通推荐",
+        "🇯🇵日本东京03-0.1倍 | 电信联通推荐",
         "🇸🇬AWS新加坡01 | 电信移动联通推荐",
         "🇺🇸美国01-0.1倍 | 电信联通移动推荐",
     ],
@@ -46,11 +49,40 @@ PROVIDER_FIXTURES = {
         "[专线] 🇨🇳 台湾 CHT 2",
         "[专线] 🇭🇰 香港 HKBN 1",
         "[专线] 🇯🇵 日本 DMIT",
+        "[专线] 🇯🇵 日本 Edge 1",
         "[专线] 🇯🇵 日本 Edge 3",
     ],
     "JMS": [
         "jms-c16s5",
     ],
+}
+
+# Nodes empirically verified to return HTTP 400 Bad Request (F5 BIG-IP ASM GeoIP)
+# or HTTP 000 TCP/TLS reset against livingassistnet.rakuten-sonpo.co.jp.
+RAKUTEN_F5_BLOCKED_NODES = {
+    "🇯🇵 日本Y01 | IEPL",
+    "🇯🇵 日本Y02 | IEPL",
+    "🇯🇵AWS日本01 | 电信移动联通推荐",
+    "🇯🇵AWS日本03 | 电信移动联通推荐",
+    "🇯🇵AWS日本10 | 电信移动联通推荐",
+    "自建-jp年付",
+    "自建-jp年付-ipv6",
+    "🇯🇵 日本 DMIT",
+    "[专线] 🇯🇵 日本 DMIT",
+    "🇯🇵 日本 Edge 3",
+    "🇯🇵 日本 Edge 4",
+    "[专线] 🇯🇵 日本 Edge 3",
+    "🇨🇳 台湾 CHT 2",
+    "[专线] 🇨🇳 台湾 CHT 2",
+    "🇭🇰 香港 HKBN 1",
+    "[专线] 🇭🇰 香港 HKBN 1",
+    "🇸🇬AWS新加坡01 | 电信移动联通推荐",
+    "🇺🇸美国01-0.1倍 | 电信联通移动推荐",
+    "🚀WARP-Tokyo-BBR",
+    "🚀WARP-Tokyo-Brutal",
+    "🚀WARP-LAX-BBR",
+    "🚀WARP-LAX-Brutal",
+    "jms-c16s5",
 }
 
 AKAMAI_BLOCKED_NODES = {
@@ -191,6 +223,68 @@ class SagawaRoutingPolicyTests(unittest.TestCase):
             group = match_first_tcp_rule(cfg["rules"], "k2k.sagawa-exp.co.jp")
             leaves = resolve_group_leaf_nodes(cfg, group)
             self.assertEqual(leaves & AKAMAI_BLOCKED_NODES, set())
+
+
+class RakutenSonpoRoutingPolicyTests(unittest.TestCase):
+    def test_rakuten_sonpo_and_sso_resolve_only_to_f5_accepted_jp_exits(self):
+        cfg = render_template(TMPL_PATH)
+        groups_by_name = {g["name"]: g for g in cfg.get("proxy-groups", [])}
+        for host in (
+            "livingassistnet.rakuten-sonpo.co.jp",
+            "mypage.rakuten-sonpo.co.jp",
+            "fire.rakuten-sonpo.co.jp",
+            "login.account.rakuten.com",
+            "grp01.id.rakuten.co.jp",
+        ):
+            with self.subTest(host=host):
+                group = match_first_tcp_rule(cfg["rules"], host)
+                leaves = resolve_group_leaf_nodes(cfg, group)
+                self.assertTrue(leaves, f"{host} -> {group} matched 0 candidate exit nodes")
+                blocked = leaves & RAKUTEN_F5_BLOCKED_NODES
+                self.assertEqual(
+                    blocked,
+                    set(),
+                    f"{host} -> {group} exposes F5-400/TLS-blocked exit nodes: {sorted(blocked)}",
+                )
+                self.assertTrue(
+                    {
+                        "[专线] 🇯🇵 日本 Edge 1",
+                        "🇯🇵 日本 Edge 1",
+                        "🇯🇵 日本Y06 | 下载专用 | x0.01",
+                        "🇯🇵日本东京03-0.1倍 | 电信联通推荐",
+                    }.issubset(leaves),
+                    f"{host} -> {group} missing expected multi-provider JP redundancy: {sorted(leaves)}",
+                )
+                grp_cfg = groups_by_name[group]
+                self.assertEqual(grp_cfg.get("expected-status"), 200)
+                self.assertIn("livingassistnet.rakuten-sonpo.co.jp", grp_cfg.get("url", ""))
+
+    def test_daily_cart_optimizer_does_not_override_rakuten_sonpo_routing(self):
+        spec = importlib.util.spec_from_file_location("train_router_tree", TRAINER_PATH)
+        trainer = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = trainer
+        spec.loader.exec_module(trainer)
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp_tmpl = os.path.join(td, "config.yaml.tmpl")
+            shutil.copy2(TMPL_PATH, tmp_tmpl)
+
+            fake_records = [
+                {
+                    "domain": "livingassistnet.rakuten-sonpo.co.jp",
+                    "optimal_group": "🗾JP-高速",
+                    "tree_prediction": "🗾JP-高速",
+                    "optimal_rtt_ms": 205.0,
+                    "tw_fail_rate": 0.0,
+                }
+            ]
+            fake_live_stats = {"livingassistnet.rakuten-sonpo.co.jp": {"conns": 50, "bytes": 4_000_000}}
+            trainer.apply_rules_to_template(tmp_tmpl, fake_records, set(), fake_live_stats)
+
+            cfg = render_template(tmp_tmpl)
+            group = match_first_tcp_rule(cfg["rules"], "livingassistnet.rakuten-sonpo.co.jp")
+            leaves = resolve_group_leaf_nodes(cfg, group)
+            self.assertEqual(leaves & RAKUTEN_F5_BLOCKED_NODES, set())
 
 
 if __name__ == "__main__":
