@@ -1,9 +1,9 @@
 {
-  "trained_at": "2026-12-19T20:09:26.543606+00:00",
+  "trained_at": "2026-12-20T20:05:05.065446+00:00",
   "algorithm": "CART (Gini Impurity, 7 orthogonal capability x region tiers, stability-aware)",
-  "sample_count": 167,
+  "sample_count": 172,
   "probe_rounds": 2,
-  "total_probes": 2338,
+  "total_probes": 2408,
   "feature_count": 33,
   "features": [
     "is_cn",
@@ -40,170 +40,150 @@
     "is_peak_hour",
     "hour_of_day"
   ],
-  "train_accuracy": 0.9581,
-  "cv5_accuracy": 0.8623,
+  "train_accuracy": 0.9826,
+  "cv5_accuracy": 0.936,
   "per_class_cv": {
     "DIRECT": {
-      "support": 35,
+      "support": 39,
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0
     },
     "🇸🇬SG-高速": {
-      "support": 6,
-      "precision": 0.714,
-      "recall": 0.833,
-      "f1": 0.769
-    },
-    "🌊JP-0.1x大流量": {
-      "support": 6,
-      "precision": 0.333,
-      "recall": 0.333,
-      "f1": 0.333
+      "support": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
     },
     "🌊大流量0.1x": {
-      "support": 33,
-      "precision": 0.848,
-      "recall": 0.848,
-      "f1": 0.848
+      "support": 42,
+      "precision": 0.949,
+      "recall": 0.881,
+      "f1": 0.914
     },
     "📈低延迟实时WS": {
-      "support": 2,
+      "support": 1,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0
     },
     "🗾JP-高速": {
       "support": 58,
-      "precision": 0.847,
-      "recall": 0.862,
-      "f1": 0.855
+      "precision": 0.885,
+      "recall": 0.931,
+      "f1": 0.908
     },
     "🤖oixCloud自动": {
       "support": 27,
-      "precision": 0.889,
-      "recall": 0.889,
-      "f1": 0.889
+      "precision": 0.929,
+      "recall": 0.963,
+      "f1": 0.945
     }
   },
   "feature_importances": {
-    "is_cn": 0.3017,
-    "is_bulk": 0.2141,
-    "is_high_risk": 0.2007,
-    "direct_speedup_ratio": 0.0708,
-    "bulk_cost_saving_ratio": 0.0667,
-    "tw_minus_jp_ms": 0.0467,
-    "us01x_jitter_ms": 0.0328,
-    "jp01x_minus_us01x_ms": 0.0244,
-    "sg_rtt_ms": 0.0188,
-    "tw_rtt_ms": 0.012,
-    "jp_jitter_ms": 0.0111
+    "is_cn": 0.3224,
+    "is_bulk": 0.1994,
+    "is_high_risk": 0.1958,
+    "bulk_cost_saving_ratio": 0.0869,
+    "tw_minus_jp_ms": 0.0805,
+    "jp_minus_sg_ms": 0.0723,
+    "is_ai_geo": 0.0229,
+    "jp_jitter_ms": 0.0197
   },
   "tree": {
     "feature": "is_cn",
     "threshold": 0.5,
-    "samples": 167,
-    "gini": 0.7675,
+    "samples": 172,
+    "gini": 0.7497,
     "left_le": {
       "feature": "is_bulk",
       "threshold": 0.5,
-      "samples": 132,
-      "gini": 0.6982,
+      "samples": 133,
+      "gini": 0.6674,
       "left_le": {
         "feature": "is_high_risk",
         "threshold": 0.5,
-        "samples": 104,
-        "gini": 0.6219,
+        "samples": 105,
+        "gini": 0.6086,
         "left_le": {
-          "feature": "direct_speedup_ratio",
+          "feature": "bulk_cost_saving_ratio",
           "threshold": 1.1,
-          "samples": 82,
-          "gini": 0.4964,
+          "samples": 83,
+          "gini": 0.4758,
           "left_le": {
-            "feature": "sg_rtt_ms",
-            "threshold": 241.75,
-            "samples": 8,
-            "gini": 0.4062,
+            "feature": "tw_minus_jp_ms",
+            "threshold": 21.25,
+            "samples": 16,
+            "gini": 0.375,
             "left_le": {
-              "leaf": "🇸🇬SG-高速",
-              "samples": 6,
+              "leaf": "🗾JP-高速",
+              "samples": 3,
               "gini": 0.0
             },
             "right_gt": {
-              "leaf": "🌊大流量0.1x",
-              "samples": 2,
-              "gini": 0.5
+              "feature": "jp_minus_sg_ms",
+              "threshold": -118.5,
+              "samples": 13,
+              "gini": 0.142,
+              "left_le": {
+                "leaf": "🗾JP-高速",
+                "samples": 2,
+                "gini": 0.5
+              },
+              "right_gt": {
+                "leaf": "🌊大流量0.1x",
+                "samples": 11,
+                "gini": 0.0
+              }
             }
           },
           "right_gt": {
-            "feature": "bulk_cost_saving_ratio",
-            "threshold": 1.17,
-            "samples": 74,
-            "gini": 0.3919,
+            "feature": "jp_minus_sg_ms",
+            "threshold": 6.0,
+            "samples": 67,
+            "gini": 0.3382,
             "left_le": {
-              "feature": "us01x_jitter_ms",
-              "threshold": 12.0,
-              "samples": 12,
-              "gini": 0.6806,
-              "left_le": {
-                "feature": "jp01x_minus_us01x_ms",
-                "threshold": 26.75,
-                "samples": 8,
-                "gini": 0.5312,
-                "left_le": {
-                  "leaf": "🗾JP-高速",
-                  "samples": 3,
-                  "gini": 0.4444
-                },
-                "right_gt": {
-                  "leaf": "🌊大流量0.1x",
-                  "samples": 5,
-                  "gini": 0.0
-                }
-              },
-              "right_gt": {
-                "leaf": "🌊JP-0.1x大流量",
-                "samples": 4,
-                "gini": 0.0
-              }
-            },
-            "right_gt": {
               "feature": "tw_minus_jp_ms",
-              "threshold": -6.75,
+              "threshold": 1.5,
               "samples": 62,
-              "gini": 0.2076,
+              "gini": 0.2336,
               "left_le": {
-                "feature": "tw_rtt_ms",
-                "threshold": 65.25,
-                "samples": 4,
-                "gini": 0.375,
+                "feature": "is_ai_geo",
+                "threshold": 0.5,
+                "samples": 7,
+                "gini": 0.4082,
                 "left_le": {
                   "leaf": "🤖oixCloud自动",
-                  "samples": 2,
+                  "samples": 5,
                   "gini": 0.0
                 },
                 "right_gt": {
-                  "leaf": "🌊JP-0.1x大流量",
+                  "leaf": "🗾JP-高速",
                   "samples": 2,
-                  "gini": 0.5
+                  "gini": 0.0
                 }
               },
               "right_gt": {
                 "feature": "jp_jitter_ms",
-                "threshold": 15.5,
-                "samples": 58,
-                "gini": 0.0999,
+                "threshold": 34.0,
+                "samples": 55,
+                "gini": 0.1045,
                 "left_le": {
                   "leaf": "🗾JP-高速",
-                  "samples": 54,
-                  "gini": 0.0364
+                  "samples": 52,
+                  "gini": 0.0377
                 },
                 "right_gt": {
-                  "leaf": "🗾JP-高速",
-                  "samples": 4,
-                  "gini": 0.625
+                  "leaf": "🌊大流量0.1x",
+                  "samples": 3,
+                  "gini": 0.4444
                 }
               }
+            },
+            "right_gt": {
+              "leaf": "🇸🇬SG-高速",
+              "samples": 5,
+              "gini": 0.0
             }
           }
         },
@@ -214,25 +194,14 @@
         }
       },
       "right_gt": {
-        "feature": "tw_rtt_ms",
-        "threshold": 292.25,
+        "leaf": "🌊大流量0.1x",
         "samples": 28,
-        "gini": 0.0689,
-        "left_le": {
-          "leaf": "🌊大流量0.1x",
-          "samples": 26,
-          "gini": 0.0
-        },
-        "right_gt": {
-          "leaf": "🌊大流量0.1x",
-          "samples": 2,
-          "gini": 0.5
-        }
+        "gini": 0.0
       }
     },
     "right_gt": {
       "leaf": "DIRECT",
-      "samples": 35,
+      "samples": 39,
       "gini": 0.0
     }
   },
@@ -240,24 +209,24 @@
     {
       "domain": "www.baidu.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 14.0,
+      "optimal_rtt_ms": 12.0,
       "optimal_jitter_ms": 0.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🇸🇬SG-高速": 12.0,
-        "DIRECT": 14.0,
-        "🤖oixCloud自动": 78.0,
-        "🗾JP-高速": 85.0,
-        "📈低延迟实时WS": 158.0,
-        "🌊大流量0.1x": 323.0
+        "🇸🇬SG-高速": 13.0,
+        "DIRECT": 12.0,
+        "🤖oixCloud自动": 85.0,
+        "🗾JP-高速": 86.0,
+        "📈低延迟实时WS": 151.5,
+        "🌊大流量0.1x": 328.0
       },
       "jitters": {
         "🇸🇬SG-高速": 0.0,
         "DIRECT": 0.0,
-        "🤖oixCloud自动": 4.0,
+        "🤖oixCloud自动": 8.0,
         "🗾JP-高速": 0.0,
-        "📈低延迟实时WS": 6.0,
+        "📈低延迟实时WS": 29.0,
         "🌊大流量0.1x": 0.0
       },
       "tree_prediction": "DIRECT"
@@ -265,24 +234,24 @@
     {
       "domain": "www.bilibili.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 34.5,
-      "optimal_jitter_ms": 1.0,
+      "optimal_rtt_ms": 29.0,
+      "optimal_jitter_ms": 2.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🇸🇬SG-高速": 29.0,
-        "DIRECT": 34.5,
-        "🗾JP-高速": 123.0,
-        "🤖oixCloud自动": 150.5,
-        "📈低延迟实时WS": 149.5,
-        "🌊大流量0.1x": 437.0
+        "DIRECT": 29.0,
+        "🇸🇬SG-高速": 36.5,
+        "🤖oixCloud自动": 152.0,
+        "📈低延迟实时WS": 148.5,
+        "🗾JP-高速": 201.0,
+        "🌊大流量0.1x": 448.0
       },
       "jitters": {
-        "🇸🇬SG-高速": 2.0,
-        "DIRECT": 1.0,
-        "🗾JP-高速": 2.0,
-        "🤖oixCloud自动": 19.0,
-        "📈低延迟实时WS": 5.0,
+        "DIRECT": 2.0,
+        "🇸🇬SG-高速": 3.0,
+        "🤖oixCloud自动": 8.0,
+        "📈低延迟实时WS": 7.0,
+        "🗾JP-高速": 82.0,
         "🌊大流量0.1x": 4.0
       },
       "tree_prediction": "DIRECT"
@@ -290,25 +259,25 @@
     {
       "domain": "www.zhihu.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 52.5,
-      "optimal_jitter_ms": 3.0,
+      "optimal_rtt_ms": 57.0,
+      "optimal_jitter_ms": 20.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🇸🇬SG-高速": 47.5,
-        "DIRECT": 52.5,
-        "🗾JP-高速": 141.0,
-        "🤖oixCloud自动": 140.5,
-        "📈低延迟实时WS": 163.0,
-        "🌊大流量0.1x": 506.5
+        "🇸🇬SG-高速": 50.5,
+        "DIRECT": 57.0,
+        "🤖oixCloud自动": 148.5,
+        "📈低延迟实时WS": 192.0,
+        "🗾JP-高速": 145.0,
+        "🌊大流量0.1x": 514.5
       },
       "jitters": {
         "🇸🇬SG-高速": 5.0,
-        "DIRECT": 3.0,
-        "🗾JP-高速": 4.0,
-        "🤖oixCloud自动": 3.0,
-        "📈低延迟实时WS": 6.0,
-        "🌊大流量0.1x": 1.0
+        "DIRECT": 20.0,
+        "🤖oixCloud自动": 21.0,
+        "📈低延迟实时WS": 48.0,
+        "🗾JP-高速": 0.0,
+        "🌊大流量0.1x": 3.0
       },
       "tree_prediction": "DIRECT"
     },
@@ -316,73 +285,73 @@
       "domain": "www.taobao.com",
       "optimal_group": "DIRECT",
       "optimal_rtt_ms": 18.5,
-      "optimal_jitter_ms": 1.0,
+      "optimal_jitter_ms": 3.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🇸🇬SG-高速": 16.5,
+        "🇸🇬SG-高速": 17.0,
         "DIRECT": 18.5,
-        "🗾JP-高速": 42.5,
-        "🤖oixCloud自动": 63.0,
-        "📈低延迟实时WS": 73.0,
-        "🌊大流量0.1x": 236.0
+        "🗾JP-高速": 53.0,
+        "🤖oixCloud自动": 67.5,
+        "📈低延迟实时WS": 70.5,
+        "🌊大流量0.1x": 239.5
       },
       "jitters": {
-        "🇸🇬SG-高速": 1.0,
-        "DIRECT": 1.0,
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 0.0,
-        "📈低延迟实时WS": 0.0,
-        "🌊大流量0.1x": 8.0
+        "🇸🇬SG-高速": 2.0,
+        "DIRECT": 3.0,
+        "🗾JP-高速": 20.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 3.0,
+        "🌊大流量0.1x": 7.0
       },
       "tree_prediction": "DIRECT"
     },
     {
       "domain": "www.jd.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 5.0,
-      "optimal_jitter_ms": 0.0,
+      "optimal_rtt_ms": 5.5,
+      "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 5.0,
-        "🇸🇬SG-高速": 5.5,
-        "🗾JP-高速": 41.0,
-        "🤖oixCloud自动": 65.5,
-        "🌊大流量0.1x": 170.0,
+        "DIRECT": 5.5,
+        "🇸🇬SG-高速": 6.0,
+        "🗾JP-高速": 49.0,
+        "🤖oixCloud自动": 68.0,
+        "🌊大流量0.1x": 174.0,
         "📈低延迟实时WS": 68.5
       },
       "jitters": {
-        "DIRECT": 0.0,
-        "🇸🇬SG-高速": 1.0,
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 1.0,
+        "DIRECT": 1.0,
+        "🇸🇬SG-高速": 0.0,
+        "🗾JP-高速": 14.0,
+        "🤖oixCloud自动": 0.0,
         "🌊大流量0.1x": 0.0,
-        "📈低延迟实时WS": 7.0
+        "📈低延迟实时WS": 1.0
       },
       "tree_prediction": "DIRECT"
     },
     {
       "domain": "www.qq.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 13.0,
-      "optimal_jitter_ms": 2.0,
+      "optimal_rtt_ms": 14.5,
+      "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 13.0,
-        "🇸🇬SG-高速": 11.5,
-        "🗾JP-高速": 93.5,
-        "📈低延迟实时WS": 146.5,
-        "🤖oixCloud自动": 241.0,
-        "🌊大流量0.1x": 467.0
+        "🇸🇬SG-高速": 13.0,
+        "DIRECT": 14.5,
+        "📈低延迟实时WS": 120.0,
+        "🗾JP-高速": 95.5,
+        "🤖oixCloud自动": 227.5,
+        "🌊大流量0.1x": 492.0
       },
       "jitters": {
-        "DIRECT": 2.0,
-        "🇸🇬SG-高速": 1.0,
+        "🇸🇬SG-高速": 0.0,
+        "DIRECT": 1.0,
+        "📈低延迟实时WS": 14.0,
         "🗾JP-高速": 1.0,
-        "📈低延迟实时WS": 55.0,
-        "🤖oixCloud自动": 44.0,
+        "🤖oixCloud自动": 7.0,
         "🌊大流量0.1x": 0.0
       },
       "tree_prediction": "DIRECT"
@@ -390,49 +359,49 @@
     {
       "domain": "www.163.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 19.5,
-      "optimal_jitter_ms": 3.0,
+      "optimal_rtt_ms": 19.0,
+      "optimal_jitter_ms": 0.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 19.5,
-        "🗾JP-高速": 41.5,
-        "🇸🇬SG-高速": 17.5,
-        "🤖oixCloud自动": 71.0,
-        "📈低延迟实时WS": 74.0,
-        "🌊大流量0.1x": 230.0
+        "🇸🇬SG-高速": 17.0,
+        "DIRECT": 19.0,
+        "🤖oixCloud自动": 55.5,
+        "🗾JP-高速": 47.0,
+        "📈低延迟实时WS": 69.5,
+        "🌊大流量0.1x": 235.5
       },
       "jitters": {
-        "DIRECT": 3.0,
-        "🗾JP-高速": 1.0,
-        "🇸🇬SG-高速": 1.0,
-        "🤖oixCloud自动": 20.0,
-        "📈低延迟实时WS": 8.0,
-        "🌊大流量0.1x": 6.0
+        "🇸🇬SG-高速": 2.0,
+        "DIRECT": 0.0,
+        "🤖oixCloud自动": 1.0,
+        "🗾JP-高速": 4.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 5.0
       },
       "tree_prediction": "DIRECT"
     },
     {
       "domain": "www.sina.com.cn",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 10.5,
-      "optimal_jitter_ms": 1.0,
+      "optimal_rtt_ms": 12.0,
+      "optimal_jitter_ms": 0.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 10.5,
-        "🇸🇬SG-高速": 10.5,
-        "🗾JP-高速": 43.0,
-        "🤖oixCloud自动": 67.0,
-        "📈低延迟实时WS": 69.5,
-        "🌊大流量0.1x": 189.0
+        "DIRECT": 12.0,
+        "🇸🇬SG-高速": 14.0,
+        "🗾JP-高速": 45.0,
+        "🤖oixCloud自动": 70.0,
+        "📈低延迟实时WS": 71.0,
+        "🌊大流量0.1x": 193.0
       },
       "jitters": {
-        "DIRECT": 1.0,
-        "🇸🇬SG-高速": 3.0,
+        "DIRECT": 0.0,
+        "🇸🇬SG-高速": 6.0,
         "🗾JP-高速": 2.0,
         "🤖oixCloud自动": 2.0,
-        "📈低延迟实时WS": 3.0,
+        "📈低延迟实时WS": 4.0,
         "🌊大流量0.1x": 2.0
       },
       "tree_prediction": "DIRECT"
@@ -440,118 +409,118 @@
     {
       "domain": "www.weibo.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 28.0,
-      "optimal_jitter_ms": 2.0,
+      "optimal_rtt_ms": 29.5,
+      "optimal_jitter_ms": 3.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 28.0,
         "🇸🇬SG-高速": 27.0,
-        "🤖oixCloud自动": 118.0,
-        "🗾JP-高速": 177.0,
-        "📈低延迟实时WS": 212.0
+        "DIRECT": 29.5,
+        "🤖oixCloud自动": 104.5,
+        "📈低延迟实时WS": 211.0,
+        "🗾JP-高速": 179.0
       },
       "jitters": {
-        "DIRECT": 2.0,
-        "🇸🇬SG-高速": 0.0,
-        "🤖oixCloud自动": 4.0,
-        "🗾JP-高速": 8.0,
-        "📈低延迟实时WS": 6.0
+        "🇸🇬SG-高速": 4.0,
+        "DIRECT": 3.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 12.0,
+        "🗾JP-高速": 4.0
       },
       "tree_prediction": "DIRECT"
     },
     {
       "domain": "www.douyin.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 43.0,
-      "optimal_jitter_ms": 14.0,
+      "optimal_rtt_ms": 46.0,
+      "optimal_jitter_ms": 4.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🇸🇬SG-高速": 39.0,
-        "DIRECT": 43.0,
-        "🤖oixCloud自动": 199.0,
-        "🗾JP-高速": 230.0,
-        "📈低延迟实时WS": 354.5,
-        "🌊大流量0.1x": 508.0
+        "DIRECT": 46.0,
+        "🇸🇬SG-高速": 37.5,
+        "🤖oixCloud自动": 254.5,
+        "🗾JP-高速": 240.0,
+        "📈低延迟实时WS": 303.0,
+        "🌊大流量0.1x": 531.0
       },
       "jitters": {
-        "🇸🇬SG-高速": 2.0,
-        "DIRECT": 14.0,
-        "🤖oixCloud自动": 68.0,
-        "🗾JP-高速": 6.0,
-        "📈低延迟实时WS": 7.0,
-        "🌊大流量0.1x": 66.0
+        "DIRECT": 4.0,
+        "🇸🇬SG-高速": 11.0,
+        "🤖oixCloud自动": 199.0,
+        "🗾JP-高速": 32.0,
+        "📈低延迟实时WS": 12.0,
+        "🌊大流量0.1x": 18.0
       },
       "tree_prediction": "DIRECT"
     },
     {
       "domain": "www.xiaohongshu.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 18.0,
+      "optimal_rtt_ms": 19.0,
       "optimal_jitter_ms": 0.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 18.0,
-        "🇸🇬SG-高速": 17.5,
-        "🤖oixCloud自动": 171.0,
-        "📈低延迟实时WS": 191.0,
-        "🌊大流量0.1x": 517.0,
-        "🗾JP-高速": 689.0
+        "DIRECT": 19.0,
+        "🇸🇬SG-高速": 143.5,
+        "🤖oixCloud自动": 166.0,
+        "📈低延迟实时WS": 190.0,
+        "🌊大流量0.1x": 523.0,
+        "🗾JP-高速": 701.0
       },
       "jitters": {
         "DIRECT": 0.0,
-        "🇸🇬SG-高速": 3.0,
-        "🤖oixCloud自动": 12.0,
-        "📈低延迟实时WS": 4.0,
-        "🌊大流量0.1x": 8.0,
-        "🗾JP-高速": 4.0
+        "🇸🇬SG-高速": 251.0,
+        "🤖oixCloud自动": 10.0,
+        "📈低延迟实时WS": 16.0,
+        "🌊大流量0.1x": 6.0,
+        "🗾JP-高速": 18.0
       },
       "tree_prediction": "DIRECT"
     },
     {
       "domain": "www.douban.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 29.0,
-      "optimal_jitter_ms": 6.0,
+      "optimal_rtt_ms": 30.5,
+      "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 29.0,
-        "🇸🇬SG-高速": 29.5,
-        "🤖oixCloud自动": 127.5,
-        "🗾JP-高速": 196.0,
-        "📈低延迟实时WS": 154.5
+        "DIRECT": 30.5,
+        "🇸🇬SG-高速": 28.5,
+        "🤖oixCloud自动": 116.5,
+        "📈低延迟实时WS": 148.5,
+        "🗾JP-高速": 197.0
       },
       "jitters": {
-        "DIRECT": 6.0,
-        "🇸🇬SG-高速": 1.0,
-        "🤖oixCloud自动": 1.0,
-        "🗾JP-高速": 0.0,
-        "📈低延迟实时WS": 5.0
+        "DIRECT": 1.0,
+        "🇸🇬SG-高速": 3.0,
+        "🤖oixCloud自动": 15.0,
+        "📈低延迟实时WS": 9.0,
+        "🗾JP-高速": 4.0
       },
       "tree_prediction": "DIRECT"
     },
     {
       "domain": "www.csdn.net",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 34.0,
-      "optimal_jitter_ms": 2.0,
+      "optimal_rtt_ms": 33.0,
+      "optimal_jitter_ms": 4.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 34.0,
-        "🇸🇬SG-高速": 29.0,
-        "🗾JP-高速": 111.5,
-        "🤖oixCloud自动": 146.0,
-        "📈低延迟实时WS": 136.0
+        "🇸🇬SG-高速": 28.0,
+        "DIRECT": 33.0,
+        "🤖oixCloud自动": 114.5,
+        "🗾JP-高速": 136.5,
+        "📈低延迟实时WS": 160.0
       },
       "jitters": {
-        "DIRECT": 2.0,
-        "🇸🇬SG-高速": 2.0,
-        "🗾JP-高速": 5.0,
-        "🤖oixCloud自动": 6.0,
+        "🇸🇬SG-高速": 500.0,
+        "DIRECT": 4.0,
+        "🤖oixCloud自动": 15.0,
+        "🗾JP-高速": 1.0,
         "📈低延迟实时WS": 500.0
       },
       "tree_prediction": "DIRECT"
@@ -559,48 +528,48 @@
     {
       "domain": "juejin.cn",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 141.5,
-      "optimal_jitter_ms": 1.0,
+      "optimal_rtt_ms": 164.5,
+      "optimal_jitter_ms": 29.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 141.5,
-        "🇸🇬SG-高速": 134.0,
-        "🗾JP-高速": 240.5,
-        "🤖oixCloud自动": 273.5,
-        "📈低延迟实时WS": 163.0,
-        "🌊大流量0.1x": 459.0
+        "DIRECT": 164.5,
+        "🇸🇬SG-高速": 155.0,
+        "🗾JP-高速": 241.0,
+        "🤖oixCloud自动": 283.5,
+        "📈低延迟实时WS": 173.5,
+        "🌊大流量0.1x": 471.5
       },
       "jitters": {
-        "DIRECT": 1.0,
-        "🇸🇬SG-高速": 10.0,
-        "🗾JP-高速": 37.0,
-        "🤖oixCloud自动": 15.0,
-        "📈低延迟实时WS": 26.0,
-        "🌊大流量0.1x": 6.0
+        "DIRECT": 29.0,
+        "🇸🇬SG-高速": 22.0,
+        "🗾JP-高速": 62.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 17.0,
+        "🌊大流量0.1x": 7.0
       },
       "tree_prediction": "DIRECT"
     },
     {
       "domain": "gitee.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 43.0,
+      "optimal_rtt_ms": 44.0,
       "optimal_jitter_ms": 2.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 43.0,
-        "🇸🇬SG-高速": 43.5,
-        "🤖oixCloud自动": 141.0,
-        "🗾JP-高速": 141.5,
-        "📈低延迟实时WS": 164.0
+        "DIRECT": 44.0,
+        "🇸🇬SG-高速": 43.0,
+        "🗾JP-高速": 133.0,
+        "🤖oixCloud自动": 151.0,
+        "📈低延迟实时WS": 165.5
       },
       "jitters": {
         "DIRECT": 2.0,
-        "🇸🇬SG-高速": 3.0,
-        "🤖oixCloud自动": 16.0,
-        "🗾JP-高速": 1.0,
-        "📈低延迟实时WS": 8.0
+        "🇸🇬SG-高速": 2.0,
+        "🗾JP-高速": 14.0,
+        "🤖oixCloud自动": 4.0,
+        "📈低延迟实时WS": 7.0
       },
       "tree_prediction": "DIRECT"
     },
@@ -613,291 +582,24 @@
       "tw_fail_rate": 0.0,
       "rtts": {
         "DIRECT": 10.5,
-        "🇸🇬SG-高速": 8.5,
-        "🗾JP-高速": 43.0,
-        "🤖oixCloud自动": 65.0,
-        "📈低延迟实时WS": 71.5,
-        "🌊大流量0.1x": 172.0
+        "🇸🇬SG-高速": 9.5,
+        "🗾JP-高速": 47.0,
+        "🤖oixCloud自动": 58.0,
+        "📈低延迟实时WS": 80.0,
+        "🌊大流量0.1x": 177.5
       },
       "jitters": {
         "DIRECT": 1.0,
         "🇸🇬SG-高速": 1.0,
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 8.0,
-        "📈低延迟实时WS": 7.0,
-        "🌊大流量0.1x": 0.0
-      },
-      "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "mirrors.aliyun.com",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 14.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 14.5,
-        "🇸🇬SG-高速": 14.0,
-        "🗾JP-高速": 42.0,
-        "🤖oixCloud自动": 63.5,
-        "📈低延迟实时WS": 71.0,
-        "🌊大流量0.1x": 170.5
-      },
-      "jitters": {
-        "DIRECT": 1.0,
-        "🇸🇬SG-高速": 0.0,
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 1.0,
-        "📈低延迟实时WS": 6.0,
+        "🗾JP-高速": 4.0,
+        "🤖oixCloud自动": 6.0,
+        "📈低延迟实时WS": 2.0,
         "🌊大流量0.1x": 1.0
       },
       "tree_prediction": "DIRECT"
     },
     {
-      "domain": "mirrors.tuna.tsinghua.edu.cn",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 29.5,
-      "optimal_jitter_ms": 5.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
-      "rtts": {
-        "DIRECT": 29.5,
-        "🇸🇬SG-高速": 30.5,
-        "🗾JP-高速": 128.0,
-        "📈低延迟实时WS": 178.5
-      },
-      "jitters": {
-        "DIRECT": 5.0,
-        "🇸🇬SG-高速": 1.0,
-        "🗾JP-高速": 0.0,
-        "📈低延迟实时WS": 7.0
-      },
-      "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "mirrors.ustc.edu.cn",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 24.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
-      "rtts": {
-        "DIRECT": 24.5,
-        "🇸🇬SG-高速": 24.5,
-        "🗾JP-高速": 241.0,
-        "📈低延迟实时WS": 166.5
-      },
-      "jitters": {
-        "DIRECT": 1.0,
-        "🇸🇬SG-高速": 1.0,
-        "🗾JP-高速": 0.0,
-        "📈低延迟实时WS": 1.0
-      },
-      "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "cloud.tencent.com",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 64.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 64.0,
-        "🇸🇬SG-高速": 68.5,
-        "📈低延迟实时WS": 220.5,
-        "🤖oixCloud自动": 400.5,
-        "🌊大流量0.1x": 599.0,
-        "🗾JP-高速": 782.5
-      },
-      "jitters": {
-        "DIRECT": 2.0,
-        "🇸🇬SG-高速": 17.0,
-        "📈低延迟实时WS": 5.0,
-        "🤖oixCloud自动": 11.0,
-        "🌊大流量0.1x": 6.0,
-        "🗾JP-高速": 9.0
-      },
-      "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "www.feishu.cn",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 89.0,
-      "optimal_jitter_ms": 64.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 89.0,
-        "🇸🇬SG-高速": 88.0,
-        "🤖oixCloud自动": 135.0,
-        "🗾JP-高速": 140.5,
-        "📈低延迟实时WS": 158.5,
-        "🌊大流量0.1x": 471.5
-      },
-      "jitters": {
-        "DIRECT": 64.0,
-        "🇸🇬SG-高速": 28.0,
-        "🤖oixCloud自动": 6.0,
-        "🗾JP-高速": 1.0,
-        "📈低延迟实时WS": 9.0,
-        "🌊大流量0.1x": 167.0
-      },
-      "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "www.dingtalk.com",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 32.5,
-      "optimal_jitter_ms": 3.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 32.5,
-        "🇸🇬SG-高速": 33.5,
-        "🤖oixCloud自动": 323.5,
-        "📈低延迟实时WS": 250.5,
-        "🗾JP-高速": 292.0,
-        "🌊大流量0.1x": 670.5
-      },
-      "jitters": {
-        "DIRECT": 3.0,
-        "🇸🇬SG-高速": 1.0,
-        "🤖oixCloud自动": 13.0,
-        "📈低延迟实时WS": 31.0,
-        "🗾JP-高速": 14.0,
-        "🌊大流量0.1x": 3.0
-      },
-      "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "www.meituan.com",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 38.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 38.5,
-        "🇸🇬SG-高速": 39.5,
-        "🗾JP-高速": 149.5,
-        "🤖oixCloud自动": 293.5,
-        "📈低延迟实时WS": 214.0,
-        "🌊大流量0.1x": 480.0
-      },
-      "jitters": {
-        "DIRECT": 1.0,
-        "🇸🇬SG-高速": 1.0,
-        "🗾JP-高速": 5.0,
-        "🤖oixCloud自动": 7.0,
-        "📈低延迟实时WS": 12.0,
-        "🌊大流量0.1x": 10.0
-      },
-      "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "www.mi.com",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 25.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 25.0,
-        "🤖oixCloud自动": 72.5,
-        "🗾JP-高速": 49.5,
-        "🇸🇬SG-高速": 23.5,
-        "📈低延迟实时WS": 80.5,
-        "🌊大流量0.1x": 854.0
-      },
-      "jitters": {
-        "DIRECT": 0.0,
-        "🤖oixCloud自动": 1.0,
-        "🗾JP-高速": 1.0,
-        "🇸🇬SG-高速": 1.0,
-        "📈低延迟实时WS": 5.0,
-        "🌊大流量0.1x": 2.0
-      },
-      "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "www.vivo.com.cn",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 62.0,
-      "optimal_jitter_ms": 6.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🇸🇬SG-高速": 58.0,
-        "DIRECT": 62.0,
-        "🗾JP-高速": 334.5,
-        "🤖oixCloud自动": 456.5,
-        "📈低延迟实时WS": 351.5,
-        "🌊大流量0.1x": 779.5
-      },
-      "jitters": {
-        "🇸🇬SG-高速": 0.0,
-        "DIRECT": 6.0,
-        "🗾JP-高速": 11.0,
-        "🤖oixCloud自动": 287.0,
-        "📈低延迟实时WS": 27.0,
-        "🌊大流量0.1x": 99.0
-      },
-      "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "www.doubao.com",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 39.0,
-      "optimal_jitter_ms": 10.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 39.0,
-        "🇸🇬SG-高速": 37.5,
-        "🤖oixCloud自动": 124.5,
-        "🗾JP-高速": 127.5,
-        "📈低延迟实时WS": 146.5,
-        "🌊大流量0.1x": 516.0
-      },
-      "jitters": {
-        "DIRECT": 10.0,
-        "🇸🇬SG-高速": 9.0,
-        "🤖oixCloud自动": 9.0,
-        "🗾JP-高速": 3.0,
-        "📈低延迟实时WS": 1.0,
-        "🌊大流量0.1x": 12.0
-      },
-      "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "www.kimi.com",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 62.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 62.0,
-        "🇸🇬SG-高速": 62.0,
-        "🗾JP-高速": 358.0,
-        "🤖oixCloud自动": 378.0,
-        "📈低延迟实时WS": 366.0,
-        "🌊大流量0.1x": 628.5
-      },
-      "jitters": {
-        "DIRECT": 2.0,
-        "🇸🇬SG-高速": 12.0,
-        "🗾JP-高速": 8.0,
-        "🤖oixCloud自动": 12.0,
-        "📈低延迟实时WS": 102.0,
-        "🌊大流量0.1x": 63.0
-      },
-      "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "www.apple.com.cn",
+      "domain": "mirrors.aliyun.com",
       "optimal_group": "DIRECT",
       "optimal_rtt_ms": 9.0,
       "optimal_jitter_ms": 0.0,
@@ -905,60 +607,327 @@
       "tw_fail_rate": 0.0,
       "rtts": {
         "DIRECT": 9.0,
-        "🇸🇬SG-高速": 9.5,
-        "🗾JP-高速": 47.0,
-        "🤖oixCloud自动": 63.0,
-        "📈低延迟实时WS": 74.0,
-        "🌊大流量0.1x": 171.0
+        "🇸🇬SG-高速": 9.0,
+        "🗾JP-高速": 44.0,
+        "🤖oixCloud自动": 53.0,
+        "📈低延迟实时WS": 75.5,
+        "🌊大流量0.1x": 174.0
       },
       "jitters": {
         "DIRECT": 0.0,
-        "🇸🇬SG-高速": 1.0,
-        "🗾JP-高速": 6.0,
-        "🤖oixCloud自动": 2.0,
-        "📈低延迟实时WS": 0.0,
+        "🇸🇬SG-高速": 0.0,
+        "🗾JP-高速": 2.0,
+        "🤖oixCloud自动": 0.0,
+        "📈低延迟实时WS": 1.0,
         "🌊大流量0.1x": 0.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "mirrors.tuna.tsinghua.edu.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 28.5,
+      "optimal_jitter_ms": 3.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 1.0,
+      "rtts": {
+        "DIRECT": 28.5,
+        "🇸🇬SG-高速": 30.5,
+        "🗾JP-高速": 128.0,
+        "📈低延迟实时WS": 174.5
+      },
+      "jitters": {
+        "DIRECT": 3.0,
+        "🇸🇬SG-高速": 7.0,
+        "🗾JP-高速": 0.0,
+        "📈低延迟实时WS": 9.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "mirrors.ustc.edu.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 24.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 1.0,
+      "rtts": {
+        "DIRECT": 24.0,
+        "🇸🇬SG-高速": 19.5,
+        "🗾JP-高速": 238.0,
+        "📈低延迟实时WS": 162.0
+      },
+      "jitters": {
+        "DIRECT": 0.0,
+        "🇸🇬SG-高速": 9.0,
+        "🗾JP-高速": 0.0,
+        "📈低延迟实时WS": 2.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "cloud.tencent.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 60.5,
+      "optimal_jitter_ms": 5.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 60.5,
+        "🇸🇬SG-高速": 73.0,
+        "📈低延迟实时WS": 225.0,
+        "🤖oixCloud自动": 401.0,
+        "🌊大流量0.1x": 837.5,
+        "🗾JP-高速": 1138.0
+      },
+      "jitters": {
+        "DIRECT": 5.0,
+        "🇸🇬SG-高速": 8.0,
+        "📈低延迟实时WS": 16.0,
+        "🤖oixCloud自动": 8.0,
+        "🌊大流量0.1x": 461.0,
+        "🗾JP-高速": 720.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "www.feishu.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 58.0,
+      "optimal_jitter_ms": 2.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 58.0,
+        "🇸🇬SG-高速": 73.0,
+        "🗾JP-高速": 143.5,
+        "📈低延迟实时WS": 153.0,
+        "🌊大流量0.1x": 391.0,
+        "🤖oixCloud自动": 468.0
+      },
+      "jitters": {
+        "DIRECT": 2.0,
+        "🇸🇬SG-高速": 32.0,
+        "🗾JP-高速": 1.0,
+        "📈低延迟实时WS": 6.0,
+        "🌊大流量0.1x": 10.0,
+        "🤖oixCloud自动": 92.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "www.dingtalk.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 34.5,
+      "optimal_jitter_ms": 7.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 34.5,
+        "🇸🇬SG-高速": 32.0,
+        "🗾JP-高速": 296.5,
+        "📈低延迟实时WS": 243.0,
+        "🌊大流量0.1x": 677.0,
+        "🤖oixCloud自动": 698.5
+      },
+      "jitters": {
+        "DIRECT": 7.0,
+        "🇸🇬SG-高速": 0.0,
+        "🗾JP-高速": 25.0,
+        "📈低延迟实时WS": 14.0,
+        "🌊大流量0.1x": 0.0,
+        "🤖oixCloud自动": 41.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "www.meituan.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 40.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 40.0,
+        "🇸🇬SG-高速": 39.0,
+        "🗾JP-高速": 152.0,
+        "🤖oixCloud自动": 285.5,
+        "📈低延迟实时WS": 227.5,
+        "🌊大流量0.1x": 479.5
+      },
+      "jitters": {
+        "DIRECT": 0.0,
+        "🇸🇬SG-高速": 2.0,
+        "🗾JP-高速": 4.0,
+        "🤖oixCloud自动": 5.0,
+        "📈低延迟实时WS": 21.0,
+        "🌊大流量0.1x": 3.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "www.mi.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 25.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 25.5,
+        "🇸🇬SG-高速": 24.0,
+        "🗾JP-高速": 51.0,
+        "🤖oixCloud自动": 68.5,
+        "📈低延迟实时WS": 80.5,
+        "🌊大流量0.1x": 265.5
+      },
+      "jitters": {
+        "DIRECT": 1.0,
+        "🇸🇬SG-高速": 0.0,
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 11.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 5.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "www.vivo.com.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 43.5,
+      "optimal_jitter_ms": 11.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 43.5,
+        "🇸🇬SG-高速": 43.5,
+        "🗾JP-高速": 329.5,
+        "🤖oixCloud自动": 342.5,
+        "📈低延迟实时WS": 369.5,
+        "🌊大流量0.1x": 715.5
+      },
+      "jitters": {
+        "DIRECT": 11.0,
+        "🇸🇬SG-高速": 9.0,
+        "🗾JP-高速": 15.0,
+        "🤖oixCloud自动": 43.0,
+        "📈低延迟实时WS": 31.0,
+        "🌊大流量0.1x": 21.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "www.doubao.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 39.0,
+      "optimal_jitter_ms": 12.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 39.0,
+        "🇸🇬SG-高速": 39.0,
+        "🗾JP-高速": 139.0,
+        "📈低延迟实时WS": 298.0,
+        "🌊大流量0.1x": 386.5,
+        "🤖oixCloud自动": 532.5
+      },
+      "jitters": {
+        "DIRECT": 12.0,
+        "🇸🇬SG-高速": 18.0,
+        "🗾JP-高速": 2.0,
+        "📈低延迟实时WS": 14.0,
+        "🌊大流量0.1x": 5.0,
+        "🤖oixCloud自动": 1.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "www.kimi.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 66.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 66.0,
+        "🇸🇬SG-高速": 58.5,
+        "🗾JP-高速": 409.5,
+        "🤖oixCloud自动": 416.0,
+        "📈低延迟实时WS": 358.0,
+        "🌊大流量0.1x": 687.0
+      },
+      "jitters": {
+        "DIRECT": 0.0,
+        "🇸🇬SG-高速": 11.0,
+        "🗾JP-高速": 95.0,
+        "🤖oixCloud自动": 86.0,
+        "📈低延迟实时WS": 64.0,
+        "🌊大流量0.1x": 18.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "www.apple.com.cn",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 9.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 9.5,
+        "🇸🇬SG-高速": 9.5,
+        "🗾JP-高速": 43.5,
+        "🤖oixCloud自动": 73.5,
+        "📈低延迟实时WS": 69.5,
+        "🌊大流量0.1x": 180.5
+      },
+      "jitters": {
+        "DIRECT": 1.0,
+        "🇸🇬SG-高速": 1.0,
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 23.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 11.0
       },
       "tree_prediction": "DIRECT"
     },
     {
       "domain": "www.youtube.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 173.0,
-      "optimal_jitter_ms": 8.0,
+      "optimal_rtt_ms": 174.0,
+      "optimal_jitter_ms": 0.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 42.5,
-        "🤖oixCloud自动": 67.5,
-        "📈低延迟实时WS": 70.5,
-        "🌊大流量0.1x": 173.0
+        "🗾JP-高速": 44.0,
+        "🤖oixCloud自动": 65.0,
+        "📈低延迟实时WS": 68.5,
+        "🌊大流量0.1x": 174.0
       },
       "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 3.0,
-        "📈低延迟实时WS": 3.0,
-        "🌊大流量0.1x": 8.0
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 0.0,
+        "📈低延迟实时WS": 11.0,
+        "🌊大流量0.1x": 0.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "m.youtube.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 170.5,
+      "optimal_rtt_ms": 173.5,
       "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 42.5,
-        "🤖oixCloud自动": 68.0,
-        "📈低延迟实时WS": 65.0,
-        "🌊大流量0.1x": 170.5
+        "🗾JP-高速": 43.5,
+        "🤖oixCloud自动": 71.5,
+        "📈低延迟实时WS": 73.0,
+        "🌊大流量0.1x": 173.5
       },
       "jitters": {
         "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 2.0,
-        "📈低延迟实时WS": 4.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 0.0,
         "🌊大流量0.1x": 1.0
       },
       "tree_prediction": "🌊大流量0.1x"
@@ -966,137 +935,137 @@
     {
       "domain": "music.youtube.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 585.5,
-      "optimal_jitter_ms": 29.0,
+      "optimal_rtt_ms": 523.5,
+      "optimal_jitter_ms": 65.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🤖oixCloud自动": 321.0,
-        "📈低延迟实时WS": 332.0,
-        "🗾JP-高速": 359.5,
-        "🌊大流量0.1x": 585.5
+        "🤖oixCloud自动": 311.5,
+        "🗾JP-高速": 358.0,
+        "📈低延迟实时WS": 366.0,
+        "🌊大流量0.1x": 523.5
       },
       "jitters": {
-        "🤖oixCloud自动": 24.0,
-        "📈低延迟实时WS": 114.0,
-        "🗾JP-高速": 31.0,
-        "🌊大流量0.1x": 29.0
+        "🤖oixCloud自动": 1.0,
+        "🗾JP-高速": 16.0,
+        "📈低延迟实时WS": 52.0,
+        "🌊大流量0.1x": 65.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "i.ytimg.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 180.0,
-      "optimal_jitter_ms": 20.0,
+      "optimal_rtt_ms": 183.0,
+      "optimal_jitter_ms": 10.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 45.0,
-        "🤖oixCloud自动": 67.0,
-        "📈低延迟实时WS": 67.0,
-        "🌊大流量0.1x": 180.0
+        "🗾JP-高速": 45.5,
+        "🤖oixCloud自动": 71.5,
+        "📈低延迟实时WS": 69.0,
+        "🌊大流量0.1x": 183.0
       },
       "jitters": {
-        "🗾JP-高速": 4.0,
-        "🤖oixCloud自动": 0.0,
-        "📈低延迟实时WS": 4.0,
-        "🌊大流量0.1x": 20.0
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 2.0,
+        "🌊大流量0.1x": 10.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "yt3.ggpht.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 204.0,
-      "optimal_jitter_ms": 16.0,
+      "optimal_rtt_ms": 202.5,
+      "optimal_jitter_ms": 21.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🤖oixCloud自动": 69.0,
-        "🗾JP-高速": 78.0,
-        "📈低延迟实时WS": 70.5,
-        "🌊大流量0.1x": 204.0
+        "🗾JP-高速": 82.0,
+        "🤖oixCloud自动": 72.0,
+        "📈低延迟实时WS": 73.0,
+        "🌊大流量0.1x": 202.5
       },
       "jitters": {
-        "🤖oixCloud自动": 4.0,
         "🗾JP-高速": 2.0,
-        "📈低延迟实时WS": 1.0,
-        "🌊大流量0.1x": 16.0
+        "🤖oixCloud自动": 0.0,
+        "📈低延迟实时WS": 6.0,
+        "🌊大流量0.1x": 21.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "edgedl.me.gvt1.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 241.0,
-      "optimal_jitter_ms": 52.0,
+      "optimal_rtt_ms": 224.5,
+      "optimal_jitter_ms": 9.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 95.5,
-        "📈低延迟实时WS": 81.5,
-        "🤖oixCloud自动": 152.5,
-        "🌊大流量0.1x": 241.0,
-        "DIRECT": 270.5,
-        "🇸🇬SG-高速": 274.5
+        "🗾JP-高速": 92.5,
+        "📈低延迟实时WS": 77.0,
+        "🤖oixCloud自动": 154.0,
+        "🌊大流量0.1x": 224.5,
+        "DIRECT": 284.0,
+        "🇸🇬SG-高速": 278.0
       },
       "jitters": {
-        "🗾JP-高速": 11.0,
-        "📈低延迟实时WS": 1.0,
-        "🤖oixCloud自动": 9.0,
-        "🌊大流量0.1x": 52.0,
-        "DIRECT": 5.0,
-        "🇸🇬SG-高速": 5.0
+        "🗾JP-高速": 5.0,
+        "📈低延迟实时WS": 10.0,
+        "🤖oixCloud自动": 4.0,
+        "🌊大流量0.1x": 9.0,
+        "DIRECT": 10.0,
+        "🇸🇬SG-高速": 12.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "redirector.gvt1.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 202.5,
-      "optimal_jitter_ms": 1.0,
+      "optimal_rtt_ms": 218.0,
+      "optimal_jitter_ms": 0.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 53.0,
+        "DIRECT": 53.5,
         "🇸🇬SG-高速": 51.0,
-        "🤖oixCloud自动": 65.0,
-        "🗾JP-高速": 78.5,
-        "📈低延迟实时WS": 76.5,
-        "🌊大流量0.1x": 202.5
+        "🗾JP-高速": 79.0,
+        "🤖oixCloud自动": 68.5,
+        "📈低延迟实时WS": 69.0,
+        "🌊大流量0.1x": 218.0
       },
       "jitters": {
-        "DIRECT": 2.0,
-        "🇸🇬SG-高速": 10.0,
-        "🤖oixCloud自动": 0.0,
-        "🗾JP-高速": 5.0,
-        "📈低延迟实时WS": 5.0,
-        "🌊大流量0.1x": 1.0
+        "DIRECT": 1.0,
+        "🇸🇬SG-高速": 2.0,
+        "🗾JP-高速": 2.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 4.0,
+        "🌊大流量0.1x": 0.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "dl.google.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 204.5,
+      "optimal_rtt_ms": 229.5,
       "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 54.5,
-        "🤖oixCloud自动": 69.0,
-        "🇸🇬SG-高速": 76.5,
-        "🗾JP-高速": 165.5,
-        "📈低延迟实时WS": 107.5,
-        "🌊大流量0.1x": 204.5
+        "DIRECT": 53.5,
+        "🤖oixCloud自动": 67.5,
+        "🇸🇬SG-高速": 50.0,
+        "🗾JP-高速": 182.0,
+        "📈低延迟实时WS": 72.0,
+        "🌊大流量0.1x": 229.5
       },
       "jitters": {
         "DIRECT": 3.0,
-        "🤖oixCloud自动": 2.0,
-        "🇸🇬SG-高速": 41.0,
-        "🗾JP-高速": 21.0,
-        "📈低延迟实时WS": 79.0,
+        "🤖oixCloud自动": 3.0,
+        "🇸🇬SG-高速": 4.0,
+        "🗾JP-高速": 0.0,
+        "📈低延迟实时WS": 4.0,
         "🌊大流量0.1x": 1.0
       },
       "tree_prediction": "🌊大流量0.1x"
@@ -1104,210 +1073,212 @@
     {
       "domain": "objects.githubusercontent.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 349.5,
-      "optimal_jitter_ms": 5.0,
+      "optimal_rtt_ms": 360.5,
+      "optimal_jitter_ms": 7.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 88.5,
-        "📈低延迟实时WS": 217.0,
-        "🤖oixCloud自动": 271.0,
-        "🌊大流量0.1x": 349.5,
-        "🇸🇬SG-高速": 1214.5,
-        "DIRECT": 1964.0
+        "🗾JP-高速": 91.0,
+        "🤖oixCloud自动": 270.5,
+        "📈低延迟实时WS": 211.5,
+        "🌊大流量0.1x": 360.5,
+        "🇸🇬SG-高速": 631.5,
+        "DIRECT": 1410.0
       },
       "jitters": {
-        "🗾JP-高速": 1.0,
-        "📈低延迟实时WS": 20.0,
-        "🤖oixCloud自动": 2.0,
-        "🌊大流量0.1x": 5.0,
-        "🇸🇬SG-高速": 845.0,
-        "DIRECT": 424.0
+        "🗾JP-高速": 2.0,
+        "🤖oixCloud自动": 5.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 7.0,
+        "🇸🇬SG-高速": 605.0,
+        "DIRECT": 500.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "release-assets.githubusercontent.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 170.5,
-      "optimal_jitter_ms": 1.0,
+      "optimal_rtt_ms": 175.0,
+      "optimal_jitter_ms": 0.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 42.0,
-        "🤖oixCloud自动": 114.0,
-        "📈低延迟实时WS": 70.5,
-        "🌊大流量0.1x": 170.5,
-        "🇸🇬SG-高速": 220.0,
-        "DIRECT": 338.0
+        "🗾JP-高速": 45.5,
+        "📈低延迟实时WS": 73.0,
+        "🤖oixCloud自动": 116.0,
+        "🌊大流量0.1x": 175.0,
+        "🇸🇬SG-高速": 234.5,
+        "DIRECT": 106.0
       },
       "jitters": {
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 4.0,
-        "📈低延迟实时WS": 1.0,
-        "🌊大流量0.1x": 1.0,
-        "🇸🇬SG-高速": 224.0,
+        "🗾JP-高速": 5.0,
+        "📈低延迟实时WS": 8.0,
+        "🤖oixCloud自动": 8.0,
+        "🌊大流量0.1x": 0.0,
+        "🇸🇬SG-高速": 249.0,
         "DIRECT": 500.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "ghcr.io",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 182.5,
-      "optimal_jitter_ms": 3.0,
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 240.0,
+      "optimal_jitter_ms": 4.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 182.5,
-        "🤖oixCloud自动": 309.5,
-        "🇸🇬SG-高速": 292.0,
-        "DIRECT": 293.5,
-        "📈低延迟实时WS": 288.0
+        "🗾JP-高速": 184.5,
+        "🤖oixCloud自动": 246.0,
+        "🌊大流量0.1x": 240.0,
+        "DIRECT": 310.0,
+        "🇸🇬SG-高速": 291.5,
+        "📈低延迟实时WS": 275.0
       },
       "jitters": {
-        "🗾JP-高速": 3.0,
-        "🤖oixCloud自动": 153.0,
-        "🇸🇬SG-高速": 4.0,
-        "DIRECT": 3.0,
-        "📈低延迟实时WS": 4.0
+        "🗾JP-高速": 5.0,
+        "🤖oixCloud自动": 18.0,
+        "🌊大流量0.1x": 4.0,
+        "DIRECT": 48.0,
+        "🇸🇬SG-高速": 1.0,
+        "📈低延迟实时WS": 6.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "registry-1.docker.io",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 233.0,
-      "optimal_jitter_ms": 0.0,
+      "optimal_rtt_ms": 238.5,
+      "optimal_jitter_ms": 3.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 185.5,
-        "🌊大流量0.1x": 233.0,
-        "🤖oixCloud自动": 260.0,
-        "📈低延迟实时WS": 288.5
+        "🗾JP-高速": 187.0,
+        "🌊大流量0.1x": 238.5,
+        "🤖oixCloud自动": 261.5,
+        "📈低延迟实时WS": 295.0
       },
       "jitters": {
-        "🗾JP-高速": 1.0,
-        "🌊大流量0.1x": 0.0,
-        "🤖oixCloud自动": 2.0,
-        "📈低延迟实时WS": 1.0
+        "🗾JP-高速": 2.0,
+        "🌊大流量0.1x": 3.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 2.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "hub.docker.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 275.5,
-      "optimal_jitter_ms": 7.0,
+      "optimal_rtt_ms": 272.0,
+      "optimal_jitter_ms": 14.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 225.0,
-        "🤖oixCloud自动": 275.0,
-        "🌊大流量0.1x": 275.5,
-        "📈低延迟实时WS": 315.0
+        "🗾JP-高速": 222.5,
+        "🤖oixCloud自动": 297.0,
+        "🌊大流量0.1x": 272.0,
+        "📈低延迟实时WS": 334.5
       },
       "jitters": {
-        "🗾JP-高速": 4.0,
-        "🤖oixCloud自动": 2.0,
-        "🌊大流量0.1x": 7.0,
-        "📈低延迟实时WS": 4.0
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 42.0,
+        "🌊大流量0.1x": 14.0,
+        "📈低延迟实时WS": 3.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "registry.npmjs.org",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 178.0,
-      "optimal_jitter_ms": 2.0,
+      "optimal_rtt_ms": 182.5,
+      "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 45.5,
-        "🤖oixCloud自动": 69.0,
-        "📈低延迟实时WS": 77.5,
-        "DIRECT": 173.0,
-        "🌊大流量0.1x": 178.0,
-        "🇸🇬SG-高速": 175.0
+        "🗾JP-高速": 47.5,
+        "🤖oixCloud自动": 73.0,
+        "📈低延迟实时WS": 77.0,
+        "🌊大流量0.1x": 182.5,
+        "DIRECT": 176.5,
+        "🇸🇬SG-高速": 175.5
       },
       "jitters": {
         "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 8.0,
-        "📈低延迟实时WS": 7.0,
-        "DIRECT": 2.0,
-        "🌊大流量0.1x": 2.0,
-        "🇸🇬SG-高速": 0.0
+        "🤖oixCloud自动": 0.0,
+        "📈低延迟实时WS": 0.0,
+        "🌊大流量0.1x": 1.0,
+        "DIRECT": 1.0,
+        "🇸🇬SG-高速": 9.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "pypi.org",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 281.0,
-      "optimal_jitter_ms": 210.0,
+      "optimal_rtt_ms": 221.0,
+      "optimal_jitter_ms": 0.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 44.0,
-        "🤖oixCloud自动": 93.5,
-        "📈低延迟实时WS": 68.0,
-        "🌊大流量0.1x": 281.0,
-        "🇸🇬SG-高速": 115.5,
-        "DIRECT": 81.5
+        "🗾JP-高速": 43.0,
+        "🤖oixCloud自动": 95.0,
+        "📈低延迟实时WS": 71.0,
+        "🌊大流量0.1x": 221.0,
+        "DIRECT": 397.5,
+        "🇸🇬SG-高速": 78.0
       },
       "jitters": {
-        "🗾JP-高速": 4.0,
-        "🤖oixCloud自动": 1.0,
-        "📈低延迟实时WS": 4.0,
-        "🌊大流量0.1x": 210.0,
-        "🇸🇬SG-高速": 97.0,
-        "DIRECT": 11.0
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 8.0,
+        "📈低延迟实时WS": 2.0,
+        "🌊大流量0.1x": 0.0,
+        "DIRECT": 481.0,
+        "🇸🇬SG-高速": 500.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "files.pythonhosted.org",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 436.5,
-      "optimal_jitter_ms": 155.0,
+      "optimal_rtt_ms": 429.5,
+      "optimal_jitter_ms": 149.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 89.0,
-        "🤖oixCloud自动": 243.5,
-        "📈低延迟实时WS": 210.5,
-        "🌊大流量0.1x": 436.5,
-        "🇸🇬SG-高速": 536.0,
-        "DIRECT": 725.0
+        "🗾JP-高速": 91.5,
+        "🤖oixCloud自动": 237.5,
+        "📈低延迟实时WS": 211.0,
+        "DIRECT": 439.0,
+        "🌊大流量0.1x": 429.5,
+        "🇸🇬SG-高速": 1348.0
       },
       "jitters": {
-        "🗾JP-高速": 2.0,
-        "🤖oixCloud自动": 5.0,
-        "📈低延迟实时WS": 19.0,
-        "🌊大流量0.1x": 155.0,
-        "🇸🇬SG-高速": 214.0,
-        "DIRECT": 300.0
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 7.0,
+        "📈低延迟实时WS": 24.0,
+        "DIRECT": 124.0,
+        "🌊大流量0.1x": 149.0,
+        "🇸🇬SG-高速": 556.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "huggingface.co",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 172.5,
+      "optimal_rtt_ms": 176.5,
       "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 45.0,
-        "🤖oixCloud自动": 64.5,
-        "📈低延迟实时WS": 73.5,
-        "🌊大流量0.1x": 172.5
+        "🗾JP-高速": 46.0,
+        "🤖oixCloud自动": 68.5,
+        "📈低延迟实时WS": 72.5,
+        "🌊大流量0.1x": 176.5
       },
       "jitters": {
         "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 1.0,
-        "📈低延迟实时WS": 9.0,
+        "🤖oixCloud自动": 3.0,
+        "📈低延迟实时WS": 7.0,
         "🌊大流量0.1x": 1.0
       },
       "tree_prediction": "🌊大流量0.1x"
@@ -1315,141 +1286,141 @@
     {
       "domain": "cdn-lfs.hf.co",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 171.0,
-      "optimal_jitter_ms": 2.0,
+      "optimal_rtt_ms": 175.0,
+      "optimal_jitter_ms": 0.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
         "🗾JP-高速": 44.5,
-        "🤖oixCloud自动": 65.5,
-        "📈低延迟实时WS": 70.5,
-        "🌊大流量0.1x": 171.0,
-        "DIRECT": 171.0,
-        "🇸🇬SG-高速": 171.0
+        "🤖oixCloud自动": 69.5,
+        "📈低延迟实时WS": 67.5,
+        "🌊大流量0.1x": 175.0,
+        "🇸🇬SG-高速": 145.0,
+        "DIRECT": 148.5
       },
       "jitters": {
-        "🗾JP-高速": 3.0,
+        "🗾JP-高速": 1.0,
         "🤖oixCloud自动": 1.0,
         "📈低延迟实时WS": 1.0,
-        "🌊大流量0.1x": 2.0,
-        "DIRECT": 0.0,
-        "🇸🇬SG-高速": 0.0
+        "🌊大流量0.1x": 0.0,
+        "🇸🇬SG-高速": 8.0,
+        "DIRECT": 9.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "crates.io",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 175.0,
+      "optimal_rtt_ms": 181.0,
       "optimal_jitter_ms": 4.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 44.0,
-        "🤖oixCloud自动": 96.5,
-        "📈低延迟实时WS": 73.5,
-        "🌊大流量0.1x": 175.0,
-        "🇸🇬SG-高速": 118.0,
-        "DIRECT": 76.0
+        "🗾JP-高速": 45.5,
+        "🤖oixCloud自动": 99.5,
+        "📈低延迟实时WS": 76.0,
+        "DIRECT": 117.0,
+        "🌊大流量0.1x": 181.0,
+        "🇸🇬SG-高速": 119.0
       },
       "jitters": {
-        "🗾JP-高速": 0.0,
+        "🗾JP-高速": 1.0,
         "🤖oixCloud自动": 1.0,
-        "📈低延迟实时WS": 11.0,
+        "📈低延迟实时WS": 2.0,
+        "DIRECT": 92.0,
         "🌊大流量0.1x": 4.0,
-        "🇸🇬SG-高速": 96.0,
-        "DIRECT": 500.0
+        "🇸🇬SG-高速": 94.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "static.crates.io",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 177.5,
-      "optimal_jitter_ms": 1.0,
+      "optimal_rtt_ms": 282.5,
+      "optimal_jitter_ms": 187.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 46.0,
-        "🤖oixCloud自动": 98.0,
-        "📈低延迟实时WS": 76.5,
-        "🌊大流量0.1x": 177.5,
-        "🇸🇬SG-高速": 164.0,
-        "DIRECT": 1383.0
+        "🗾JP-高速": 47.0,
+        "🤖oixCloud自动": 101.5,
+        "📈低延迟实时WS": 78.5,
+        "🌊大流量0.1x": 282.5,
+        "DIRECT": 138.5,
+        "🇸🇬SG-高速": 345.0
       },
       "jitters": {
         "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 2.0,
+        "🤖oixCloud自动": 1.0,
         "📈低延迟实时WS": 3.0,
-        "🌊大流量0.1x": 1.0,
-        "🇸🇬SG-高速": 2.0,
-        "DIRECT": 500.0
+        "🌊大流量0.1x": 187.0,
+        "DIRECT": 47.0,
+        "🇸🇬SG-高速": 318.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "proxy.golang.org",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 170.5,
-      "optimal_jitter_ms": 1.0,
+      "optimal_rtt_ms": 175.0,
+      "optimal_jitter_ms": 2.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 43.0,
-        "🤖oixCloud自动": 70.0,
-        "📈低延迟实时WS": 72.0,
-        "🌊大流量0.1x": 170.5
+        "🗾JP-高速": 44.0,
+        "🤖oixCloud自动": 73.5,
+        "📈低延迟实时WS": 71.5,
+        "🌊大流量0.1x": 175.0
       },
       "jitters": {
         "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 0.0,
-        "📈低延迟实时WS": 2.0,
-        "🌊大流量0.1x": 1.0
+        "🤖oixCloud自动": 3.0,
+        "📈低延迟实时WS": 7.0,
+        "🌊大流量0.1x": 2.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "repo1.maven.org",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 182.0,
-      "optimal_jitter_ms": 0.0,
+      "optimal_rtt_ms": 194.5,
+      "optimal_jitter_ms": 5.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 51.0,
-        "🤖oixCloud自动": 72.5,
+        "🗾JP-高速": 55.0,
+        "🤖oixCloud自动": 74.0,
         "📈低延迟实时WS": 80.0,
-        "🌊大流量0.1x": 182.0,
-        "DIRECT": 198.0,
-        "🇸🇬SG-高速": 195.0
+        "🌊大流量0.1x": 194.5,
+        "DIRECT": 196.5,
+        "🇸🇬SG-高速": 193.0
       },
       "jitters": {
         "🗾JP-高速": 2.0,
-        "🤖oixCloud自动": 3.0,
-        "📈低延迟实时WS": 10.0,
-        "🌊大流量0.1x": 0.0,
-        "DIRECT": 12.0,
-        "🇸🇬SG-高速": 2.0
+        "🤖oixCloud自动": 8.0,
+        "📈低延迟实时WS": 8.0,
+        "🌊大流量0.1x": 5.0,
+        "DIRECT": 3.0,
+        "🇸🇬SG-高速": 0.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "www.twitch.tv",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 173.5,
+      "optimal_rtt_ms": 179.5,
       "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 45.5,
-        "🤖oixCloud自动": 103.5,
-        "📈低延迟实时WS": 72.0,
-        "🌊大流量0.1x": 173.5
+        "🗾JP-高速": 48.0,
+        "🤖oixCloud自动": 103.0,
+        "📈低延迟实时WS": 75.5,
+        "🌊大流量0.1x": 179.5
       },
       "jitters": {
-        "🗾JP-高速": 3.0,
-        "🤖oixCloud自动": 11.0,
-        "📈低延迟实时WS": 2.0,
+        "🗾JP-高速": 4.0,
+        "🤖oixCloud自动": 0.0,
+        "📈低延迟实时WS": 5.0,
         "🌊大流量0.1x": 1.0
       },
       "tree_prediction": "🌊大流量0.1x"
@@ -1457,2309 +1428,264 @@
     {
       "domain": "www.netflix.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 206.5,
-      "optimal_jitter_ms": 5.0,
+      "optimal_rtt_ms": 218.0,
+      "optimal_jitter_ms": 10.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 147.0,
-        "🤖oixCloud自动": 249.0,
-        "🌊大流量0.1x": 206.5,
-        "🇸🇬SG-高速": 194.0,
-        "DIRECT": 223.0,
-        "📈低延迟实时WS": 357.0
+        "🗾JP-高速": 218.0,
+        "DIRECT": 204.0,
+        "🌊大流量0.1x": 218.0,
+        "🇸🇬SG-高速": 194.5,
+        "🤖oixCloud自动": 337.5,
+        "📈低延迟实时WS": 309.0
       },
       "jitters": {
-        "🗾JP-高速": 4.0,
-        "🤖oixCloud自动": 4.0,
-        "🌊大流量0.1x": 5.0,
-        "🇸🇬SG-高速": 6.0,
-        "DIRECT": 10.0,
-        "📈低延迟实时WS": 106.0
+        "🗾JP-高速": 44.0,
+        "DIRECT": 20.0,
+        "🌊大流量0.1x": 10.0,
+        "🇸🇬SG-高速": 1.0,
+        "🤖oixCloud自动": 153.0,
+        "📈低延迟实时WS": 6.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "www.spotify.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 243.5,
-      "optimal_jitter_ms": 25.0,
+      "optimal_rtt_ms": 238.5,
+      "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 83.5,
-        "🤖oixCloud自动": 137.0,
-        "📈低延迟实时WS": 118.5,
-        "DIRECT": 208.5,
-        "🌊大流量0.1x": 243.5,
-        "🇸🇬SG-高速": 212.0
+        "🗾JP-高速": 84.0,
+        "🤖oixCloud自动": 138.0,
+        "📈低延迟实时WS": 120.5,
+        "🌊大流量0.1x": 238.5,
+        "DIRECT": 179.5,
+        "🇸🇬SG-高速": 183.5
       },
       "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 0.0,
-        "📈低延迟实时WS": 9.0,
-        "DIRECT": 5.0,
-        "🌊大流量0.1x": 25.0,
-        "🇸🇬SG-高速": 500.0
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 2.0,
+        "📈低延迟实时WS": 3.0,
+        "🌊大流量0.1x": 1.0,
+        "DIRECT": 55.0,
+        "🇸🇬SG-高速": 57.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "vimeo.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 173.5,
-      "optimal_jitter_ms": 1.0,
+      "optimal_rtt_ms": 180.0,
+      "optimal_jitter_ms": 2.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 44.0,
-        "🤖oixCloud自动": 65.0,
-        "📈低延迟实时WS": 73.0,
-        "🌊大流量0.1x": 173.5
+        "🗾JP-高速": 45.0,
+        "🤖oixCloud自动": 61.0,
+        "📈低延迟实时WS": 69.5,
+        "🌊大流量0.1x": 180.0
       },
       "jitters": {
         "🗾JP-高速": 0.0,
         "🤖oixCloud自动": 2.0,
-        "📈低延迟实时WS": 6.0,
-        "🌊大流量0.1x": 1.0
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 2.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "archive.org",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 206.0,
-      "optimal_jitter_ms": 12.0,
+      "optimal_rtt_ms": 215.0,
+      "optimal_jitter_ms": 58.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 159.5,
-        "🤖oixCloud自动": 247.5,
-        "🌊大流量0.1x": 206.0,
-        "📈低延迟实时WS": 261.5,
-        "🌊JP-0.1x大流量": 223.0
+        "🗾JP-高速": 166.0,
+        "🌊大流量0.1x": 215.0,
+        "🤖oixCloud自动": 244.0,
+        "📈低延迟实时WS": 289.5
       },
       "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 33.0,
-        "🌊大流量0.1x": 12.0,
-        "📈低延迟实时WS": 15.0,
-        "🌊JP-0.1x大流量": 500.0
+        "🗾JP-高速": 4.0,
+        "🌊大流量0.1x": 58.0,
+        "🤖oixCloud自动": 18.0,
+        "📈低延迟实时WS": 29.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "releases.ubuntu.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 295.5,
-      "optimal_jitter_ms": 1.0,
+      "optimal_rtt_ms": 238.0,
+      "optimal_jitter_ms": 2.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 186.0,
-        "DIRECT": 221.5,
-        "🇸🇬SG-高速": 234.0,
-        "🤖oixCloud自动": 268.5,
-        "🌊大流量0.1x": 295.5,
-        "📈低延迟实时WS": 293.0,
-        "🌊JP-0.1x大流量": 303.0
+        "🇸🇬SG-高速": 200.5,
+        "DIRECT": 210.5,
+        "🌊大流量0.1x": 238.0,
+        "🗾JP-高速": 248.5,
+        "🤖oixCloud自动": 287.0,
+        "📈低延迟实时WS": 298.0
       },
       "jitters": {
-        "🗾JP-高速": 0.0,
-        "DIRECT": 83.0,
-        "🇸🇬SG-高速": 4.0,
-        "🤖oixCloud自动": 1.0,
-        "🌊大流量0.1x": 1.0,
-        "📈低延迟实时WS": 8.0,
-        "🌊JP-0.1x大流量": 500.0
+        "🇸🇬SG-高速": 33.0,
+        "DIRECT": 17.0,
+        "🌊大流量0.1x": 2.0,
+        "🗾JP-高速": 7.0,
+        "🤖oixCloud自动": 2.0,
+        "📈低延迟实时WS": 6.0
       },
       "tree_prediction": "🌊大流量0.1x"
     },
     {
       "domain": "chatgpt.com",
       "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 135.5,
+      "optimal_rtt_ms": 169.5,
       "optimal_jitter_ms": 5.0,
       "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
+      "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 135.5,
-        "📈低延迟实时WS": 182.5,
-        "🌊大流量0.1x": 296.5,
-        "🌊JP-0.1x大流量": 227.0
+        "🗾JP-高速": 169.5,
+        "📈低延迟实时WS": 190.5,
+        "🤖oixCloud自动": 237.5,
+        "🌊大流量0.1x": 356.0
       },
       "jitters": {
         "🗾JP-高速": 5.0,
-        "📈低延迟实时WS": 21.0,
-        "🌊大流量0.1x": 11.0,
-        "🌊JP-0.1x大流量": 500.0
+        "📈低延迟实时WS": 1.0,
+        "🤖oixCloud自动": 35.0,
+        "🌊大流量0.1x": 64.0
       },
       "tree_prediction": "🗾JP-高速"
     },
     {
       "domain": "api.openai.com",
       "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 45.0,
-      "optimal_jitter_ms": 0.0,
+      "optimal_rtt_ms": 47.5,
+      "optimal_jitter_ms": 3.0,
       "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
+      "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 45.0,
-        "📈低延迟实时WS": 73.0,
-        "🌊大流量0.1x": 175.5,
-        "🌊JP-0.1x大流量": 94.0
+        "🗾JP-高速": 47.5,
+        "🤖oixCloud自动": 61.5,
+        "📈低延迟实时WS": 71.5,
+        "🌊大流量0.1x": 179.5
       },
       "jitters": {
-        "🗾JP-高速": 0.0,
-        "📈低延迟实时WS": 0.0,
-        "🌊大流量0.1x": 1.0,
-        "🌊JP-0.1x大流量": 500.0
+        "🗾JP-高速": 3.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 7.0,
+        "🌊大流量0.1x": 1.0
       },
       "tree_prediction": "🗾JP-高速"
     },
     {
       "domain": "platform.openai.com",
       "optimal_group": "🇸🇬SG-高速",
-      "optimal_rtt_ms": 176.0,
-      "optimal_jitter_ms": 2.0,
+      "optimal_rtt_ms": 179.5,
+      "optimal_jitter_ms": 5.0,
       "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
+      "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 185.0,
-        "DIRECT": 174.5,
-        "🇸🇬SG-高速": 176.0,
-        "🌊大流量0.1x": 260.0,
-        "📈低延迟实时WS": 505.5,
-        "🌊JP-0.1x大流量": 245.0
+        "🗾JP-高速": 212.5,
+        "🤖oixCloud自动": 264.5,
+        "DIRECT": 180.0,
+        "🇸🇬SG-高速": 179.5,
+        "🌊大流量0.1x": 269.0,
+        "📈低延迟实时WS": 308.5
       },
       "jitters": {
-        "🗾JP-高速": 2.0,
-        "DIRECT": 5.0,
-        "🇸🇬SG-高速": 2.0,
-        "🌊大流量0.1x": 40.0,
-        "📈低延迟实时WS": 427.0,
-        "🌊JP-0.1x大流量": 500.0
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 3.0,
+        "DIRECT": 14.0,
+        "🇸🇬SG-高速": 5.0,
+        "🌊大流量0.1x": 8.0,
+        "📈低延迟实时WS": 43.0
       },
       "tree_prediction": "🇸🇬SG-高速"
     },
     {
       "domain": "cdn.oaistatic.com",
       "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 47.0,
-      "optimal_jitter_ms": 0.0,
+      "optimal_rtt_ms": 48.0,
+      "optimal_jitter_ms": 2.0,
       "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
+      "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 47.0,
-        "📈低延迟实时WS": 111.5,
-        "🌊大流量0.1x": 180.0,
-        "DIRECT": 180.0,
-        "🇸🇬SG-高速": 183.5,
-        "🌊JP-0.1x大流量": 98.0
+        "🗾JP-高速": 48.0,
+        "🤖oixCloud自动": 72.5,
+        "📈低延迟实时WS": 79.5,
+        "🌊大流量0.1x": 188.0,
+        "DIRECT": 181.0,
+        "🇸🇬SG-高速": 186.5
       },
       "jitters": {
-        "🗾JP-高速": 0.0,
-        "📈低延迟实时WS": 71.0,
-        "🌊大流量0.1x": 4.0,
-        "DIRECT": 6.0,
-        "🇸🇬SG-高速": 11.0,
-        "🌊JP-0.1x大流量": 500.0
+        "🗾JP-高速": 2.0,
+        "🤖oixCloud自动": 7.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 2.0,
+        "DIRECT": 2.0,
+        "🇸🇬SG-高速": 3.0
       },
       "tree_prediction": "🗾JP-高速"
     },
     {
       "domain": "claude.ai",
       "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 99.0,
-      "optimal_jitter_ms": 6.0,
+      "optimal_rtt_ms": 97.5,
+      "optimal_jitter_ms": 3.0,
       "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
+      "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 99.0,
-        "📈低延迟实时WS": 270.0,
-        "🌊大流量0.1x": 365.0,
-        "DIRECT": 179.0,
-        "🇸🇬SG-高速": 189.5,
-        "🌊JP-0.1x大流量": 305.0
+        "🗾JP-高速": 97.5,
+        "🤖oixCloud自动": 145.0,
+        "📈低延迟实时WS": 260.0,
+        "🌊大流量0.1x": 366.0,
+        "DIRECT": 180.5,
+        "🇸🇬SG-高速": 189.5
       },
       "jitters": {
-        "🗾JP-高速": 6.0,
-        "📈低延迟实时WS": 30.0,
-        "🌊大流量0.1x": 8.0,
-        "DIRECT": 2.0,
-        "🇸🇬SG-高速": 13.0,
-        "🌊JP-0.1x大流量": 500.0
+        "🗾JP-高速": 3.0,
+        "🤖oixCloud自动": 4.0,
+        "📈低延迟实时WS": 22.0,
+        "🌊大流量0.1x": 6.0,
+        "DIRECT": 3.0,
+        "🇸🇬SG-高速": 13.0
       },
       "tree_prediction": "🗾JP-高速"
     },
     {
       "domain": "api.anthropic.com",
-      "optimal_group": "🇸🇬SG-高速",
-      "optimal_rtt_ms": 186.5,
-      "optimal_jitter_ms": 5.0,
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 193.0,
+      "optimal_jitter_ms": 0.0,
       "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
+      "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 196.5,
-        "🌊大流量0.1x": 241.5,
-        "DIRECT": 192.0,
-        "🌊JP-0.1x大流量": 240.5,
-        "🇸🇬SG-高速": 186.5,
-        "📈低延迟实时WS": 291.0
+        "🗾JP-高速": 193.0,
+        "🤖oixCloud自动": 248.0,
+        "DIRECT": 187.5,
+        "🌊大流量0.1x": 246.0,
+        "🇸🇬SG-高速": 190.0,
+        "📈低延迟实时WS": 290.0
       },
       "jitters": {
-        "🗾JP-高速": 1.0,
-        "🌊大流量0.1x": 7.0,
-        "DIRECT": 2.0,
-        "🌊JP-0.1x大流量": 3.0,
-        "🇸🇬SG-高速": 5.0,
-        "📈低延迟实时WS": 12.0
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 8.0,
+        "DIRECT": 13.0,
+        "🌊大流量0.1x": 8.0,
+        "🇸🇬SG-高速": 8.0,
+        "📈低延迟实时WS": 4.0
       },
-      "tree_prediction": "🇸🇬SG-高速"
+      "tree_prediction": "🗾JP-高速"
     },
     {
       "domain": "console.anthropic.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 45.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
-      "rtts": {
-        "🗾JP-高速": 45.0,
-        "📈低延迟实时WS": 71.5,
-        "🌊JP-0.1x大流量": 97.0,
-        "🌊大流量0.1x": 176.5,
-        "DIRECT": 181.5,
-        "🇸🇬SG-高速": 184.5
-      },
-      "jitters": {
-        "🗾JP-高速": 2.0,
-        "📈低延迟实时WS": 1.0,
-        "🌊JP-0.1x大流量": 2.0,
-        "🌊大流量0.1x": 3.0,
-        "DIRECT": 7.0,
-        "🇸🇬SG-高速": 3.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "generativelanguage.googleapis.com",
-      "optimal_group": "🌊JP-0.1x大流量",
-      "optimal_rtt_ms": 127.5,
-      "optimal_jitter_ms": 3.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 130.0,
-        "🤖oixCloud自动": 70.0,
-        "📈低延迟实时WS": 75.5,
-        "🌊JP-0.1x大流量": 127.5,
-        "🌊大流量0.1x": 191.0
-      },
-      "jitters": {
-        "🗾JP-高速": 102.0,
-        "🤖oixCloud自动": 0.0,
-        "📈低延迟实时WS": 1.0,
-        "🌊JP-0.1x大流量": 3.0,
-        "🌊大流量0.1x": 4.0
-      },
-      "tree_prediction": "🌊JP-0.1x大流量"
-    },
-    {
-      "domain": "aistudio.google.com",
-      "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 221.0,
-      "optimal_jitter_ms": 4.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🌊大流量0.1x": 221.0,
-        "🗾JP-高速": 224.0,
-        "🤖oixCloud自动": 259.5,
-        "🌊JP-0.1x大流量": 273.5,
-        "📈低延迟实时WS": 313.0
-      },
-      "jitters": {
-        "🌊大流量0.1x": 4.0,
-        "🗾JP-高速": 14.0,
-        "🤖oixCloud自动": 19.0,
-        "🌊JP-0.1x大流量": 31.0,
-        "📈低延迟实时WS": 2.0
-      },
-      "tree_prediction": "🌊大流量0.1x"
-    },
-    {
-      "domain": "gemini.google.com",
-      "optimal_group": "🌊JP-0.1x大流量",
-      "optimal_rtt_ms": 305.0,
-      "optimal_jitter_ms": 30.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 271.0,
-        "🤖oixCloud自动": 335.0,
-        "🌊JP-0.1x大流量": 305.0,
-        "📈低延迟实时WS": 351.0,
-        "🌊大流量0.1x": 417.5
-      },
-      "jitters": {
-        "🗾JP-高速": 56.0,
-        "🤖oixCloud自动": 84.0,
-        "🌊JP-0.1x大流量": 30.0,
-        "📈低延迟实时WS": 226.0,
-        "🌊大流量0.1x": 185.0
-      },
-      "tree_prediction": "🌊JP-0.1x大流量"
-    },
-    {
-      "domain": "api.moguchat.ai",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 52.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 52.0,
-        "🌊JP-0.1x大流量": 104.0,
-        "📈低延迟实时WS": 165.5,
-        "🤖oixCloud自动": 203.0,
-        "🌊大流量0.1x": 296.0,
-        "DIRECT": 282.5,
-        "🇸🇬SG-高速": 290.0
-      },
-      "jitters": {
-        "🗾JP-高速": 2.0,
-        "🌊JP-0.1x大流量": 8.0,
-        "📈低延迟实时WS": 31.0,
-        "🤖oixCloud自动": 4.0,
-        "🌊大流量0.1x": 14.0,
-        "DIRECT": 55.0,
-        "🇸🇬SG-高速": 60.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "moguchat.ai",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 481.5,
-      "optimal_jitter_ms": 243.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 481.5,
-        "🌊JP-0.1x大流量": 577.5,
-        "📈低延迟实时WS": 678.5,
-        "🤖oixCloud自动": 695.5,
-        "🌊大流量0.1x": 746.5,
-        "🇸🇬SG-高速": 746.0,
-        "DIRECT": 556.0
-      },
-      "jitters": {
-        "🗾JP-高速": 243.0,
-        "🌊JP-0.1x大流量": 195.0,
-        "📈低延迟实时WS": 311.0,
-        "🤖oixCloud自动": 111.0,
-        "🌊大流量0.1x": 167.0,
-        "🇸🇬SG-高速": 372.0,
-        "DIRECT": 26.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "www.perplexity.ai",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 95.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 95.0,
-        "📈低延迟实时WS": 264.0,
-        "🌊JP-0.1x大流量": 303.0,
-        "🌊大流量0.1x": 373.0,
-        "🤖oixCloud自动": 2769.0
-      },
-      "jitters": {
-        "🗾JP-高速": 2.0,
-        "📈低延迟实时WS": 20.0,
-        "🌊JP-0.1x大流量": 14.0,
-        "🌊大流量0.1x": 28.0,
-        "🤖oixCloud自动": 294.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "grok.com",
-      "optimal_group": "🌊JP-0.1x大流量",
-      "optimal_rtt_ms": 434.0,
-      "optimal_jitter_ms": 10.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
-      "rtts": {
-        "📈低延迟实时WS": 267.5,
-        "🌊大流量0.1x": 403.0,
-        "🗾JP-高速": 697.0,
-        "🌊JP-0.1x大流量": 434.0
-      },
-      "jitters": {
-        "📈低延迟实时WS": 21.0,
-        "🌊大流量0.1x": 32.0,
-        "🗾JP-高速": 596.0,
-        "🌊JP-0.1x大流量": 10.0
-      },
-      "tree_prediction": "🌊JP-0.1x大流量"
-    },
-    {
-      "domain": "api.x.ai",
-      "optimal_group": "🌊JP-0.1x大流量",
-      "optimal_rtt_ms": 228.5,
-      "optimal_jitter_ms": 43.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
-      "rtts": {
-        "🗾JP-高速": 387.5,
-        "🌊大流量0.1x": 232.5,
-        "🌊JP-0.1x大流量": 228.5,
-        "📈低延迟实时WS": 302.5
-      },
-      "jitters": {
-        "🗾JP-高速": 387.0,
-        "🌊大流量0.1x": 77.0,
-        "🌊JP-0.1x大流量": 43.0,
-        "📈低延迟实时WS": 25.0
-      },
-      "tree_prediction": "🌊JP-0.1x大流量"
-    },
-    {
-      "domain": "api.groq.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 148.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
-      "rtts": {
-        "🗾JP-高速": 148.5,
-        "DIRECT": 177.0,
-        "🌊大流量0.1x": 215.5,
-        "🌊JP-0.1x大流量": 209.5,
-        "🇸🇬SG-高速": 175.5,
-        "📈低延迟实时WS": 247.0
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "DIRECT": 8.0,
-        "🌊大流量0.1x": 3.0,
-        "🌊JP-0.1x大流量": 15.0,
-        "🇸🇬SG-高速": 9.0,
-        "📈低延迟实时WS": 2.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "api.mistral.ai",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 288.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
-      "rtts": {
-        "🗾JP-高速": 288.5,
-        "📈低延迟实时WS": 265.5,
-        "🌊大流量0.1x": 345.5,
-        "🌊JP-0.1x大流量": 339.0
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "📈低延迟实时WS": 7.0,
-        "🌊大流量0.1x": 23.0,
-        "🌊JP-0.1x大流量": 8.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "openrouter.ai",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 76.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
-      "rtts": {
-        "🗾JP-高速": 76.5,
-        "📈低延迟实时WS": 110.0,
-        "🌊JP-0.1x大流量": 149.0,
-        "DIRECT": 223.5,
-        "🌊大流量0.1x": 208.0,
-        "🇸🇬SG-高速": 236.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "📈低延迟实时WS": 4.0,
-        "🌊JP-0.1x大流量": 2.0,
-        "DIRECT": 25.0,
-        "🌊大流量0.1x": 8.0,
-        "🇸🇬SG-高速": 17.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "poe.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 97.0,
-      "optimal_jitter_ms": 4.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 97.0,
-        "🤖oixCloud自动": 186.5,
-        "📈低延迟实时WS": 270.5,
-        "🌊JP-0.1x大流量": 283.5,
-        "🌊大流量0.1x": 364.0
-      },
-      "jitters": {
-        "🗾JP-高速": 4.0,
-        "🤖oixCloud自动": 93.0,
-        "📈低延迟实时WS": 3.0,
-        "🌊JP-0.1x大流量": 11.0,
-        "🌊大流量0.1x": 6.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "www.cursor.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 51.5,
-      "optimal_jitter_ms": 7.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
-      "rtts": {
-        "🗾JP-高速": 51.5,
-        "📈低延迟实时WS": 79.5,
-        "🌊JP-0.1x大流量": 113.0,
-        "🌊大流量0.1x": 182.5,
-        "🇸🇬SG-高速": 93.0,
-        "DIRECT": 360.0
-      },
-      "jitters": {
-        "🗾JP-高速": 7.0,
-        "📈低延迟实时WS": 7.0,
-        "🌊JP-0.1x大流量": 8.0,
-        "🌊大流量0.1x": 15.0,
-        "🇸🇬SG-高速": 10.0,
-        "DIRECT": 500.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "api.together.xyz",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 156.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 156.5,
-        "🤖oixCloud自动": 207.5,
-        "🌊JP-0.1x大流量": 207.5,
-        "🌊大流量0.1x": 223.5,
-        "📈低延迟实时WS": 260.0,
-        "🇸🇬SG-高速": 178.0,
-        "DIRECT": 187.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 11.0,
-        "🌊JP-0.1x大流量": 7.0,
-        "🌊大流量0.1x": 13.0,
-        "📈低延迟实时WS": 10.0,
-        "🇸🇬SG-高速": 4.0,
-        "DIRECT": 5.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "replicate.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 338.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 338.5,
-        "🌊大流量0.1x": 411.5,
-        "🤖oixCloud自动": 392.0,
-        "🌊JP-0.1x大流量": 412.5,
-        "DIRECT": 374.5,
-        "🇸🇬SG-高速": 408.5,
-        "📈低延迟实时WS": 443.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🌊大流量0.1x": 11.0,
-        "🤖oixCloud自动": 40.0,
-        "🌊JP-0.1x大流量": 5.0,
-        "DIRECT": 13.0,
-        "🇸🇬SG-高速": 55.0,
-        "📈低延迟实时WS": 1.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "www.google.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 69.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 43.0,
-        "🤖oixCloud自动": 69.0,
-        "📈低延迟实时WS": 70.0,
-        "🌊JP-0.1x大流量": 98.5,
-        "🌊大流量0.1x": 173.5
-      },
-      "jitters": {
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 0.0,
-        "📈低延迟实时WS": 2.0,
-        "🌊JP-0.1x大流量": 3.0,
-        "🌊大流量0.1x": 1.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "accounts.google.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 77.0,
-      "optimal_jitter_ms": 6.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🤖oixCloud自动": 77.0,
-        "📈低延迟实时WS": 75.0,
-        "🗾JP-高速": 97.0,
-        "🌊JP-0.1x大流量": 135.5,
-        "🌊大流量0.1x": 217.0
-      },
-      "jitters": {
-        "🤖oixCloud自动": 6.0,
-        "📈低延迟实时WS": 4.0,
-        "🗾JP-高速": 18.0,
-        "🌊JP-0.1x大流量": 1.0,
-        "🌊大流量0.1x": 6.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "mail.google.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 238.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 140.0,
-        "🌊JP-0.1x大流量": 192.5,
-        "🌊大流量0.1x": 251.0,
-        "📈低延迟实时WS": 256.5,
-        "🤖oixCloud自动": 238.5,
-        "🇸🇬SG-高速": 471.0
-      },
-      "jitters": {
-        "🗾JP-高速": 6.0,
-        "🌊JP-0.1x大流量": 1.0,
-        "🌊大流量0.1x": 116.0,
-        "📈低延迟实时WS": 3.0,
-        "🤖oixCloud自动": 1.0,
-        "🇸🇬SG-高速": 26.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "drive.google.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 344.0,
-      "optimal_jitter_ms": 184.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 189.5,
-        "🌊大流量0.1x": 224.0,
-        "🤖oixCloud自动": 344.0,
-        "🌊JP-0.1x大流量": 246.0,
-        "📈低延迟实时WS": 282.5
-      },
-      "jitters": {
-        "🗾JP-高速": 3.0,
-        "🌊大流量0.1x": 10.0,
-        "🤖oixCloud自动": 184.0,
-        "🌊JP-0.1x大流量": 0.0,
-        "📈低延迟实时WS": 11.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "docs.google.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 379.0,
-      "optimal_jitter_ms": 230.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 196.0,
-        "🤖oixCloud自动": 379.0,
-        "🌊大流量0.1x": 269.0,
-        "🌊JP-0.1x大流量": 245.0,
-        "📈低延迟实时WS": 283.5
-      },
-      "jitters": {
-        "🗾JP-高速": 6.0,
-        "🤖oixCloud自动": 230.0,
-        "🌊大流量0.1x": 102.0,
-        "🌊JP-0.1x大流量": 12.0,
-        "📈低延迟实时WS": 13.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "play.google.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 1137.0,
-      "optimal_jitter_ms": 10.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🌊大流量0.1x": 242.0,
-        "🗾JP-高速": 318.5,
-        "🌊JP-0.1x大流量": 1111.0,
-        "🤖oixCloud自动": 1137.0,
-        "📈低延迟实时WS": 1306.5
-      },
-      "jitters": {
-        "🌊大流量0.1x": 32.0,
-        "🗾JP-高速": 139.0,
-        "🌊JP-0.1x大流量": 8.0,
-        "🤖oixCloud自动": 10.0,
-        "📈低延迟实时WS": 67.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "console.cloud.google.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 123.5,
-      "optimal_jitter_ms": 9.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 127.0,
-        "🤖oixCloud自动": 123.5,
-        "📈低延迟实时WS": 116.5,
-        "🌊JP-0.1x大流量": 183.5,
-        "🌊大流量0.1x": 238.0
-      },
-      "jitters": {
-        "🗾JP-高速": 8.0,
-        "🤖oixCloud自动": 9.0,
-        "📈低延迟实时WS": 5.0,
-        "🌊JP-0.1x大流量": 5.0,
-        "🌊大流量0.1x": 40.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "console.firebase.google.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 311.5,
-      "optimal_jitter_ms": 3.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "📈低延迟实时WS": 84.0,
-        "🗾JP-高速": 120.5,
-        "🤖oixCloud自动": 311.5,
-        "🌊JP-0.1x大流量": 341.5,
-        "🌊大流量0.1x": 450.5
-      },
-      "jitters": {
-        "📈低延迟实时WS": 2.0,
-        "🗾JP-高速": 5.0,
-        "🤖oixCloud自动": 3.0,
-        "🌊JP-0.1x大流量": 343.0,
-        "🌊大流量0.1x": 241.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "play.googleapis.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 167.0,
-      "optimal_jitter_ms": 4.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 146.0,
-        "🤖oixCloud自动": 167.0,
-        "📈低延迟实时WS": 170.5,
-        "🌊JP-0.1x大流量": 197.0,
-        "🌊大流量0.1x": 265.5
-      },
-      "jitters": {
-        "🗾JP-高速": 6.0,
-        "🤖oixCloud自动": 4.0,
-        "📈低延迟实时WS": 11.0,
-        "🌊JP-0.1x大流量": 0.0,
-        "🌊大流量0.1x": 7.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "play-fe.googleapis.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 164.5,
-      "optimal_jitter_ms": 7.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 142.5,
-        "🤖oixCloud自动": 164.5,
-        "📈低延迟实时WS": 170.5,
-        "🌊JP-0.1x大流量": 196.0,
-        "🌊大流量0.1x": 264.0
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 7.0,
-        "📈低延迟实时WS": 7.0,
-        "🌊JP-0.1x大流量": 2.0,
-        "🌊大流量0.1x": 8.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "www.okx.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 101.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🤖oixCloud自动": 101.0,
-        "🗾JP-高速": 111.5,
-        "📈低延迟实时WS": 123.5,
-        "🌊JP-0.1x大流量": 158.5,
-        "🌊大流量0.1x": 343.0
-      },
-      "jitters": {
-        "🤖oixCloud自动": 2.0,
-        "🗾JP-高速": 7.0,
-        "📈低延迟实时WS": 1.0,
-        "🌊JP-0.1x大流量": 1.0,
-        "🌊大流量0.1x": 10.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "www.binance.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 59.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 45.0,
-        "🤖oixCloud自动": 59.5,
-        "🌊JP-0.1x大流量": 99.5,
-        "🌊大流量0.1x": 163.5,
-        "📈低延迟实时WS": 70.0
-      },
-      "jitters": {
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 1.0,
-        "🌊JP-0.1x大流量": 9.0,
-        "🌊大流量0.1x": 1.0,
-        "📈低延迟实时WS": 2.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "www.bybit.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 141.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 106.0,
-        "🤖oixCloud自动": 141.5,
-        "📈低延迟实时WS": 225.5,
-        "🌊JP-0.1x大流量": 317.5,
-        "🌊大流量0.1x": 569.5
-      },
-      "jitters": {
-        "🗾JP-高速": 6.0,
-        "🤖oixCloud自动": 1.0,
-        "📈低延迟实时WS": 33.0,
-        "🌊JP-0.1x大流量": 11.0,
-        "🌊大流量0.1x": 33.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "www.coinbase.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 123.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 95.5,
-        "🤖oixCloud自动": 123.0,
-        "🌊JP-0.1x大流量": 296.0,
-        "📈低延迟实时WS": 266.0,
-        "🌊大流量0.1x": 342.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 2.0,
-        "🌊JP-0.1x大流量": 16.0,
-        "📈低延迟实时WS": 14.0,
-        "🌊大流量0.1x": 9.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "dashboard.stripe.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 231.0,
-      "optimal_jitter_ms": 10.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 162.5,
-        "🤖oixCloud自动": 231.0,
-        "🌊大流量0.1x": 206.5,
-        "🌊JP-0.1x大流量": 235.5,
-        "📈低延迟实时WS": 274.5,
-        "DIRECT": 479.0,
-        "🇸🇬SG-高速": 404.0
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 10.0,
-        "🌊大流量0.1x": 1.0,
-        "🌊JP-0.1x大流量": 1.0,
-        "📈低延迟实时WS": 1.0,
-        "DIRECT": 500.0,
-        "🇸🇬SG-高速": 500.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "api.stripe.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 86.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 44.0,
-        "🤖oixCloud自动": 86.0,
-        "🌊JP-0.1x大流量": 98.0,
-        "📈低延迟实时WS": 69.0,
-        "🌊大流量0.1x": 181.0,
-        "DIRECT": 629.5,
-        "🇸🇬SG-高速": 209.5
-      },
-      "jitters": {
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 2.0,
-        "🌊JP-0.1x大流量": 8.0,
-        "📈低延迟实时WS": 0.0,
-        "🌊大流量0.1x": 0.0,
-        "🇸🇬SG-高速": 269.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "www.paypal.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 286.0,
-      "optimal_jitter_ms": 14.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 89.5,
-        "📈低延迟实时WS": 217.0,
-        "🌊JP-0.1x大流量": 282.0,
-        "🌊大流量0.1x": 336.5,
-        "🤖oixCloud自动": 286.0,
-        "🇸🇬SG-高速": 1268.0,
-        "DIRECT": 1350.0
-      },
-      "jitters": {
-        "🗾JP-高速": 3.0,
-        "📈低延迟实时WS": 14.0,
-        "🌊JP-0.1x大流量": 16.0,
-        "🌊大流量0.1x": 13.0,
-        "🤖oixCloud自动": 14.0,
-        "🇸🇬SG-高速": 16.0,
-        "DIRECT": 500.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "wise.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 829.0,
-      "optimal_jitter_ms": 106.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🌊大流量0.1x": 166.5,
-        "🗾JP-高速": 638.0,
-        "🌊JP-0.1x大流量": 690.0,
-        "📈低延迟实时WS": 623.5,
-        "DIRECT": 705.0,
-        "🤖oixCloud自动": 829.0,
-        "🇸🇬SG-高速": 718.0
-      },
-      "jitters": {
-        "🌊大流量0.1x": 3.0,
-        "🗾JP-高速": 92.0,
-        "🌊JP-0.1x大流量": 76.0,
-        "📈低延迟实时WS": 19.0,
-        "DIRECT": 58.0,
-        "🤖oixCloud自动": 106.0,
-        "🇸🇬SG-高速": 40.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "appstoreconnect.apple.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 281.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🤖oixCloud自动": 281.5,
-        "🗾JP-高速": 151.0,
-        "📈低延迟实时WS": 71.0,
-        "🌊JP-0.1x大流量": 203.0,
-        "🇸🇬SG-高速": 501.5,
-        "🌊大流量0.1x": 246.0,
-        "DIRECT": 432.5
-      },
-      "jitters": {
-        "🤖oixCloud自动": 1.0,
-        "🗾JP-高速": 16.0,
-        "📈低延迟实时WS": 4.0,
-        "🌊JP-0.1x大流量": 2.0,
-        "🇸🇬SG-高速": 431.0,
-        "🌊大流量0.1x": 6.0,
-        "DIRECT": 419.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "developer.apple.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 64.5,
-      "optimal_jitter_ms": 9.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 31.5,
-        "🗾JP-高速": 42.0,
-        "🇸🇬SG-高速": 30.0,
-        "🤖oixCloud自动": 64.5,
-        "📈低延迟实时WS": 69.0,
-        "🌊JP-0.1x大流量": 90.0,
-        "🌊大流量0.1x": 174.0
-      },
-      "jitters": {
-        "DIRECT": 1.0,
-        "🗾JP-高速": 0.0,
-        "🇸🇬SG-高速": 2.0,
-        "🤖oixCloud自动": 9.0,
-        "📈低延迟实时WS": 0.0,
-        "🌊JP-0.1x大流量": 6.0,
-        "🌊大流量0.1x": 0.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "www.amazon.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 299.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 206.0,
-        "🌊大流量0.1x": 233.0,
-        "🤖oixCloud自动": 299.0,
-        "🌊JP-0.1x大流量": 251.5,
-        "📈低延迟实时WS": 296.0,
-        "DIRECT": 386.0,
-        "🇸🇬SG-高速": 380.0
-      },
-      "jitters": {
-        "🗾JP-高速": 10.0,
-        "🌊大流量0.1x": 2.0,
-        "🤖oixCloud自动": 2.0,
-        "🌊JP-0.1x大流量": 3.0,
-        "📈低延迟实时WS": 8.0,
-        "DIRECT": 6.0,
-        "🇸🇬SG-高速": 0.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "x.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 269.0,
-      "optimal_jitter_ms": 110.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 164.0,
-        "🤖oixCloud自动": 269.0,
-        "🌊大流量0.1x": 196.5,
-        "🌊JP-0.1x大流量": 236.5,
-        "📈低延迟实时WS": 283.5
-      },
-      "jitters": {
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 110.0,
-        "🌊大流量0.1x": 11.0,
-        "🌊JP-0.1x大流量": 5.0,
-        "📈低延迟实时WS": 7.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "flora.web.telegram.org",
-      "optimal_group": "📈低延迟实时WS",
-      "optimal_rtt_ms": 70.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🤖oixCloud自动": 118.0,
-        "🗾JP-高速": 108.0,
-        "📈低延迟实时WS": 70.0,
-        "🌊JP-0.1x大流量": 159.5,
-        "🌊大流量0.1x": 333.5
-      },
-      "jitters": {
-        "🤖oixCloud自动": 8.0,
-        "🗾JP-高速": 0.0,
-        "📈低延迟实时WS": 0.0,
-        "🌊JP-0.1x大流量": 3.0,
-        "🌊大流量0.1x": 1.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "venus.web.telegram.org",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 250.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 250.0,
-        "🤖oixCloud自动": 258.0,
-        "🌊大流量0.1x": 302.0,
-        "🌊JP-0.1x大流量": 317.5,
-        "📈低延迟实时WS": 323.0
-      },
-      "jitters": {
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 6.0,
-        "🌊大流量0.1x": 0.0,
-        "🌊JP-0.1x大流量": 1.0,
-        "📈低延迟实时WS": 10.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "pluto.web.telegram.org",
-      "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 220.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🌊大流量0.1x": 220.0,
-        "🤖oixCloud自动": 272.0,
-        "🗾JP-高速": 207.0,
-        "🌊JP-0.1x大流量": 288.0,
-        "📈低延迟实时WS": 284.0
-      },
-      "jitters": {
-        "🌊大流量0.1x": 0.0,
-        "🤖oixCloud自动": 0.0,
-        "🗾JP-高速": 26.0,
-        "🌊JP-0.1x大流量": 60.0,
-        "📈低延迟实时WS": 2.0
-      },
-      "tree_prediction": "🌊大流量0.1x"
-    },
-    {
-      "domain": "api.telegram.org",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 250.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 250.5,
-        "🤖oixCloud自动": 276.5,
-        "🌊大流量0.1x": 310.0,
-        "📈低延迟实时WS": 229.0,
-        "🌊JP-0.1x大流量": 373.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 3.0,
-        "🌊大流量0.1x": 32.0,
-        "📈低延迟实时WS": 2.0,
-        "🌊JP-0.1x大流量": 53.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "t.me",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 257.0,
-      "optimal_jitter_ms": 6.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 257.0,
-        "🤖oixCloud自动": 267.5,
-        "🌊大流量0.1x": 307.0,
-        "🌊JP-0.1x大流量": 361.0,
-        "📈低延迟实时WS": 240.5
-      },
-      "jitters": {
-        "🗾JP-高速": 6.0,
-        "🤖oixCloud自动": 19.0,
-        "🌊大流量0.1x": 22.0,
-        "🌊JP-0.1x大流量": 80.0,
-        "📈低延迟实时WS": 13.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "openmarket.xyz",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 128.5,
-      "optimal_jitter_ms": 7.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 128.5,
-        "🤖oixCloud自动": 173.5,
-        "📈低延迟实时WS": 89.5,
-        "🌊JP-0.1x大流量": 181.5,
-        "🌊大流量0.1x": 356.0,
-        "DIRECT": 358.0,
-        "🇸🇬SG-高速": 358.5
-      },
-      "jitters": {
-        "🗾JP-高速": 7.0,
-        "🤖oixCloud自动": 1.0,
-        "📈低延迟实时WS": 15.0,
-        "🌊JP-0.1x大流量": 9.0,
-        "🌊大流量0.1x": 4.0,
-        "DIRECT": 14.0,
-        "🇸🇬SG-高速": 3.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "chart-edge.openmarket.xyz",
-      "optimal_group": "📈低延迟实时WS",
-      "optimal_rtt_ms": 241.5,
-      "optimal_jitter_ms": 5.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🤖oixCloud自动": 316.0,
-        "📈低延迟实时WS": 241.5,
-        "🌊大流量0.1x": 349.5,
-        "🗾JP-高速": 307.0,
-        "DIRECT": 347.0,
-        "🇸🇬SG-高速": 345.5,
-        "🌊JP-0.1x大流量": 354.5
-      },
-      "jitters": {
-        "🤖oixCloud自动": 6.0,
-        "📈低延迟实时WS": 5.0,
-        "🌊大流量0.1x": 1.0,
-        "🗾JP-高速": 10.0,
-        "DIRECT": 2.0,
-        "🇸🇬SG-高速": 1.0,
-        "🌊JP-0.1x大流量": 21.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "discord.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 79.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 79.5,
-        "🤖oixCloud自动": 94.5,
-        "📈低延迟实时WS": 104.0,
-        "🌊JP-0.1x大流量": 135.5,
-        "🌊大流量0.1x": 196.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 25.0,
-        "📈低延迟实时WS": 4.0,
-        "🌊JP-0.1x大流量": 5.0,
-        "🌊大流量0.1x": 9.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "gateway.discord.gg",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 221.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 221.5,
-        "🤖oixCloud自动": 289.5,
-        "🌊大流量0.1x": 245.5,
-        "🌊JP-0.1x大流量": 259.0,
-        "📈低延迟实时WS": 310.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 19.0,
-        "🌊大流量0.1x": 11.0,
-        "🌊JP-0.1x大流量": 2.0,
-        "📈低延迟实时WS": 35.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "web.whatsapp.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 159.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 159.5,
-        "🤖oixCloud自动": 213.5,
-        "🌊大流量0.1x": 204.5,
-        "🌊JP-0.1x大流量": 215.5,
-        "📈低延迟实时WS": 263.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 13.0,
-        "🌊大流量0.1x": 5.0,
-        "🌊JP-0.1x大流量": 59.0,
-        "📈低延迟实时WS": 7.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "github.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 44.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 44.0,
-        "🤖oixCloud自动": 92.0,
-        "DIRECT": 81.0,
-        "🇸🇬SG-高速": 70.0,
-        "📈低延迟实时WS": 77.0,
-        "🌊JP-0.1x大流量": 108.0,
-        "🌊大流量0.1x": 180.5
-      },
-      "jitters": {
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 4.0,
-        "DIRECT": 18.0,
-        "🇸🇬SG-高速": 8.0,
-        "📈低延迟实时WS": 8.0,
-        "🌊JP-0.1x大流量": 4.0,
-        "🌊大流量0.1x": 1.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "api.github.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 46.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 1.0,
-      "rtts": {
-        "🗾JP-高速": 46.0,
-        "DIRECT": 90.0,
-        "🇸🇬SG-高速": 93.0,
-        "🌊JP-0.1x大流量": 94.5,
-        "📈低延迟实时WS": 76.5,
-        "🌊大流量0.1x": 181.0
-      },
-      "jitters": {
-        "🗾JP-高速": 0.0,
-        "DIRECT": 4.0,
-        "🇸🇬SG-高速": 4.0,
-        "🌊JP-0.1x大流量": 1.0,
-        "📈低延迟实时WS": 1.0,
-        "🌊大流量0.1x": 0.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "raw.githubusercontent.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 42.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 42.0,
-        "📈低延迟实时WS": 70.0,
-        "🤖oixCloud自动": 106.0,
-        "🌊JP-0.1x大流量": 96.5,
-        "🌊大流量0.1x": 168.0,
-        "DIRECT": 260.0
-      },
-      "jitters": {
-        "🗾JP-高速": 0.0,
-        "📈低延迟实时WS": 4.0,
-        "🤖oixCloud自动": 16.0,
-        "🌊JP-0.1x大流量": 3.0,
-        "🌊大流量0.1x": 12.0,
-        "DIRECT": 260.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "gist.github.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 46.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 46.0,
-        "🤖oixCloud自动": 97.0,
-        "🌊JP-0.1x大流量": 99.0,
-        "📈低延迟实时WS": 82.0,
-        "🌊大流量0.1x": 181.5
-      },
-      "jitters": {
-        "🗾JP-高速": 2.0,
-        "🤖oixCloud自动": 4.0,
-        "🌊JP-0.1x大流量": 14.0,
-        "📈低延迟实时WS": 2.0,
-        "🌊大流量0.1x": 1.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "gitlab.com",
-      "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 292.0,
-      "optimal_jitter_ms": 6.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 274.0,
-        "🤖oixCloud自动": 299.5,
-        "🌊大流量0.1x": 292.0,
-        "🌊JP-0.1x大流量": 320.5,
-        "DIRECT": 298.0,
-        "📈低延迟实时WS": 349.5,
-        "🇸🇬SG-高速": 297.0
-      },
-      "jitters": {
-        "🗾JP-高速": 16.0,
-        "🤖oixCloud自动": 1.0,
-        "🌊大流量0.1x": 6.0,
-        "🌊JP-0.1x大流量": 1.0,
-        "DIRECT": 18.0,
-        "📈低延迟实时WS": 13.0,
-        "🇸🇬SG-高速": 2.0
-      },
-      "tree_prediction": "🌊大流量0.1x"
-    },
-    {
-      "domain": "bitbucket.org",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 280.5,
-      "optimal_jitter_ms": 11.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 280.5,
-        "🤖oixCloud自动": 356.5,
-        "📈低延迟实时WS": 299.0,
-        "🌊大流量0.1x": 368.5,
-        "DIRECT": 372.5,
-        "🌊JP-0.1x大流量": 359.5,
-        "🇸🇬SG-高速": 375.0
-      },
-      "jitters": {
-        "🗾JP-高速": 11.0,
-        "🤖oixCloud自动": 11.0,
-        "📈低延迟实时WS": 24.0,
-        "🌊大流量0.1x": 39.0,
-        "DIRECT": 21.0,
-        "🌊JP-0.1x大流量": 11.0,
-        "🇸🇬SG-高速": 6.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "www.figma.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 46.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 46.0,
-        "🤖oixCloud自动": 66.5,
-        "🌊JP-0.1x大流量": 102.0,
-        "📈低延迟实时WS": 79.0,
-        "🌊大流量0.1x": 166.0,
-        "DIRECT": 201.0,
-        "🇸🇬SG-高速": 189.5
-      },
-      "jitters": {
-        "🗾JP-高速": 2.0,
-        "🤖oixCloud自动": 3.0,
-        "🌊JP-0.1x大流量": 8.0,
-        "📈低延迟实时WS": 12.0,
-        "🌊大流量0.1x": 0.0,
-        "DIRECT": 22.0,
-        "🇸🇬SG-高速": 9.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "vercel.com",
-      "optimal_group": "🌊JP-0.1x大流量",
-      "optimal_rtt_ms": 136.5,
-      "optimal_jitter_ms": 5.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 113.0,
-        "🤖oixCloud自动": 116.5,
-        "🌊JP-0.1x大流量": 136.5,
-        "📈低延迟实时WS": 107.5,
-        "🌊大流量0.1x": 189.5,
-        "🇸🇬SG-高速": 857.0,
-        "DIRECT": 1783.0
-      },
-      "jitters": {
-        "🗾JP-高速": 16.0,
-        "🤖oixCloud自动": 23.0,
-        "🌊JP-0.1x大流量": 5.0,
-        "📈低延迟实时WS": 5.0,
-        "🌊大流量0.1x": 9.0,
-        "🇸🇬SG-高速": 268.0,
-        "DIRECT": 500.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "www.netlify.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 50.5,
-      "optimal_jitter_ms": 3.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 50.5,
-        "🤖oixCloud自动": 96.5,
-        "DIRECT": 205.0,
-        "📈低延迟实时WS": 79.5,
-        "🌊JP-0.1x大流量": 99.5,
-        "🌊大流量0.1x": 327.0,
-        "🇸🇬SG-高速": 78.0
-      },
-      "jitters": {
-        "🗾JP-高速": 3.0,
-        "🤖oixCloud自动": 5.0,
-        "DIRECT": 210.0,
-        "📈低延迟实时WS": 1.0,
-        "🌊JP-0.1x大流量": 3.0,
-        "🌊大流量0.1x": 320.0,
-        "🇸🇬SG-高速": 2.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "dash.cloudflare.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 91.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🤖oixCloud自动": 127.0,
-        "🗾JP-高速": 91.0,
-        "📈低延迟实时WS": 257.5,
-        "🌊JP-0.1x大流量": 298.0,
-        "DIRECT": 537.5,
-        "🇸🇬SG-高速": 531.0,
-        "🌊大流量0.1x": 515.0
-      },
-      "jitters": {
-        "🤖oixCloud自动": 14.0,
-        "🗾JP-高速": 0.0,
-        "📈低延迟实时WS": 9.0,
-        "🌊JP-0.1x大流量": 2.0,
-        "DIRECT": 39.0,
-        "🇸🇬SG-高速": 14.0,
-        "🌊大流量0.1x": 352.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "cp.cloudflare.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 45.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 45.0,
-        "🤖oixCloud自动": 57.5,
-        "📈低延迟实时WS": 68.0,
-        "🌊JP-0.1x大流量": 95.0,
-        "🌊大流量0.1x": 170.5,
-        "DIRECT": 179.5,
-        "🇸🇬SG-高速": 175.0
-      },
-      "jitters": {
-        "🗾JP-高速": 2.0,
-        "🤖oixCloud自动": 1.0,
-        "📈低延迟实时WS": 4.0,
-        "🌊JP-0.1x大流量": 4.0,
-        "🌊大流量0.1x": 3.0,
-        "DIRECT": 5.0,
-        "🇸🇬SG-高速": 4.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "supabase.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 107.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 137.5,
-        "🤖oixCloud自动": 107.0,
-        "📈低延迟实时WS": 105.5,
-        "🌊JP-0.1x大流量": 126.5,
-        "🌊大流量0.1x": 194.5,
-        "🇸🇬SG-高速": 312.5,
-        "DIRECT": 108.0
-      },
-      "jitters": {
-        "🗾JP-高速": 101.0,
-        "🤖oixCloud自动": 2.0,
-        "📈低延迟实时WS": 7.0,
-        "🌊JP-0.1x大流量": 5.0,
-        "🌊大流量0.1x": 3.0,
-        "🇸🇬SG-高速": 397.0,
-        "DIRECT": 500.0
-      },
-      "tree_prediction": "🌊大流量0.1x"
-    },
-    {
-      "domain": "linear.app",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 224.5,
-      "optimal_jitter_ms": 5.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 224.5,
-        "🌊大流量0.1x": 347.5,
-        "DIRECT": 273.0,
-        "🇸🇬SG-高速": 341.0,
-        "🌊JP-0.1x大流量": 292.5,
-        "📈低延迟实时WS": 328.0,
-        "🤖oixCloud自动": 922.0
-      },
-      "jitters": {
-        "🗾JP-高速": 5.0,
-        "🌊大流量0.1x": 161.0,
-        "DIRECT": 6.0,
-        "🇸🇬SG-高速": 136.0,
-        "🌊JP-0.1x大流量": 3.0,
-        "📈低延迟实时WS": 42.0,
-        "🤖oixCloud自动": 10.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "www.notion.so",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 167.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 167.0,
-        "🤖oixCloud自动": 220.5,
-        "🌊大流量0.1x": 210.5,
-        "🇸🇬SG-高速": 191.5,
-        "🌊JP-0.1x大流量": 241.5,
-        "DIRECT": 209.5,
-        "📈低延迟实时WS": 273.0
-      },
-      "jitters": {
-        "🗾JP-高速": 2.0,
-        "🤖oixCloud自动": 3.0,
-        "🌊大流量0.1x": 1.0,
-        "🇸🇬SG-高速": 9.0,
-        "🌊JP-0.1x大流量": 9.0,
-        "DIRECT": 23.0,
-        "📈低延迟实时WS": 6.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "slack.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 199.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 199.5,
-        "🌊JP-0.1x大流量": 253.0,
-        "🌊大流量0.1x": 284.5,
-        "DIRECT": 265.0,
-        "🤖oixCloud自动": 371.0,
-        "🇸🇬SG-高速": 226.5,
-        "📈低延迟实时WS": 288.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🌊JP-0.1x大流量": 8.0,
-        "🌊大流量0.1x": 3.0,
-        "DIRECT": 14.0,
-        "🤖oixCloud自动": 22.0,
-        "🇸🇬SG-高速": 77.0,
-        "📈低延迟实时WS": 3.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "stackoverflow.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 184.0,
-      "optimal_jitter_ms": 4.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "📈低延迟实时WS": 269.5,
-        "🗾JP-高速": 184.0,
-        "DIRECT": 592.0,
-        "🇸🇬SG-高速": 550.0,
-        "🌊大流量0.1x": 219.5,
-        "🌊JP-0.1x大流量": 277.0,
-        "🤖oixCloud自动": 242.5
-      },
-      "jitters": {
-        "📈低延迟实时WS": 1.0,
-        "🗾JP-高速": 4.0,
-        "DIRECT": 90.0,
-        "🇸🇬SG-高速": 28.0,
-        "🌊大流量0.1x": 1.0,
-        "🌊JP-0.1x大流量": 82.0,
-        "🤖oixCloud自动": 11.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "developer.mozilla.org",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 42.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 42.0,
-        "🤖oixCloud自动": 92.0,
-        "📈低延迟实时WS": 69.5,
-        "🌊JP-0.1x大流量": 94.5,
-        "🌊大流量0.1x": 162.5,
-        "DIRECT": 117.0,
-        "🇸🇬SG-高速": 173.0
-      },
-      "jitters": {
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 0.0,
-        "📈低延迟实时WS": 3.0,
-        "🌊JP-0.1x大流量": 9.0,
-        "🌊大流量0.1x": 1.0,
-        "DIRECT": 12.0,
-        "🇸🇬SG-高速": 500.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "developer.android.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 589.0,
-      "optimal_jitter_ms": 52.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🤖oixCloud自动": 792.0,
-        "🌊JP-0.1x大流量": 821.5,
-        "📈低延迟实时WS": 809.0,
-        "🌊大流量0.1x": 697.5,
-        "🗾JP-高速": 589.0
-      },
-      "jitters": {
-        "🤖oixCloud自动": 286.0,
-        "🌊JP-0.1x大流量": 223.0,
-        "📈低延迟实时WS": 290.0,
-        "🌊大流量0.1x": 73.0,
-        "🗾JP-高速": 52.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "news.ycombinator.com",
-      "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 170.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🌊大流量0.1x": 170.0,
-        "🗾JP-高速": 149.5,
-        "🤖oixCloud自动": 215.5,
-        "🌊JP-0.1x大流量": 206.5,
-        "📈低延迟实时WS": 247.5
-      },
-      "jitters": {
-        "🌊大流量0.1x": 0.0,
-        "🗾JP-高速": 9.0,
-        "🤖oixCloud自动": 1.0,
-        "🌊JP-0.1x大流量": 15.0,
-        "📈低延迟实时WS": 15.0
-      },
-      "tree_prediction": "🌊大流量0.1x"
-    },
-    {
-      "domain": "www.reddit.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 89.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 89.5,
-        "🤖oixCloud自动": 234.5,
-        "📈低延迟实时WS": 215.0,
-        "🌊JP-0.1x大流量": 283.0,
-        "🌊大流量0.1x": 334.0
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 23.0,
-        "📈低延迟实时WS": 12.0,
-        "🌊JP-0.1x大流量": 4.0,
-        "🌊大流量0.1x": 4.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "en.wikipedia.org",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 107.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 107.5,
-        "🤖oixCloud自动": 122.5,
-        "📈低延迟实时WS": 69.0,
-        "🌊大流量0.1x": 162.0,
-        "🌊JP-0.1x大流量": 163.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 1.0,
-        "📈低延迟实时WS": 2.0,
-        "🌊大流量0.1x": 2.0,
-        "🌊JP-0.1x大流量": 5.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "medium.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 47.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 47.0,
-        "🤖oixCloud自动": 67.0,
-        "📈低延迟实时WS": 76.0,
-        "🌊JP-0.1x大流量": 97.0,
-        "🌊大流量0.1x": 172.0
-      },
-      "jitters": {
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 0.0,
-        "📈低延迟实时WS": 2.0,
-        "🌊JP-0.1x大流量": 4.0,
-        "🌊大流量0.1x": 0.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "substack.com",
-      "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 425.0,
-      "optimal_jitter_ms": 6.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🤖oixCloud自动": 444.0,
-        "🌊大流量0.1x": 425.0,
-        "📈低延迟实时WS": 563.5,
-        "🌊JP-0.1x大流量": 494.5,
-        "🗾JP-高速": 404.0
-      },
-      "jitters": {
-        "🤖oixCloud自动": 16.0,
-        "🌊大流量0.1x": 6.0,
-        "📈低延迟实时WS": 123.0,
-        "🌊JP-0.1x大流量": 49.0,
-        "🗾JP-高速": 58.0
-      },
-      "tree_prediction": "🌊大流量0.1x"
-    },
-    {
-      "domain": "aws.amazon.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 175.0,
-      "optimal_jitter_ms": 10.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 175.0,
-        "🤖oixCloud自动": 362.0,
-        "🌊大流量0.1x": 227.0,
-        "DIRECT": 218.5,
-        "🇸🇬SG-高速": 237.0,
-        "🌊JP-0.1x大流量": 238.0,
-        "📈低延迟实时WS": 281.0
-      },
-      "jitters": {
-        "🗾JP-高速": 10.0,
-        "🤖oixCloud自动": 242.0,
-        "🌊大流量0.1x": 38.0,
-        "DIRECT": 5.0,
-        "🇸🇬SG-高速": 6.0,
-        "🌊JP-0.1x大流量": 12.0,
-        "📈低延迟实时WS": 18.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "portal.azure.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 55.5,
-      "optimal_jitter_ms": 11.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 55.5,
-        "🤖oixCloud自动": 83.0,
-        "DIRECT": 72.0,
-        "🇸🇬SG-高速": 76.0,
-        "🌊JP-0.1x大流量": 104.0,
-        "📈低延迟实时WS": 68.5,
-        "🌊大流量0.1x": 163.5
-      },
-      "jitters": {
-        "🗾JP-高速": 11.0,
-        "🤖oixCloud自动": 32.0,
-        "DIRECT": 0.0,
-        "🇸🇬SG-高速": 6.0,
-        "🌊JP-0.1x大流量": 12.0,
-        "📈低延迟实时WS": 3.0,
-        "🌊大流量0.1x": 1.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "www.datadoghq.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 45.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 45.5,
-        "🤖oixCloud自动": 54.0,
-        "🌊JP-0.1x大流量": 96.0,
-        "🌊大流量0.1x": 245.5,
-        "DIRECT": 170.0,
-        "🇸🇬SG-高速": 172.0,
-        "📈低延迟实时WS": 314.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 0.0,
-        "🌊JP-0.1x大流量": 6.0,
-        "🌊大流量0.1x": 165.0,
-        "DIRECT": 2.0,
-        "🇸🇬SG-高速": 4.0,
-        "📈低延迟实时WS": 495.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "sentry.io",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 198.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 198.5,
-        "🌊大流量0.1x": 222.0,
-        "DIRECT": 271.0,
-        "🌊JP-0.1x大流量": 247.5,
-        "📈低延迟实时WS": 300.0,
-        "🇸🇬SG-高速": 303.0,
-        "🤖oixCloud自动": 761.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🌊大流量0.1x": 2.0,
-        "DIRECT": 14.0,
-        "🌊JP-0.1x大流量": 5.0,
-        "📈低延迟实时WS": 4.0,
-        "🇸🇬SG-高速": 44.0,
-        "🤖oixCloud自动": 57.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "tailscale.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 109.5,
-      "optimal_jitter_ms": 15.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 109.5,
-        "🤖oixCloud自动": 152.5,
-        "🌊JP-0.1x大流量": 182.5,
-        "🇸🇬SG-高速": 213.0,
-        "DIRECT": 241.5,
-        "🌊大流量0.1x": 251.5,
-        "📈低延迟实时WS": 202.5
-      },
-      "jitters": {
-        "🗾JP-高速": 15.0,
-        "🤖oixCloud自动": 17.0,
-        "🌊JP-0.1x大流量": 45.0,
-        "🇸🇬SG-高速": 4.0,
-        "DIRECT": 57.0,
-        "🌊大流量0.1x": 5.0,
-        "📈低延迟实时WS": 25.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "www.npmjs.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 100.5,
-      "optimal_jitter_ms": 11.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 100.5,
-        "🤖oixCloud自动": 121.0,
-        "📈低延迟实时WS": 253.5,
-        "🌊JP-0.1x大流量": 295.5,
-        "🌊大流量0.1x": 348.0,
-        "🇸🇬SG-高速": 455.0,
-        "DIRECT": 511.5
-      },
-      "jitters": {
-        "🗾JP-高速": 11.0,
-        "🤖oixCloud自动": 4.0,
-        "📈低延迟实时WS": 13.0,
-        "🌊JP-0.1x大流量": 7.0,
-        "🌊大流量0.1x": 12.0,
-        "🇸🇬SG-高速": 22.0,
-        "DIRECT": 115.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "pkg.go.dev",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 43.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 43.5,
-        "📈低延迟实时WS": 70.5,
-        "🌊JP-0.1x大流量": 93.5,
-        "🤖oixCloud自动": 248.5,
-        "🌊大流量0.1x": 169.0,
-        "DIRECT": 151.0,
-        "🇸🇬SG-高速": 148.5
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "📈低延迟实时WS": 1.0,
-        "🌊JP-0.1x大流量": 1.0,
-        "🤖oixCloud自动": 5.0,
-        "🌊大流量0.1x": 2.0,
-        "DIRECT": 0.0,
-        "🇸🇬SG-高速": 5.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "docs.rs",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 51.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 51.5,
-        "🤖oixCloud自动": 95.0,
-        "🌊JP-0.1x大流量": 105.5,
-        "🌊大流量0.1x": 189.0,
-        "📈低延迟实时WS": 84.0,
-        "DIRECT": 250.5,
-        "🇸🇬SG-高速": 462.0
-      },
-      "jitters": {
-        "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 0.0,
-        "🌊JP-0.1x大流量": 3.0,
-        "🌊大流量0.1x": 10.0,
-        "📈低延迟实时WS": 10.0,
-        "DIRECT": 265.0,
-        "🇸🇬SG-高速": 172.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "www.bloomberg.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 116.5,
-      "optimal_jitter_ms": 11.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 116.5,
-        "🤖oixCloud自动": 227.0,
-        "🌊JP-0.1x大流量": 305.5,
-        "📈低延迟实时WS": 317.0,
-        "🌊大流量0.1x": 415.5
-      },
-      "jitters": {
-        "🗾JP-高速": 11.0,
-        "🤖oixCloud自动": 2.0,
-        "🌊JP-0.1x大流量": 17.0,
-        "📈低延迟实时WS": 16.0,
-        "🌊大流量0.1x": 3.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "www.gstatic.com",
-      "optimal_group": "🇸🇬SG-高速",
-      "optimal_rtt_ms": 33.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 36.0,
-        "🗾JP-高速": 42.5,
-        "🇸🇬SG-高速": 33.0,
-        "🤖oixCloud自动": 66.0,
-        "📈低延迟实时WS": 70.5,
-        "🌊JP-0.1x大流量": 92.5,
-        "🌊大流量0.1x": 161.5
-      },
-      "jitters": {
-        "DIRECT": 4.0,
-        "🗾JP-高速": 1.0,
-        "🇸🇬SG-高速": 0.0,
-        "🤖oixCloud自动": 2.0,
-        "📈低延迟实时WS": 3.0,
-        "🌊JP-0.1x大流量": 3.0,
-        "🌊大流量0.1x": 1.0
-      },
-      "tree_prediction": "🇸🇬SG-高速"
-    },
-    {
-      "domain": "ssl.gstatic.com",
-      "optimal_group": "🇸🇬SG-高速",
-      "optimal_rtt_ms": 34.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 35.5,
-        "🇸🇬SG-高速": 34.0,
-        "🗾JP-高速": 43.0,
-        "🤖oixCloud自动": 59.0,
-        "📈低延迟实时WS": 73.5,
-        "🌊JP-0.1x大流量": 95.0,
-        "🌊大流量0.1x": 163.5
-      },
-      "jitters": {
-        "DIRECT": 3.0,
-        "🇸🇬SG-高速": 0.0,
-        "🗾JP-高速": 0.0,
-        "🤖oixCloud自动": 4.0,
-        "📈低延迟实时WS": 1.0,
-        "🌊JP-0.1x大流量": 4.0,
-        "🌊大流量0.1x": 5.0
-      },
-      "tree_prediction": "🇸🇬SG-高速"
-    },
-    {
-      "domain": "fonts.gstatic.com",
       "optimal_group": "🗾JP-高速",
       "optimal_rtt_ms": 44.5,
       "optimal_jitter_ms": 1.0,
@@ -3767,107 +1693,1570 @@
       "tw_fail_rate": 0.0,
       "rtts": {
         "🗾JP-高速": 44.5,
-        "DIRECT": 49.5,
-        "🤖oixCloud自动": 68.0,
-        "🇸🇬SG-高速": 54.0,
-        "📈低延迟实时WS": 76.5,
-        "🌊JP-0.1x大流量": 94.5,
-        "🌊大流量0.1x": 179.5
+        "🤖oixCloud自动": 70.0,
+        "📈低延迟实时WS": 78.5,
+        "🌊大流量0.1x": 184.0,
+        "DIRECT": 184.0,
+        "🇸🇬SG-高速": 182.0
       },
       "jitters": {
         "🗾JP-高速": 1.0,
-        "DIRECT": 3.0,
         "🤖oixCloud自动": 0.0,
-        "🇸🇬SG-高速": 0.0,
+        "📈低延迟实时WS": 3.0,
+        "🌊大流量0.1x": 0.0,
+        "DIRECT": 4.0,
+        "🇸🇬SG-高速": 8.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "generativelanguage.googleapis.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 79.5,
+      "optimal_jitter_ms": 3.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🤖oixCloud自动": 71.5,
+        "🗾JP-高速": 79.5,
+        "📈低延迟实时WS": 69.5,
+        "🌊大流量0.1x": 201.5
+      },
+      "jitters": {
+        "🤖oixCloud自动": 9.0,
+        "🗾JP-高速": 3.0,
+        "📈低延迟实时WS": 3.0,
+        "🌊大流量0.1x": 9.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "aistudio.google.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 226.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🌊大流量0.1x": 226.5,
+        "🗾JP-高速": 219.0,
+        "🤖oixCloud自动": 251.0,
+        "📈低延迟实时WS": 311.5
+      },
+      "jitters": {
+        "🌊大流量0.1x": 1.0,
+        "🗾JP-高速": 14.0,
+        "🤖oixCloud自动": 20.0,
+        "📈低延迟实时WS": 21.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "gemini.google.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 345.0,
+      "optimal_jitter_ms": 64.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 269.5,
+        "📈低延迟实时WS": 245.0,
+        "🤖oixCloud自动": 332.5,
+        "🌊大流量0.1x": 345.0
+      },
+      "jitters": {
+        "🗾JP-高速": 127.0,
+        "📈低延迟实时WS": 36.0,
+        "🤖oixCloud自动": 205.0,
+        "🌊大流量0.1x": 64.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "api.moguchat.ai",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 58.5,
+      "optimal_jitter_ms": 11.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 58.5,
+        "🤖oixCloud自动": 123.0,
+        "📈低延迟实时WS": 236.0,
+        "🌊大流量0.1x": 313.0,
+        "DIRECT": 310.5,
+        "🇸🇬SG-高速": 316.5
+      },
+      "jitters": {
+        "🗾JP-高速": 11.0,
+        "🤖oixCloud自动": 20.0,
+        "📈低延迟实时WS": 124.0,
+        "🌊大流量0.1x": 30.0,
+        "DIRECT": 17.0,
+        "🇸🇬SG-高速": 7.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "moguchat.ai",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 507.0,
+      "optimal_jitter_ms": 158.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 507.0,
+        "🤖oixCloud自动": 556.0,
+        "📈低延迟实时WS": 550.0,
+        "🌊大流量0.1x": 725.5,
+        "DIRECT": 629.0,
+        "🇸🇬SG-高速": 611.5
+      },
+      "jitters": {
+        "🗾JP-高速": 158.0,
+        "🤖oixCloud自动": 334.0,
+        "📈低延迟实时WS": 34.0,
+        "🌊大流量0.1x": 85.0,
+        "DIRECT": 354.0,
+        "🇸🇬SG-高速": 161.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "www.perplexity.ai",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 100.0,
+      "optimal_jitter_ms": 4.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🤖oixCloud自动": 146.5,
+        "🗾JP-高速": 100.0,
+        "📈低延迟实时WS": 278.0,
+        "🌊大流量0.1x": 372.5
+      },
+      "jitters": {
+        "🤖oixCloud自动": 5.0,
+        "🗾JP-高速": 4.0,
+        "📈低延迟实时WS": 4.0,
+        "🌊大流量0.1x": 7.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "grok.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 368.0,
+      "optimal_jitter_ms": 18.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🤖oixCloud自动": 148.0,
+        "📈低延迟实时WS": 257.0,
+        "🗾JP-高速": 368.0,
+        "🌊大流量0.1x": 497.0
+      },
+      "jitters": {
+        "🤖oixCloud自动": 2.0,
+        "📈低延迟实时WS": 22.0,
+        "🗾JP-高速": 18.0,
+        "🌊大流量0.1x": 58.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "api.x.ai",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 242.0,
+      "optimal_jitter_ms": 12.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 182.0,
+        "🤖oixCloud自动": 279.0,
+        "🌊大流量0.1x": 242.0,
+        "📈低延迟实时WS": 258.5
+      },
+      "jitters": {
+        "🗾JP-高速": 44.0,
+        "🤖oixCloud自动": 2.0,
+        "🌊大流量0.1x": 12.0,
+        "📈低延迟实时WS": 3.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "api.groq.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 160.0,
+      "optimal_jitter_ms": 12.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 160.0,
+        "🤖oixCloud自动": 223.5,
+        "DIRECT": 178.0,
+        "🌊大流量0.1x": 226.0,
+        "🇸🇬SG-高速": 178.5,
+        "📈低延迟实时WS": 241.5
+      },
+      "jitters": {
+        "🗾JP-高速": 12.0,
+        "🤖oixCloud自动": 71.0,
+        "DIRECT": 16.0,
+        "🌊大流量0.1x": 6.0,
+        "🇸🇬SG-高速": 17.0,
+        "📈低延迟实时WS": 5.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "api.mistral.ai",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 292.5,
+      "optimal_jitter_ms": 5.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 292.5,
+        "🤖oixCloud自动": 304.0,
+        "📈低延迟实时WS": 265.5,
+        "🌊大流量0.1x": 369.5
+      },
+      "jitters": {
+        "🗾JP-高速": 5.0,
+        "🤖oixCloud自动": 18.0,
+        "📈低延迟实时WS": 17.0,
+        "🌊大流量0.1x": 9.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "openrouter.ai",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 80.0,
+      "optimal_jitter_ms": 24.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 80.0,
+        "📈低延迟实时WS": 135.5,
+        "🌊大流量0.1x": 246.0,
+        "DIRECT": 237.5,
+        "🇸🇬SG-高速": 240.5,
+        "🤖oixCloud自动": 864.5
+      },
+      "jitters": {
+        "🗾JP-高速": 24.0,
+        "📈低延迟实时WS": 43.0,
+        "🌊大流量0.1x": 44.0,
+        "DIRECT": 17.0,
+        "🇸🇬SG-高速": 3.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "poe.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 100.5,
+      "optimal_jitter_ms": 11.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 100.5,
+        "🤖oixCloud自动": 135.0,
+        "📈低延迟实时WS": 272.0,
+        "🌊大流量0.1x": 371.5
+      },
+      "jitters": {
+        "🗾JP-高速": 11.0,
+        "🤖oixCloud自动": 0.0,
+        "📈低延迟实时WS": 10.0,
+        "🌊大流量0.1x": 15.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "www.cursor.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 58.5,
+      "optimal_jitter_ms": 19.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 58.5,
+        "🤖oixCloud自动": 85.0,
+        "📈低延迟实时WS": 78.5,
+        "🌊大流量0.1x": 183.0,
+        "DIRECT": 80.5
+      },
+      "jitters": {
+        "🗾JP-高速": 19.0,
+        "🤖oixCloud自动": 14.0,
         "📈低延迟实时WS": 1.0,
-        "🌊JP-0.1x大流量": 1.0,
+        "🌊大流量0.1x": 8.0,
+        "DIRECT": 11.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "api.together.xyz",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 166.5,
+      "optimal_jitter_ms": 11.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 166.5,
+        "🤖oixCloud自动": 207.5,
+        "🌊大流量0.1x": 221.5,
+        "DIRECT": 177.0,
+        "🇸🇬SG-高速": 183.5,
+        "📈低延迟实时WS": 248.0
+      },
+      "jitters": {
+        "🗾JP-高速": 11.0,
+        "🤖oixCloud自动": 7.0,
+        "🌊大流量0.1x": 3.0,
+        "DIRECT": 2.0,
+        "🇸🇬SG-高速": 9.0,
+        "📈低延迟实时WS": 4.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "replicate.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 341.0,
+      "optimal_jitter_ms": 6.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 341.0,
+        "DIRECT": 419.5,
+        "🌊大流量0.1x": 414.0,
+        "🇸🇬SG-高速": 417.5,
+        "🤖oixCloud自动": 453.0,
+        "📈低延迟实时WS": 437.5
+      },
+      "jitters": {
+        "🗾JP-高速": 6.0,
+        "DIRECT": 9.0,
+        "🌊大流量0.1x": 18.0,
+        "🇸🇬SG-高速": 65.0,
+        "🤖oixCloud自动": 90.0,
+        "📈低延迟实时WS": 7.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "www.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 69.0,
+      "optimal_jitter_ms": 2.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 44.0,
+        "🤖oixCloud自动": 69.0,
+        "📈低延迟实时WS": 69.0,
+        "🌊大流量0.1x": 182.5
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 2.0,
+        "📈低延迟实时WS": 2.0,
+        "🌊大流量0.1x": 7.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "accounts.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 80.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 82.5,
+        "🤖oixCloud自动": 80.5,
+        "📈低延迟实时WS": 82.5,
+        "🌊大流量0.1x": 218.0
+      },
+      "jitters": {
+        "🗾JP-高速": 3.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 0.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "mail.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 228.0,
+      "optimal_jitter_ms": 14.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 140.5,
+        "🤖oixCloud自动": 228.0,
+        "📈低延迟实时WS": 263.0,
+        "🌊大流量0.1x": 194.0
+      },
+      "jitters": {
+        "🗾JP-高速": 3.0,
+        "🤖oixCloud自动": 14.0,
+        "📈低延迟实时WS": 4.0,
+        "🌊大流量0.1x": 500.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "drive.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 259.0,
+      "optimal_jitter_ms": 20.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 190.0,
+        "🤖oixCloud自动": 259.0,
+        "🌊大流量0.1x": 232.0,
+        "📈低延迟实时WS": 278.5
+      },
+      "jitters": {
+        "🗾JP-高速": 2.0,
+        "🤖oixCloud自动": 20.0,
+        "🌊大流量0.1x": 0.0,
+        "📈低延迟实时WS": 3.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "docs.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 378.5,
+      "optimal_jitter_ms": 241.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 191.0,
+        "🤖oixCloud自动": 378.5,
+        "🌊大流量0.1x": 231.5,
+        "📈低延迟实时WS": 276.5
+      },
+      "jitters": {
+        "🗾JP-高速": 4.0,
+        "🤖oixCloud自动": 241.0,
+        "🌊大流量0.1x": 1.0,
+        "📈低延迟实时WS": 1.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "play.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 236.5,
+      "optimal_jitter_ms": 31.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🌊大流量0.1x": 344.0,
+        "🤖oixCloud自动": 236.5,
+        "🗾JP-高速": 673.5,
+        "📈低延迟实时WS": 1300.5
+      },
+      "jitters": {
+        "🌊大流量0.1x": 146.0,
+        "🤖oixCloud自动": 31.0,
+        "🗾JP-高速": 799.0,
+        "📈低延迟实时WS": 37.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "console.cloud.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 118.0,
+      "optimal_jitter_ms": 6.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🤖oixCloud自动": 118.0,
+        "🗾JP-高速": 134.5,
+        "📈低延迟实时WS": 119.5,
+        "🌊大流量0.1x": 273.0
+      },
+      "jitters": {
+        "🤖oixCloud自动": 6.0,
+        "🗾JP-高速": 3.0,
+        "📈低延迟实时WS": 23.0,
+        "🌊大流量0.1x": 94.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "console.firebase.google.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 227.5,
+      "optimal_jitter_ms": 191.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "📈低延迟实时WS": 75.0,
+        "🤖oixCloud自动": 227.5,
+        "🗾JP-高速": 284.0,
+        "🌊大流量0.1x": 275.0
+      },
+      "jitters": {
+        "📈低延迟实时WS": 2.0,
+        "🤖oixCloud自动": 191.0,
+        "🗾JP-高速": 326.0,
+        "🌊大流量0.1x": 36.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "play.googleapis.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 175.5,
+      "optimal_jitter_ms": 3.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 144.0,
+        "🤖oixCloud自动": 175.5,
+        "📈低延迟实时WS": 169.5,
+        "🌊大流量0.1x": 274.5
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 3.0,
+        "📈低延迟实时WS": 7.0,
+        "🌊大流量0.1x": 1.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "play-fe.googleapis.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 167.5,
+      "optimal_jitter_ms": 7.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 145.0,
+        "🤖oixCloud自动": 167.5,
+        "📈低延迟实时WS": 175.0,
+        "🌊大流量0.1x": 274.0
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 7.0,
+        "📈低延迟实时WS": 0.0,
+        "🌊大流量0.1x": 0.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "www.okx.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 107.0,
+      "optimal_jitter_ms": 14.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🤖oixCloud自动": 107.0,
+        "🗾JP-高速": 112.5,
+        "📈低延迟实时WS": 121.5,
+        "🌊大流量0.1x": 347.5
+      },
+      "jitters": {
+        "🤖oixCloud自动": 14.0,
+        "🗾JP-高速": 1.0,
+        "📈低延迟实时WS": 5.0,
+        "🌊大流量0.1x": 1.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "www.binance.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 70.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 46.0,
+        "🤖oixCloud自动": 70.5,
+        "📈低延迟实时WS": 70.0,
+        "🌊大流量0.1x": 176.5
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 2.0,
+        "🌊大流量0.1x": 1.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "www.bybit.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 179.0,
+      "optimal_jitter_ms": 32.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 125.0,
+        "🤖oixCloud自动": 179.0,
+        "📈低延迟实时WS": 226.5,
+        "🌊大流量0.1x": 610.5
+      },
+      "jitters": {
+        "🗾JP-高速": 22.0,
+        "🤖oixCloud自动": 32.0,
+        "📈低延迟实时WS": 15.0,
+        "🌊大流量0.1x": 41.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "www.coinbase.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 149.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 98.0,
+        "🤖oixCloud自动": 149.5,
+        "📈低延迟实时WS": 261.0,
+        "🌊大流量0.1x": 372.0
+      },
+      "jitters": {
+        "🗾JP-高速": 2.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 18.0,
+        "🌊大流量0.1x": 6.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "dashboard.stripe.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 237.0,
+      "optimal_jitter_ms": 2.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 166.5,
+        "🤖oixCloud自动": 237.0,
+        "🌊大流量0.1x": 224.5,
+        "📈低延迟实时WS": 283.5,
+        "DIRECT": 389.5,
+        "🇸🇬SG-高速": 423.0
+      },
+      "jitters": {
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 2.0,
+        "🌊大流量0.1x": 3.0,
+        "📈低延迟实时WS": 9.0,
+        "DIRECT": 51.0,
+        "🇸🇬SG-高速": 2.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "api.stripe.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 99.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 46.0,
+        "🤖oixCloud自动": 99.0,
+        "📈低延迟实时WS": 67.5,
+        "🌊大流量0.1x": 175.5,
+        "DIRECT": 208.0,
+        "🇸🇬SG-高速": 74.0
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 0.0,
+        "📈低延迟实时WS": 7.0,
+        "🌊大流量0.1x": 37.0,
+        "DIRECT": 268.0,
+        "🇸🇬SG-高速": 500.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "www.paypal.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 298.5,
+      "optimal_jitter_ms": 9.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 92.5,
+        "📈低延迟实时WS": 223.5,
+        "🌊大流量0.1x": 306.5,
+        "🤖oixCloud自动": 298.5,
+        "DIRECT": 998.0,
+        "🇸🇬SG-高速": 2843.0
+      },
+      "jitters": {
+        "🗾JP-高速": 1.0,
+        "📈低延迟实时WS": 5.0,
+        "🌊大流量0.1x": 45.0,
+        "🤖oixCloud自动": 9.0,
+        "DIRECT": 500.0,
+        "🇸🇬SG-高速": 500.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "wise.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 852.0,
+      "optimal_jitter_ms": 26.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🌊大流量0.1x": 143.0,
+        "🗾JP-高速": 656.0,
+        "📈低延迟实时WS": 699.5,
+        "DIRECT": 722.0,
+        "🤖oixCloud自动": 852.0,
+        "🇸🇬SG-高速": 762.0
+      },
+      "jitters": {
+        "🌊大流量0.1x": 0.0,
+        "🗾JP-高速": 2.0,
+        "📈低延迟实时WS": 39.0,
+        "DIRECT": 96.0,
+        "🤖oixCloud自动": 26.0,
+        "🇸🇬SG-高速": 116.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "appstoreconnect.apple.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 200.5,
+      "optimal_jitter_ms": 3.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🤖oixCloud自动": 200.5,
+        "🗾JP-高速": 215.0,
+        "🌊大流量0.1x": 238.5,
+        "📈低延迟实时WS": 324.0,
+        "DIRECT": 717.5,
+        "🇸🇬SG-高速": 968.0
+      },
+      "jitters": {
+        "🤖oixCloud自动": 3.0,
+        "🗾JP-高速": 0.0,
+        "🌊大流量0.1x": 11.0,
+        "📈低延迟实时WS": 2.0,
+        "DIRECT": 505.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "developer.apple.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 67.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 32.5,
+        "🗾JP-高速": 44.0,
+        "🇸🇬SG-高速": 30.5,
+        "🤖oixCloud自动": 67.5,
+        "🌊大流量0.1x": 137.0,
+        "📈低延迟实时WS": 251.0
+      },
+      "jitters": {
+        "DIRECT": 1.0,
+        "🗾JP-高速": 2.0,
+        "🇸🇬SG-高速": 1.0,
+        "🤖oixCloud自动": 1.0,
+        "🌊大流量0.1x": 0.0,
+        "📈低延迟实时WS": 8.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "www.amazon.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 308.5,
+      "optimal_jitter_ms": 11.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 201.5,
+        "🌊大流量0.1x": 213.0,
+        "DIRECT": 204.0,
+        "🤖oixCloud自动": 308.5,
+        "🇸🇬SG-高速": 203.0,
+        "📈低延迟实时WS": 310.0
+      },
+      "jitters": {
+        "🗾JP-高速": 1.0,
+        "🌊大流量0.1x": 10.0,
+        "DIRECT": 12.0,
+        "🤖oixCloud自动": 11.0,
+        "🇸🇬SG-高速": 4.0,
+        "📈低延迟实时WS": 20.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "x.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 264.5,
+      "optimal_jitter_ms": 77.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 158.5,
+        "🤖oixCloud自动": 264.5,
+        "🌊大流量0.1x": 186.5,
+        "📈低延迟实时WS": 284.0
+      },
+      "jitters": {
+        "🗾JP-高速": 7.0,
+        "🤖oixCloud自动": 77.0,
+        "🌊大流量0.1x": 7.0,
+        "📈低延迟实时WS": 16.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "flora.web.telegram.org",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 108.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 108.5,
+        "🤖oixCloud自动": 118.5,
+        "📈低延迟实时WS": 69.5,
+        "🌊大流量0.1x": 308.0
+      },
+      "jitters": {
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 5.0,
+        "📈低延迟实时WS": 5.0,
+        "🌊大流量0.1x": 4.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "venus.web.telegram.org",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 251.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 251.0,
+        "🌊大流量0.1x": 280.5,
+        "🤖oixCloud自动": 278.5,
+        "📈低延迟实时WS": 242.5
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "🌊大流量0.1x": 13.0,
+        "🤖oixCloud自动": 7.0,
+        "📈低延迟实时WS": 23.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "pluto.web.telegram.org",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 196.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🌊大流量0.1x": 196.0,
+        "🗾JP-高速": 195.0,
+        "🤖oixCloud自动": 293.0,
+        "📈低延迟实时WS": 293.0
+      },
+      "jitters": {
+        "🌊大流量0.1x": 0.0,
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 14.0,
+        "📈低延迟实时WS": 2.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "api.telegram.org",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 252.5,
+      "optimal_jitter_ms": 3.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 252.5,
+        "🌊大流量0.1x": 271.0,
+        "🤖oixCloud自动": 269.0,
+        "📈低延迟实时WS": 226.0
+      },
+      "jitters": {
+        "🗾JP-高速": 3.0,
+        "🌊大流量0.1x": 2.0,
+        "🤖oixCloud自动": 2.0,
+        "📈低延迟实时WS": 6.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "t.me",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 253.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 253.5,
+        "🌊大流量0.1x": 272.0,
+        "🤖oixCloud自动": 273.0,
+        "📈低延迟实时WS": 285.5
+      },
+      "jitters": {
+        "🗾JP-高速": 1.0,
+        "🌊大流量0.1x": 0.0,
+        "🤖oixCloud自动": 2.0,
+        "📈低延迟实时WS": 69.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "openmarket.xyz",
+      "optimal_group": "📈低延迟实时WS",
+      "optimal_rtt_ms": 83.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 118.5,
+        "🤖oixCloud自动": 157.5,
+        "📈低延迟实时WS": 83.5,
+        "🌊大流量0.1x": 337.5,
+        "DIRECT": 360.5,
+        "🇸🇬SG-高速": 355.5
+      },
+      "jitters": {
+        "🗾JP-高速": 3.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 17.0,
+        "DIRECT": 5.0,
+        "🇸🇬SG-高速": 3.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "chart-edge.openmarket.xyz",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 299.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 299.0,
+        "DIRECT": 353.0,
+        "🤖oixCloud自动": 311.5,
+        "🌊大流量0.1x": 320.0,
+        "📈低延迟实时WS": 265.0,
+        "🇸🇬SG-高速": 365.5
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "DIRECT": 6.0,
+        "🤖oixCloud自动": 1.0,
+        "🌊大流量0.1x": 0.0,
+        "📈低延迟实时WS": 32.0,
+        "🇸🇬SG-高速": 3.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "discord.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 70.5,
+      "optimal_jitter_ms": 3.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 70.5,
+        "🤖oixCloud自动": 99.0,
+        "📈低延迟实时WS": 106.0,
+        "🌊大流量0.1x": 183.0
+      },
+      "jitters": {
+        "🗾JP-高速": 3.0,
+        "🤖oixCloud自动": 20.0,
+        "📈低延迟实时WS": 4.0,
+        "🌊大流量0.1x": 2.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "gateway.discord.gg",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 213.0,
+      "optimal_jitter_ms": 6.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 211.5,
+        "🤖oixCloud自动": 303.0,
+        "🌊大流量0.1x": 213.0,
+        "📈低延迟实时WS": 315.0
+      },
+      "jitters": {
+        "🗾JP-高速": 5.0,
+        "🤖oixCloud自动": 10.0,
+        "🌊大流量0.1x": 6.0,
+        "📈低延迟实时WS": 18.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "web.whatsapp.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 166.5,
+      "optimal_jitter_ms": 15.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 156.0,
+        "🤖oixCloud自动": 222.5,
+        "🌊大流量0.1x": 166.5,
+        "📈低延迟实时WS": 274.0
+      },
+      "jitters": {
+        "🗾JP-高速": 20.0,
+        "🤖oixCloud自动": 9.0,
+        "🌊大流量0.1x": 15.0,
+        "📈低延迟实时WS": 24.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "github.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 46.5,
+      "optimal_jitter_ms": 3.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 46.5,
+        "🤖oixCloud自动": 98.0,
+        "🌊大流量0.1x": 156.5,
+        "📈低延迟实时WS": 78.0
+      },
+      "jitters": {
+        "🗾JP-高速": 3.0,
+        "🤖oixCloud自动": 0.0,
+        "🌊大流量0.1x": 1.0,
+        "📈低延迟实时WS": 6.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "api.github.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 52.0,
+      "optimal_jitter_ms": 12.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 52.0,
+        "🤖oixCloud自动": 101.0,
+        "DIRECT": 95.0,
+        "🇸🇬SG-高速": 90.5,
+        "📈低延迟实时WS": 78.5,
+        "🌊大流量0.1x": 157.5
+      },
+      "jitters": {
+        "🗾JP-高速": 12.0,
+        "🤖oixCloud自动": 2.0,
+        "DIRECT": 2.0,
+        "🇸🇬SG-高速": 1.0,
+        "📈低延迟实时WS": 13.0,
         "🌊大流量0.1x": 1.0
       },
       "tree_prediction": "🗾JP-高速"
     },
     {
-      "domain": "fonts.googleapis.com",
-      "optimal_group": "🇸🇬SG-高速",
-      "optimal_rtt_ms": 51.5,
-      "optimal_jitter_ms": 9.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 54.0,
-        "🇸🇬SG-高速": 51.5,
-        "🤖oixCloud自动": 65.5,
-        "🗾JP-高速": 88.0,
-        "📈低延迟实时WS": 72.5,
-        "🌊JP-0.1x大流量": 136.5,
-        "🌊大流量0.1x": 200.5
-      },
-      "jitters": {
-        "DIRECT": 4.0,
-        "🇸🇬SG-高速": 9.0,
-        "🤖oixCloud自动": 9.0,
-        "🗾JP-高速": 18.0,
-        "📈低延迟实时WS": 5.0,
-        "🌊JP-0.1x大流量": 3.0,
-        "🌊大流量0.1x": 3.0
-      },
-      "tree_prediction": "🇸🇬SG-高速"
-    },
-    {
-      "domain": "lh3.googleusercontent.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 62.5,
-      "optimal_jitter_ms": 9.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🤖oixCloud自动": 62.5,
-        "🗾JP-高速": 79.5,
-        "📈低延迟实时WS": 72.5,
-        "🌊JP-0.1x大流量": 132.5,
-        "🌊大流量0.1x": 180.5,
-        "DIRECT": 170.5,
-        "🇸🇬SG-高速": 177.5
-      },
-      "jitters": {
-        "🤖oixCloud自动": 9.0,
-        "🗾JP-高速": 5.0,
-        "📈低延迟实时WS": 3.0,
-        "🌊JP-0.1x大流量": 1.0,
-        "🌊大流量0.1x": 1.0,
-        "DIRECT": 1.0,
-        "🇸🇬SG-高速": 11.0
-      },
-      "tree_prediction": "🤖oixCloud自动"
-    },
-    {
-      "domain": "cdn.jsdelivr.net",
+      "domain": "raw.githubusercontent.com",
       "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 42.5,
+      "optimal_rtt_ms": 43.5,
       "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🗾JP-高速": 42.5,
-        "🤖oixCloud自动": 112.5,
-        "📈低延迟实时WS": 80.0,
-        "🌊JP-0.1x大流量": 106.0,
-        "🌊大流量0.1x": 165.5,
-        "DIRECT": 68.5,
-        "🇸🇬SG-高速": 149.0
+        "🗾JP-高速": 43.5,
+        "📈低延迟实时WS": 73.5,
+        "🤖oixCloud自动": 123.0,
+        "🌊大流量0.1x": 139.0,
+        "🇸🇬SG-高速": 105.0
       },
       "jitters": {
         "🗾JP-高速": 1.0,
-        "🤖oixCloud自动": 13.0,
-        "📈低延迟实时WS": 8.0,
-        "🌊JP-0.1x大流量": 2.0,
-        "🌊大流量0.1x": 7.0,
-        "DIRECT": 5.0,
-        "🇸🇬SG-高速": 166.0
+        "📈低延迟实时WS": 9.0,
+        "🤖oixCloud自动": 0.0,
+        "🌊大流量0.1x": 0.0,
+        "🇸🇬SG-高速": 500.0
       },
       "tree_prediction": "🗾JP-高速"
     },
     {
-      "domain": "cdnjs.cloudflare.com",
+      "domain": "gist.github.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 47.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 47.5,
+        "🤖oixCloud自动": 103.5,
+        "📈低延迟实时WS": 74.5,
+        "🌊大流量0.1x": 157.0
+      },
+      "jitters": {
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 3.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 2.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "gitlab.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 257.5,
+      "optimal_jitter_ms": 17.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 257.5,
+        "🤖oixCloud自动": 300.5,
+        "🌊大流量0.1x": 291.5,
+        "DIRECT": 303.5,
+        "📈低延迟实时WS": 346.0,
+        "🇸🇬SG-高速": 326.0
+      },
+      "jitters": {
+        "🗾JP-高速": 17.0,
+        "🤖oixCloud自动": 21.0,
+        "🌊大流量0.1x": 25.0,
+        "DIRECT": 19.0,
+        "📈低延迟实时WS": 4.0,
+        "🇸🇬SG-高速": 40.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "bitbucket.org",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 262.0,
+      "optimal_jitter_ms": 10.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 262.0,
+        "🤖oixCloud自动": 365.0,
+        "DIRECT": 386.5,
+        "📈低延迟实时WS": 366.5,
+        "🌊大流量0.1x": 472.0,
+        "🇸🇬SG-高速": 407.0
+      },
+      "jitters": {
+        "🗾JP-高速": 10.0,
+        "🤖oixCloud自动": 22.0,
+        "DIRECT": 23.0,
+        "📈低延迟实时WS": 167.0,
+        "🌊大流量0.1x": 290.0,
+        "🇸🇬SG-高速": 36.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "www.figma.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 48.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 48.0,
+        "🤖oixCloud自动": 63.0,
+        "🌊大流量0.1x": 142.0,
+        "📈低延迟实时WS": 73.5,
+        "DIRECT": 180.0,
+        "🇸🇬SG-高速": 176.0
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 0.0,
+        "🌊大流量0.1x": 0.0,
+        "📈低延迟实时WS": 5.0,
+        "DIRECT": 14.0,
+        "🇸🇬SG-高速": 4.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "vercel.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 77.5,
+      "optimal_jitter_ms": 7.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 77.5,
+        "🤖oixCloud自动": 110.0,
+        "📈低延迟实时WS": 89.5,
+        "🌊大流量0.1x": 325.5,
+        "DIRECT": 595.0,
+        "🇸🇬SG-高速": 684.0
+      },
+      "jitters": {
+        "🗾JP-高速": 7.0,
+        "🤖oixCloud自动": 16.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 297.0,
+        "DIRECT": 474.0,
+        "🇸🇬SG-高速": 500.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "www.netlify.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 52.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 52.0,
+        "🤖oixCloud自动": 100.0,
+        "DIRECT": 74.5,
+        "📈低延迟实时WS": 74.0,
+        "🇸🇬SG-高速": 91.0,
+        "🌊大流量0.1x": 144.0
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 8.0,
+        "DIRECT": 11.0,
+        "📈低延迟实时WS": 6.0,
+        "🇸🇬SG-高速": 30.0,
+        "🌊大流量0.1x": 0.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "dash.cloudflare.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 97.5,
+      "optimal_jitter_ms": 5.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🤖oixCloud自动": 132.5,
+        "🗾JP-高速": 97.5,
+        "📈低延迟实时WS": 267.0,
+        "DIRECT": 547.0,
+        "🇸🇬SG-高速": 532.5,
+        "🌊大流量0.1x": 441.0
+      },
+      "jitters": {
+        "🤖oixCloud自动": 1.0,
+        "🗾JP-高速": 5.0,
+        "📈低延迟实时WS": 8.0,
+        "DIRECT": 10.0,
+        "🇸🇬SG-高速": 21.0,
+        "🌊大流量0.1x": 278.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "cp.cloudflare.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 46.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 46.5,
+        "🤖oixCloud自动": 68.5,
+        "📈低延迟实时WS": 75.5,
+        "🌊大流量0.1x": 144.0,
+        "DIRECT": 179.0,
+        "🇸🇬SG-高速": 175.0
+      },
+      "jitters": {
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 9.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 0.0,
+        "DIRECT": 4.0,
+        "🇸🇬SG-高速": 6.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "supabase.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 90.5,
+      "optimal_jitter_ms": 17.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 90.5,
+        "🤖oixCloud自动": 109.5,
+        "🌊大流量0.1x": 167.0,
+        "📈低延迟实时WS": 97.0,
+        "🇸🇬SG-高速": 313.5,
+        "DIRECT": 698.0
+      },
+      "jitters": {
+        "🗾JP-高速": 17.0,
+        "🤖oixCloud自动": 7.0,
+        "🌊大流量0.1x": 4.0,
+        "📈低延迟实时WS": 0.0,
+        "🇸🇬SG-高速": 419.0,
+        "DIRECT": 772.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "linear.app",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 225.5,
+      "optimal_jitter_ms": 3.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 225.5,
+        "🌊大流量0.1x": 320.5,
+        "🇸🇬SG-高速": 267.0,
+        "📈低延迟实时WS": 346.0,
+        "DIRECT": 265.0,
+        "🤖oixCloud自动": 315.0
+      },
+      "jitters": {
+        "🗾JP-高速": 3.0,
+        "🌊大流量0.1x": 145.0,
+        "🇸🇬SG-高速": 14.0,
+        "📈低延迟实时WS": 20.0,
+        "DIRECT": 12.0,
+        "🤖oixCloud自动": 4.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "www.notion.so",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 156.5,
+      "optimal_jitter_ms": 5.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 156.5,
+        "🤖oixCloud自动": 220.0,
+        "🌊大流量0.1x": 183.5,
+        "DIRECT": 180.5,
+        "🇸🇬SG-高速": 197.5,
+        "📈低延迟实时WS": 274.5
+      },
+      "jitters": {
+        "🗾JP-高速": 5.0,
+        "🤖oixCloud自动": 6.0,
+        "🌊大流量0.1x": 1.0,
+        "DIRECT": 5.0,
+        "🇸🇬SG-高速": 13.0,
+        "📈低延迟实时WS": 3.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "slack.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 202.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 202.0,
+        "🤖oixCloud自动": 372.5,
+        "DIRECT": 289.0,
+        "📈低延迟实时WS": 294.0,
+        "🌊大流量0.1x": 260.5,
+        "🇸🇬SG-高速": 430.0
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 5.0,
+        "DIRECT": 4.0,
+        "📈低延迟实时WS": 4.0,
+        "🌊大流量0.1x": 3.0,
+        "🇸🇬SG-高速": 278.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "stackoverflow.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 185.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "📈低延迟实时WS": 260.5,
+        "🗾JP-高速": 185.5,
+        "🤖oixCloud自动": 249.5,
+        "🇸🇬SG-高速": 543.5,
+        "DIRECT": 595.5,
+        "🌊大流量0.1x": 203.0
+      },
+      "jitters": {
+        "📈低延迟实时WS": 5.0,
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 7.0,
+        "🇸🇬SG-高速": 3.0,
+        "DIRECT": 91.0,
+        "🌊大流量0.1x": 20.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "developer.mozilla.org",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 43.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 43.5,
+        "🤖oixCloud自动": 92.0,
+        "📈低延迟实时WS": 67.0,
+        "🌊大流量0.1x": 141.0,
+        "DIRECT": 132.0,
+        "🇸🇬SG-高速": 144.5
+      },
+      "jitters": {
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 2.0,
+        "📈低延迟实时WS": 2.0,
+        "🌊大流量0.1x": 6.0,
+        "DIRECT": 52.0,
+        "🇸🇬SG-高速": 65.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "developer.android.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 597.0,
+      "optimal_jitter_ms": 70.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 675.5,
+        "🌊大流量0.1x": 597.0,
+        "📈低延迟实时WS": 848.5,
+        "🤖oixCloud自动": 788.5
+      },
+      "jitters": {
+        "🗾JP-高速": 49.0,
+        "🌊大流量0.1x": 70.0,
+        "📈低延迟实时WS": 167.0,
+        "🤖oixCloud自动": 267.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "news.ycombinator.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 146.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🌊大流量0.1x": 146.0,
+        "🗾JP-高速": 144.0,
+        "🤖oixCloud自动": 217.5,
+        "📈低延迟实时WS": 257.0
+      },
+      "jitters": {
+        "🌊大流量0.1x": 0.0,
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 11.0,
+        "📈低延迟实时WS": 2.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "www.reddit.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 92.5,
+      "optimal_jitter_ms": 3.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 92.5,
+        "🤖oixCloud自动": 224.5,
+        "📈低延迟实时WS": 212.5,
+        "🌊大流量0.1x": 291.5
+      },
+      "jitters": {
+        "🗾JP-高速": 3.0,
+        "🤖oixCloud自动": 15.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 11.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "en.wikipedia.org",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 110.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 110.0,
+        "🤖oixCloud自动": 119.5,
+        "🌊大流量0.1x": 137.0,
+        "📈低延迟实时WS": 66.0
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 7.0,
+        "🌊大流量0.1x": 0.0,
+        "📈低延迟实时WS": 0.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "medium.com",
       "optimal_group": "🗾JP-高速",
       "optimal_rtt_ms": 48.0,
       "optimal_jitter_ms": 4.0,
@@ -3875,102 +3264,534 @@
       "tw_fail_rate": 0.0,
       "rtts": {
         "🗾JP-高速": 48.0,
-        "🤖oixCloud自动": 62.0,
-        "📈低延迟实时WS": 78.0,
-        "🌊JP-0.1x大流量": 98.0,
-        "🌊大流量0.1x": 169.5,
-        "DIRECT": 177.0,
-        "🇸🇬SG-高速": 187.5
+        "🤖oixCloud自动": 72.0,
+        "📈低延迟实时WS": 75.0,
+        "🌊大流量0.1x": 147.0
       },
       "jitters": {
         "🗾JP-高速": 4.0,
-        "🤖oixCloud自动": 4.0,
-        "📈低延迟实时WS": 0.0,
-        "🌊JP-0.1x大流量": 2.0,
+        "🤖oixCloud自动": 0.0,
+        "📈低延迟实时WS": 2.0,
+        "🌊大流量0.1x": 4.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "substack.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 396.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🌊大流量0.1x": 396.5,
+        "🗾JP-高速": 494.0,
+        "🤖oixCloud自动": 517.0,
+        "📈低延迟实时WS": 602.5
+      },
+      "jitters": {
         "🌊大流量0.1x": 1.0,
+        "🗾JP-高速": 128.0,
+        "🤖oixCloud自动": 86.0,
+        "📈低延迟实时WS": 177.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "aws.amazon.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 225.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 235.0,
+        "🤖oixCloud自动": 225.0,
+        "🌊大流量0.1x": 303.0,
+        "📈低延迟实时WS": 280.5,
+        "🇸🇬SG-高速": 309.5,
+        "DIRECT": 356.5
+      },
+      "jitters": {
+        "🗾JP-高速": 102.0,
+        "🤖oixCloud自动": 0.0,
+        "🌊大流量0.1x": 196.0,
+        "📈低延迟实时WS": 3.0,
+        "🇸🇬SG-高速": 115.0,
+        "DIRECT": 13.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "portal.azure.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 47.0,
+      "optimal_jitter_ms": 4.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 47.0,
+        "DIRECT": 66.5,
+        "🇸🇬SG-高速": 67.0,
+        "🤖oixCloud自动": 119.0,
+        "🌊大流量0.1x": 141.0,
+        "📈低延迟实时WS": 75.5
+      },
+      "jitters": {
+        "🗾JP-高速": 4.0,
+        "DIRECT": 7.0,
+        "🇸🇬SG-高速": 2.0,
+        "🤖oixCloud自动": 4.0,
+        "🌊大流量0.1x": 0.0,
+        "📈低延迟实时WS": 1.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "www.datadoghq.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 46.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 46.5,
+        "🤖oixCloud自动": 254.5,
+        "🌊大流量0.1x": 139.5,
+        "📈低延迟实时WS": 70.0,
+        "DIRECT": 272.5,
+        "🇸🇬SG-高速": 252.5
+      },
+      "jitters": {
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 379.0,
+        "🌊大流量0.1x": 1.0,
+        "📈低延迟实时WS": 6.0,
+        "DIRECT": 143.0,
+        "🇸🇬SG-高速": 63.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "sentry.io",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 198.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 196.0,
+        "🌊大流量0.1x": 198.5,
+        "🇸🇬SG-高速": 281.5,
+        "DIRECT": 330.5,
+        "🤖oixCloud自动": 246.0,
+        "📈低延迟实时WS": 289.5
+      },
+      "jitters": {
+        "🗾JP-高速": 2.0,
+        "🌊大流量0.1x": 1.0,
+        "🇸🇬SG-高速": 7.0,
+        "DIRECT": 5.0,
+        "🤖oixCloud自动": 0.0,
+        "📈低延迟实时WS": 1.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "tailscale.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 101.5,
+      "optimal_jitter_ms": 11.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 101.5,
+        "🤖oixCloud自动": 137.5,
+        "🇸🇬SG-高速": 198.0,
+        "DIRECT": 202.0,
+        "🌊大流量0.1x": 234.5,
+        "📈低延迟实时WS": 199.0
+      },
+      "jitters": {
+        "🗾JP-高速": 11.0,
+        "🤖oixCloud自动": 5.0,
+        "🇸🇬SG-高速": 4.0,
+        "DIRECT": 8.0,
+        "🌊大流量0.1x": 1.0,
+        "📈低延迟实时WS": 2.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "www.npmjs.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 101.0,
+      "optimal_jitter_ms": 6.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 101.0,
+        "🤖oixCloud自动": 132.5,
+        "📈低延迟实时WS": 263.0,
+        "🌊大流量0.1x": 303.0,
+        "DIRECT": 493.0,
+        "🇸🇬SG-高速": 443.0
+      },
+      "jitters": {
+        "🗾JP-高速": 6.0,
+        "🤖oixCloud自动": 3.0,
+        "📈低延迟实时WS": 10.0,
+        "🌊大流量0.1x": 8.0,
+        "DIRECT": 54.0,
+        "🇸🇬SG-高速": 18.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "pkg.go.dev",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 44.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 44.0,
+        "📈低延迟实时WS": 70.5,
+        "🤖oixCloud自动": 153.0,
+        "🌊大流量0.1x": 145.0,
+        "🇸🇬SG-高速": 150.0,
+        "DIRECT": 177.5
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "📈低延迟实时WS": 7.0,
+        "🤖oixCloud自动": 172.0,
+        "🌊大流量0.1x": 0.0,
+        "🇸🇬SG-高速": 4.0,
+        "DIRECT": 47.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "docs.rs",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 53.5,
+      "optimal_jitter_ms": 3.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 53.5,
+        "🤖oixCloud自动": 99.0,
+        "🌊大流量0.1x": 189.5,
+        "📈低延迟实时WS": 82.5,
+        "🇸🇬SG-高速": 117.0,
+        "DIRECT": 114.0
+      },
+      "jitters": {
+        "🗾JP-高速": 3.0,
+        "🤖oixCloud自动": 2.0,
+        "🌊大流量0.1x": 31.0,
+        "📈低延迟实时WS": 7.0,
+        "🇸🇬SG-高速": 8.0,
+        "DIRECT": 500.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "www.bloomberg.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 117.0,
+      "optimal_jitter_ms": 2.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 117.0,
+        "🤖oixCloud自动": 243.5,
+        "📈低延迟实时WS": 295.0,
+        "🌊大流量0.1x": 374.5
+      },
+      "jitters": {
+        "🗾JP-高速": 2.0,
+        "🤖oixCloud自动": 3.0,
+        "📈低延迟实时WS": 2.0,
+        "🌊大流量0.1x": 11.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "www.gstatic.com",
+      "optimal_group": "🇸🇬SG-高速",
+      "optimal_rtt_ms": 34.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 34.5,
+        "🇸🇬SG-高速": 34.5,
+        "🗾JP-高速": 43.5,
+        "🤖oixCloud自动": 71.0,
+        "📈低延迟实时WS": 67.5,
+        "🌊大流量0.1x": 136.0
+      },
+      "jitters": {
+        "DIRECT": 3.0,
+        "🇸🇬SG-高速": 1.0,
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 2.0,
+        "📈低延迟实时WS": 3.0,
+        "🌊大流量0.1x": 0.0
+      },
+      "tree_prediction": "🇸🇬SG-高速"
+    },
+    {
+      "domain": "ssl.gstatic.com",
+      "optimal_group": "🇸🇬SG-高速",
+      "optimal_rtt_ms": 37.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 44.0,
+        "DIRECT": 37.5,
+        "🇸🇬SG-高速": 37.0,
+        "🤖oixCloud自动": 75.0,
+        "📈低延迟实时WS": 76.5,
+        "🌊大流量0.1x": 144.5
+      },
+      "jitters": {
+        "🗾JP-高速": 0.0,
+        "DIRECT": 1.0,
+        "🇸🇬SG-高速": 0.0,
+        "🤖oixCloud自动": 0.0,
+        "📈低延迟实时WS": 7.0,
+        "🌊大流量0.1x": 15.0
+      },
+      "tree_prediction": "🇸🇬SG-高速"
+    },
+    {
+      "domain": "fonts.gstatic.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 45.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 51.5,
+        "🗾JP-高速": 45.0,
+        "🤖oixCloud自动": 66.5,
+        "🇸🇬SG-高速": 57.0,
+        "📈低延迟实时WS": 72.5,
+        "🌊大流量0.1x": 156.0
+      },
+      "jitters": {
+        "DIRECT": 1.0,
+        "🗾JP-高速": 0.0,
+        "🤖oixCloud自动": 9.0,
+        "🇸🇬SG-高速": 2.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 2.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "fonts.googleapis.com",
+      "optimal_group": "🇸🇬SG-高速",
+      "optimal_rtt_ms": 57.5,
+      "optimal_jitter_ms": 5.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 49.0,
+        "🇸🇬SG-高速": 57.5,
+        "🗾JP-高速": 81.5,
+        "🤖oixCloud自动": 69.5,
+        "📈低延迟实时WS": 70.5,
+        "🌊大流量0.1x": 192.5
+      },
+      "jitters": {
         "DIRECT": 0.0,
-        "🇸🇬SG-高速": 1.0
+        "🇸🇬SG-高速": 5.0,
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 7.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 1.0
+      },
+      "tree_prediction": "🇸🇬SG-高速"
+    },
+    {
+      "domain": "lh3.googleusercontent.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 76.0,
+      "optimal_jitter_ms": 6.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 82.5,
+        "🤖oixCloud自动": 76.0,
+        "📈低延迟实时WS": 71.0,
+        "🌊大流量0.1x": 186.5,
+        "🇸🇬SG-高速": 180.5,
+        "DIRECT": 191.0
+      },
+      "jitters": {
+        "🗾JP-高速": 3.0,
+        "🤖oixCloud自动": 6.0,
+        "📈低延迟实时WS": 14.0,
+        "🌊大流量0.1x": 37.0,
+        "🇸🇬SG-高速": 17.0,
+        "DIRECT": 6.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "cdn.jsdelivr.net",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 43.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 43.5,
+        "🤖oixCloud自动": 89.5,
+        "📈低延迟实时WS": 82.5,
+        "🌊大流量0.1x": 177.5,
+        "DIRECT": 70.5,
+        "🇸🇬SG-高速": 69.0
+      },
+      "jitters": {
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 1.0,
+        "📈低延迟实时WS": 3.0,
+        "🌊大流量0.1x": 7.0,
+        "DIRECT": 7.0,
+        "🇸🇬SG-高速": 500.0
+      },
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "cdnjs.cloudflare.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 48.5,
+      "optimal_jitter_ms": 3.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 48.5,
+        "🤖oixCloud自动": 72.5,
+        "📈低延迟实时WS": 77.5,
+        "🌊大流量0.1x": 151.5,
+        "🇸🇬SG-高速": 184.5,
+        "DIRECT": 188.5
+      },
+      "jitters": {
+        "🗾JP-高速": 3.0,
+        "🤖oixCloud自动": 3.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 1.0,
+        "🇸🇬SG-高速": 11.0,
+        "DIRECT": 1.0
       },
       "tree_prediction": "🗾JP-高速"
     },
     {
       "domain": "unpkg.com",
-      "optimal_group": "🌊JP-0.1x大流量",
-      "optimal_rtt_ms": 116.5,
-      "optimal_jitter_ms": 5.0,
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 76.5,
+      "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🤖oixCloud自动": 102.5,
-        "🗾JP-高速": 200.0,
-        "📈低延迟实时WS": 100.5,
-        "🌊JP-0.1x大流量": 116.5,
-        "🌊大流量0.1x": 194.5,
-        "DIRECT": 283.5,
-        "🇸🇬SG-高速": 244.5
+        "🗾JP-高速": 76.5,
+        "🤖oixCloud自动": 89.0,
+        "📈低延迟实时WS": 130.0,
+        "🌊大流量0.1x": 223.5,
+        "DIRECT": 205.0,
+        "🇸🇬SG-高速": 238.5
       },
       "jitters": {
-        "🤖oixCloud自动": 67.0,
-        "🗾JP-高速": 64.0,
-        "📈低延迟实时WS": 5.0,
-        "🌊JP-0.1x大流量": 5.0,
-        "🌊大流量0.1x": 13.0,
-        "DIRECT": 3.0,
-        "🇸🇬SG-高速": 77.0
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 6.0,
+        "📈低延迟实时WS": 56.0,
+        "🌊大流量0.1x": 109.0,
+        "DIRECT": 26.0,
+        "🇸🇬SG-高速": 93.0
       },
-      "tree_prediction": "🌊JP-0.1x大流量"
+      "tree_prediction": "🗾JP-高速"
     },
     {
       "domain": "fonts.bunny.net",
       "optimal_group": "🗾JP-高速",
       "optimal_rtt_ms": 42.5,
-      "optimal_jitter_ms": 3.0,
+      "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
         "🗾JP-高速": 42.5,
-        "🤖oixCloud自动": 60.0,
-        "🌊JP-0.1x大流量": 98.0,
-        "📈低延迟实时WS": 69.5,
-        "🌊大流量0.1x": 207.0,
-        "🇸🇬SG-高速": 260.0,
-        "DIRECT": 275.5
+        "🤖oixCloud自动": 72.5,
+        "📈低延迟实时WS": 67.0,
+        "🌊大流量0.1x": 160.5,
+        "DIRECT": 251.5,
+        "🇸🇬SG-高速": 273.5
       },
       "jitters": {
-        "🗾JP-高速": 3.0,
-        "🤖oixCloud自动": 6.0,
-        "🌊JP-0.1x大流量": 8.0,
-        "📈低延迟实时WS": 3.0,
-        "🌊大流量0.1x": 4.0,
-        "🇸🇬SG-高速": 32.0,
-        "DIRECT": 21.0
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 9.0,
+        "📈低延迟实时WS": 4.0,
+        "🌊大流量0.1x": 45.0,
+        "DIRECT": 21.0,
+        "🇸🇬SG-高速": 5.0
       },
       "tree_prediction": "🗾JP-高速"
     },
     {
-      "domain": "launcher.hypergryph.com",
+      "domain": "idm.iot.mi.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 45.0,
-      "optimal_jitter_ms": 6.0,
+      "optimal_rtt_ms": 37.0,
+      "optimal_jitter_ms": 0.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 45.0,
-        "🇸🇬SG-高速": 45.0,
-        "🗾JP-高速": 117.0,
-        "🤖oixCloud自动": 199.0,
-        "📈低延迟实时WS": 163.0,
-        "🌊JP-0.1x大流量": 186.0
+        "DIRECT": 37.0,
+        "🇸🇬SG-高速": 34.0,
+        "📈低延迟实时WS": 71.5,
+        "🗾JP-高速": 113.5,
+        "🤖oixCloud自动": 124.5,
+        "🌊大流量0.1x": 315.0
       },
       "jitters": {
-        "DIRECT": 6.0,
-        "🇸🇬SG-高速": 6.0,
-        "🗾JP-高速": 50.0,
-        "🤖oixCloud自动": 88.0,
-        "📈低延迟实时WS": 26.0,
-        "🌊JP-0.1x大流量": 2.0
+        "DIRECT": 0.0,
+        "🇸🇬SG-高速": 2.0,
+        "📈低延迟实时WS": 1.0,
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 1.0,
+        "🌊大流量0.1x": 4.0
       },
       "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "pc-mon.zijieapi.com",
+      "optimal_group": "🇸🇬SG-高速",
+      "optimal_rtt_ms": 57.5,
+      "optimal_jitter_ms": 5.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 52.5,
+        "🇸🇬SG-高速": 57.5,
+        "🤖oixCloud自动": 185.5,
+        "🗾JP-高速": 216.5,
+        "📈低延迟实时WS": 160.5,
+        "🌊大流量0.1x": 456.0
+      },
+      "jitters": {
+        "DIRECT": 13.0,
+        "🇸🇬SG-高速": 5.0,
+        "🤖oixCloud自动": 33.0,
+        "🗾JP-高速": 51.0,
+        "📈低延迟实时WS": 9.0,
+        "🌊大流量0.1x": 38.0
+      },
+      "tree_prediction": "🇸🇬SG-高速"
     },
     {
       "domain": "api.epicgames.dev",
@@ -3981,26 +3802,170 @@
       "tw_fail_rate": 0.0,
       "rtts": {
         "🗾JP-高速": 46.0,
-        "🤖oixCloud自动": 55.5,
-        "📈低延迟实时WS": 75.5,
-        "🌊JP-0.1x大流量": 94.5,
-        "🌊大流量0.1x": 165.5,
-        "DIRECT": 186.5,
-        "🇸🇬SG-高速": 193.5
+        "🤖oixCloud自动": 71.5,
+        "📈低延迟实时WS": 76.5,
+        "🌊大流量0.1x": 141.0,
+        "DIRECT": 184.5,
+        "🇸🇬SG-高速": 190.5
       },
       "jitters": {
         "🗾JP-高速": 2.0,
-        "🤖oixCloud自动": 1.0,
-        "📈低延迟实时WS": 9.0,
-        "🌊JP-0.1x大流量": 5.0,
-        "🌊大流量0.1x": 1.0,
-        "DIRECT": 9.0,
-        "🇸🇬SG-高速": 1.0
+        "🤖oixCloud自动": 3.0,
+        "📈低延迟实时WS": 1.0,
+        "🌊大流量0.1x": 0.0,
+        "DIRECT": 1.0,
+        "🇸🇬SG-高速": 7.0
       },
       "tree_prediction": "🗾JP-高速"
     },
     {
-      "domain": "wns2-ln2p.wns.windows.com",
+      "domain": "log.tailscale.com",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 197.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 183.5,
+        "🌊大流量0.1x": 197.0,
+        "DIRECT": 219.0,
+        "🇸🇬SG-高速": 227.5,
+        "🤖oixCloud自动": 255.0,
+        "📈低延迟实时WS": 282.5
+      },
+      "jitters": {
+        "🗾JP-高速": 1.0,
+        "🌊大流量0.1x": 0.0,
+        "DIRECT": 22.0,
+        "🇸🇬SG-高速": 11.0,
+        "🤖oixCloud自动": 2.0,
+        "📈低延迟实时WS": 9.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "api.kimi.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 43.0,
+      "optimal_jitter_ms": 4.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 43.0,
+        "🇸🇬SG-高速": 43.0,
+        "🗾JP-高速": 338.5,
+        "🤖oixCloud自动": 351.0,
+        "📈低延迟实时WS": 343.5,
+        "🌊大流量0.1x": 596.5
+      },
+      "jitters": {
+        "DIRECT": 4.0,
+        "🇸🇬SG-高速": 0.0,
+        "🗾JP-高速": 1.0,
+        "🤖oixCloud自动": 12.0,
+        "📈低延迟实时WS": 89.0,
+        "🌊大流量0.1x": 63.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "optimizationguide-pa.googleapis.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 73.0,
+      "optimal_jitter_ms": 0.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🤖oixCloud自动": 73.0,
+        "🗾JP-高速": 82.5,
+        "📈低延迟实时WS": 75.0,
+        "🌊大流量0.1x": 214.5
+      },
+      "jitters": {
+        "🤖oixCloud自动": 0.0,
+        "🗾JP-高速": 3.0,
+        "📈低延迟实时WS": 2.0,
+        "🌊大流量0.1x": 61.0
+      },
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "connect.epicgames.dev",
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 198.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🌊大流量0.1x": 198.5,
+        "🗾JP-高速": 184.0,
+        "DIRECT": 218.5,
+        "🇸🇬SG-高速": 219.5,
+        "🤖oixCloud自动": 255.5,
+        "📈低延迟实时WS": 290.5
+      },
+      "jitters": {
+        "🌊大流量0.1x": 1.0,
+        "🗾JP-高速": 0.0,
+        "DIRECT": 7.0,
+        "🇸🇬SG-高速": 15.0,
+        "🤖oixCloud自动": 3.0,
+        "📈低延迟实时WS": 3.0
+      },
+      "tree_prediction": "🌊大流量0.1x"
+    },
+    {
+      "domain": "mcs-bd-sg.larksuite.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 116.0,
+      "optimal_jitter_ms": 32.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 116.0,
+        "🇸🇬SG-高速": 136.5,
+        "🗾JP-高速": 145.0,
+        "🤖oixCloud自动": 140.0,
+        "📈低延迟实时WS": 85.5,
+        "🌊大流量0.1x": 437.0
+      },
+      "jitters": {
+        "DIRECT": 32.0,
+        "🇸🇬SG-高速": 9.0,
+        "🗾JP-高速": 34.0,
+        "🤖oixCloud自动": 8.0,
+        "📈低延迟实时WS": 3.0,
+        "🌊大流量0.1x": 46.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "ilinkai.weixin.qq.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 9.5,
+      "optimal_jitter_ms": 1.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "DIRECT": 9.5,
+        "🇸🇬SG-高速": 9.0,
+        "🤖oixCloud自动": 114.5,
+        "🗾JP-高速": 112.0,
+        "📈低延迟实时WS": 134.0,
+        "🌊大流量0.1x": 285.5
+      },
+      "jitters": {
+        "DIRECT": 1.0,
+        "🇸🇬SG-高速": 4.0,
+        "🤖oixCloud自动": 15.0,
+        "🗾JP-高速": 2.0,
+        "📈低延迟实时WS": 8.0,
+        "🌊大流量0.1x": 9.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "gdmf.apple.com",
       "optimal_group": "🤖oixCloud自动",
       "optimal_rtt_ms": 9999.0,
       "optimal_jitter_ms": 999.0,
@@ -4008,346 +3973,248 @@
       "tw_fail_rate": 1.0,
       "rtts": {},
       "jitters": {},
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "optimizationguide-pa.googleapis.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 58.5,
-      "optimal_jitter_ms": 1.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🤖oixCloud自动": 58.5,
-        "🗾JP-高速": 81.0,
-        "📈低延迟实时WS": 67.5,
-        "🌊JP-0.1x大流量": 128.5,
-        "🌊大流量0.1x": 203.5
-      },
-      "jitters": {
-        "🤖oixCloud自动": 1.0,
-        "🗾JP-高速": 4.0,
-        "📈低延迟实时WS": 1.0,
-        "🌊JP-0.1x大流量": 1.0,
-        "🌊大流量0.1x": 1.0
-      },
       "tree_prediction": "🤖oixCloud自动"
     },
     {
-      "domain": "pc-mon.zijieapi.com",
-      "optimal_group": "🇸🇬SG-高速",
-      "optimal_rtt_ms": 55.5,
-      "optimal_jitter_ms": 3.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 52.0,
-        "🇸🇬SG-高速": 55.5,
-        "🗾JP-高速": 209.5,
-        "🤖oixCloud自动": 224.0,
-        "🌊JP-0.1x大流量": 185.5,
-        "📈低延迟实时WS": 287.5,
-        "🌊大流量0.1x": 335.5
-      },
-      "jitters": {
-        "DIRECT": 6.0,
-        "🇸🇬SG-高速": 3.0,
-        "🗾JP-高速": 9.0,
-        "🤖oixCloud自动": 108.0,
-        "🌊JP-0.1x大流量": 41.0,
-        "📈低延迟实时WS": 229.0,
-        "🌊大流量0.1x": 21.0
-      },
-      "tree_prediction": "🇸🇬SG-高速"
+      "domain": "im.music.163.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 9999.0,
+      "optimal_jitter_ms": 999.0,
+      "optimal_fail_rate": 1.0,
+      "tw_fail_rate": 1.0,
+      "rtts": {},
+      "jitters": {},
+      "tree_prediction": "DIRECT"
     },
     {
-      "domain": "launcher.tcloudfamily.com",
+      "domain": "internal-api-lark-api-sg.larksuite.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 13.5,
-      "optimal_jitter_ms": 3.0,
+      "optimal_rtt_ms": 94.0,
+      "optimal_jitter_ms": 48.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 13.5,
-        "🇸🇬SG-高速": 15.0,
-        "🤖oixCloud自动": 125.5,
-        "🗾JP-高速": 193.5,
-        "📈低延迟实时WS": 135.0,
-        "🌊JP-0.1x大流量": 157.5
+        "DIRECT": 94.0,
+        "🤖oixCloud自动": 124.0,
+        "🗾JP-高速": 134.0,
+        "🇸🇬SG-高速": 200.0,
+        "📈低延迟实时WS": 89.0,
+        "🌊大流量0.1x": 376.0
       },
       "jitters": {
-        "DIRECT": 3.0,
-        "🇸🇬SG-高速": 2.0,
-        "🤖oixCloud自动": 5.0,
-        "🗾JP-高速": 3.0,
-        "📈低延迟实时WS": 4.0,
-        "🌊JP-0.1x大流量": 9.0
+        "DIRECT": 48.0,
+        "🤖oixCloud自动": 20.0,
+        "🗾JP-高速": 0.0,
+        "🇸🇬SG-高速": 250.0,
+        "📈低延迟实时WS": 0.0,
+        "🌊大流量0.1x": 2.0
       },
       "tree_prediction": "DIRECT"
     },
     {
-      "domain": "remoteprovisioning.googleapis.com",
-      "optimal_group": "🤖oixCloud自动",
-      "optimal_rtt_ms": 68.0,
-      "optimal_jitter_ms": 4.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🤖oixCloud自动": 68.0,
-        "🗾JP-高速": 163.0,
-        "📈低延迟实时WS": 69.0,
-        "🌊JP-0.1x大流量": 172.5,
-        "🌊大流量0.1x": 205.5
-      },
-      "jitters": {
-        "🤖oixCloud自动": 4.0,
-        "🗾JP-高速": 10.0,
-        "📈低延迟实时WS": 4.0,
-        "🌊JP-0.1x大流量": 15.0,
-        "🌊大流量0.1x": 7.0
-      },
-      "tree_prediction": "🌊JP-0.1x大流量"
-    },
-    {
-      "domain": "log.tailscale.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 181.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 181.0,
-        "🌊大流量0.1x": 223.0,
-        "DIRECT": 213.0,
-        "🇸🇬SG-高速": 216.5,
-        "🤖oixCloud自动": 253.0,
-        "🌊JP-0.1x大流量": 240.5,
-        "📈低延迟实时WS": 288.5
-      },
-      "jitters": {
-        "🗾JP-高速": 0.0,
-        "🌊大流量0.1x": 4.0,
-        "DIRECT": 4.0,
-        "🇸🇬SG-高速": 3.0,
-        "🤖oixCloud自动": 0.0,
-        "🌊JP-0.1x大流量": 9.0,
-        "📈低延迟实时WS": 7.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "ws-keyboard.shouji.sogou.com",
+      "domain": "ttnet-dig.larksuite.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 13.5,
+      "optimal_rtt_ms": 75.5,
       "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 13.5,
-        "🇸🇬SG-高速": 11.5,
-        "🤖oixCloud自动": 79.0,
-        "🗾JP-高速": 85.0,
-        "📈低延迟实时WS": 123.5,
-        "🌊JP-0.1x大流量": 146.5,
-        "🌊大流量0.1x": 314.0
+        "🤖oixCloud自动": 221.0,
+        "🗾JP-高速": 169.0,
+        "🇸🇬SG-高速": 104.5,
+        "DIRECT": 75.5,
+        "📈低延迟实时WS": 301.0,
+        "🌊大流量0.1x": 728.0
       },
       "jitters": {
-        "DIRECT": 1.0,
+        "🤖oixCloud自动": 38.0,
+        "🗾JP-高速": 4.0,
         "🇸🇬SG-高速": 1.0,
-        "🤖oixCloud自动": 8.0,
-        "🗾JP-高速": 0.0,
-        "📈低延迟实时WS": 37.0,
-        "🌊JP-0.1x大流量": 1.0,
-        "🌊大流量0.1x": 0.0
+        "DIRECT": 1.0,
+        "📈低延迟实时WS": 10.0,
+        "🌊大流量0.1x": 252.0
       },
       "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "connect.epicgames.dev",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 183.0,
-      "optimal_jitter_ms": 0.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 183.0,
-        "🌊大流量0.1x": 223.5,
-        "🇸🇬SG-高速": 215.5,
-        "DIRECT": 216.5,
-        "🤖oixCloud自动": 263.0,
-        "🌊JP-0.1x大流量": 242.5,
-        "📈低延迟实时WS": 285.5
-      },
-      "jitters": {
-        "🗾JP-高速": 0.0,
-        "🌊大流量0.1x": 1.0,
-        "🇸🇬SG-高速": 7.0,
-        "DIRECT": 1.0,
-        "🤖oixCloud自动": 6.0,
-        "🌊JP-0.1x大流量": 1.0,
-        "📈低延迟实时WS": 3.0
-      },
-      "tree_prediction": "🗾JP-高速"
     },
     {
       "domain": "msg-frontier-sg.larksuite.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 324.0,
-      "optimal_jitter_ms": 106.0,
+      "optimal_rtt_ms": 270.5,
+      "optimal_jitter_ms": 7.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🤖oixCloud自动": 233.5,
-        "📈低延迟实时WS": 98.5,
-        "🗾JP-高速": 286.5,
-        "DIRECT": 324.0,
-        "🌊JP-0.1x大流量": 324.5,
-        "🇸🇬SG-高速": 297.0,
-        "🌊大流量0.1x": 810.0
+        "🤖oixCloud自动": 239.5,
+        "🗾JP-高速": 312.0,
+        "DIRECT": 270.5,
+        "📈低延迟实时WS": 88.0,
+        "🇸🇬SG-高速": 307.5,
+        "🌊大流量0.1x": 718.5
       },
       "jitters": {
-        "🤖oixCloud自动": 55.0,
-        "📈低延迟实时WS": 29.0,
-        "🗾JP-高速": 31.0,
-        "DIRECT": 106.0,
-        "🌊JP-0.1x大流量": 27.0,
-        "🇸🇬SG-高速": 152.0,
-        "🌊大流量0.1x": 72.0
+        "🤖oixCloud自动": 1.0,
+        "🗾JP-高速": 50.0,
+        "DIRECT": 7.0,
+        "📈低延迟实时WS": 6.0,
+        "🇸🇬SG-高速": 11.0,
+        "🌊大流量0.1x": 3.0
       },
       "tree_prediction": "DIRECT"
     },
     {
       "domain": "connect.ol.epicgames.com",
-      "optimal_group": "🗾JP-高速",
-      "optimal_rtt_ms": 183.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "🗾JP-高速": 183.0,
-        "🌊大流量0.1x": 223.5,
-        "🇸🇬SG-高速": 232.0,
-        "DIRECT": 233.0,
-        "🌊JP-0.1x大流量": 241.0,
-        "🤖oixCloud自动": 261.5,
-        "📈低延迟实时WS": 292.0
-      },
-      "jitters": {
-        "🗾JP-高速": 2.0,
-        "🌊大流量0.1x": 1.0,
-        "🇸🇬SG-高速": 8.0,
-        "DIRECT": 4.0,
-        "🌊JP-0.1x大流量": 6.0,
-        "🤖oixCloud自动": 1.0,
-        "📈低延迟实时WS": 10.0
-      },
-      "tree_prediction": "🗾JP-高速"
-    },
-    {
-      "domain": "ilinkai.weixin.qq.com",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 8.0,
+      "optimal_group": "🌊大流量0.1x",
+      "optimal_rtt_ms": 198.0,
       "optimal_jitter_ms": 0.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 8.0,
-        "🇸🇬SG-高速": 9.5,
-        "🤖oixCloud自动": 110.5,
-        "🗾JP-高速": 110.0,
-        "📈低延迟实时WS": 135.0,
-        "🌊JP-0.1x大流量": 175.0,
-        "🌊大流量0.1x": 325.0
+        "🌊大流量0.1x": 198.0,
+        "🗾JP-高速": 184.5,
+        "🇸🇬SG-高速": 225.0,
+        "DIRECT": 229.5,
+        "🤖oixCloud自动": 264.0,
+        "📈低延迟实时WS": 299.5
       },
       "jitters": {
-        "DIRECT": 0.0,
-        "🇸🇬SG-高速": 1.0,
-        "🤖oixCloud自动": 13.0,
-        "🗾JP-高速": 6.0,
-        "📈低延迟实时WS": 4.0,
-        "🌊JP-0.1x大流量": 0.0,
-        "🌊大流量0.1x": 18.0
+        "🌊大流量0.1x": 0.0,
+        "🗾JP-高速": 1.0,
+        "🇸🇬SG-高速": 4.0,
+        "DIRECT": 17.0,
+        "🤖oixCloud自动": 4.0,
+        "📈低延迟实时WS": 7.0
       },
-      "tree_prediction": "DIRECT"
+      "tree_prediction": "🌊大流量0.1x"
     },
     {
-      "domain": "beyond.hycdn.cn",
+      "domain": "launcher.hypergryph.com",
       "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 71.0,
-      "optimal_jitter_ms": 32.0,
+      "optimal_rtt_ms": 30.5,
+      "optimal_jitter_ms": 23.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "DIRECT": 71.0,
-        "🇸🇬SG-高速": 108.5,
-        "🤖oixCloud自动": 418.5,
-        "🌊大流量0.1x": 631.0,
-        "🗾JP-高速": 453.0,
-        "📈低延迟实时WS": 688.0,
-        "🌊JP-0.1x大流量": 455.0
+        "DIRECT": 30.5,
+        "🇸🇬SG-高速": 37.0,
+        "🗾JP-高速": 135.5,
+        "🌊大流量0.1x": 304.5,
+        "🤖oixCloud自动": 271.5,
+        "📈低延迟实时WS": 153.5
       },
       "jitters": {
-        "DIRECT": 32.0,
-        "🇸🇬SG-高速": 5.0,
-        "🤖oixCloud自动": 17.0,
-        "🌊大流量0.1x": 2.0,
-        "🗾JP-高速": 96.0,
-        "📈低延迟实时WS": 2.0,
-        "🌊JP-0.1x大流量": 500.0
-      },
-      "tree_prediction": "DIRECT"
-    },
-    {
-      "domain": "top-o.api.leiniao.com",
-      "optimal_group": "DIRECT",
-      "optimal_rtt_ms": 16.0,
-      "optimal_jitter_ms": 2.0,
-      "optimal_fail_rate": 0.0,
-      "tw_fail_rate": 0.0,
-      "rtts": {
-        "DIRECT": 16.0,
-        "🇸🇬SG-高速": 14.0,
-        "🗾JP-高速": 86.5,
-        "📈低延迟实时WS": 134.5,
-        "🤖oixCloud自动": 197.5,
-        "🌊JP-0.1x大流量": 184.5
-      },
-      "jitters": {
-        "DIRECT": 2.0,
-        "🇸🇬SG-高速": 2.0,
-        "🗾JP-高速": 5.0,
-        "📈低延迟实时WS": 1.0,
+        "DIRECT": 23.0,
+        "🇸🇬SG-高速": 32.0,
+        "🗾JP-高速": 1.0,
+        "🌊大流量0.1x": 13.0,
         "🤖oixCloud自动": 1.0,
-        "🌊JP-0.1x大流量": 7.0
+        "📈低延迟实时WS": 3.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "slardar-bd-sg.larksuite.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 206.0,
+      "optimal_jitter_ms": 106.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🤖oixCloud自动": 124.5,
+        "🗾JP-高速": 118.0,
+        "📈低延迟实时WS": 77.5,
+        "🇸🇬SG-高速": 195.0,
+        "DIRECT": 206.0,
+        "🌊大流量0.1x": 422.0
+      },
+      "jitters": {
+        "🤖oixCloud自动": 29.0,
+        "🗾JP-高速": 0.0,
+        "📈低延迟实时WS": 11.0,
+        "🇸🇬SG-高速": 60.0,
+        "DIRECT": 106.0,
+        "🌊大流量0.1x": 36.0
+      },
+      "tree_prediction": "DIRECT"
+    },
+    {
+      "domain": "hyperos.developer.xiaomi.com",
+      "optimal_group": "DIRECT",
+      "optimal_rtt_ms": 33.0,
+      "optimal_jitter_ms": 4.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.5,
+      "rtts": {
+        "DIRECT": 33.0,
+        "🇸🇬SG-高速": 39.5,
+        "🗾JP-高速": 99.0,
+        "🤖oixCloud自动": 124.0,
+        "📈低延迟实时WS": 143.0
+      },
+      "jitters": {
+        "DIRECT": 4.0,
+        "🇸🇬SG-高速": 3.0,
+        "🗾JP-高速": 2.0,
+        "🤖oixCloud自动": 500.0,
+        "📈低延迟实时WS": 500.0
       },
       "tree_prediction": "DIRECT"
     },
     {
       "domain": "cdp.cloud.unity3d.com",
       "optimal_group": "🌊大流量0.1x",
-      "optimal_rtt_ms": 216.5,
+      "optimal_rtt_ms": 193.5,
       "optimal_jitter_ms": 1.0,
       "optimal_fail_rate": 0.0,
       "tw_fail_rate": 0.0,
       "rtts": {
-        "🌊大流量0.1x": 216.5,
-        "🌊JP-0.1x大流量": 244.5,
-        "📈低延迟实时WS": 289.0,
-        "🤖oixCloud自动": 478.0,
-        "🗾JP-高速": 636.5,
-        "DIRECT": 339.0,
-        "🇸🇬SG-高速": 348.5
+        "🗾JP-高速": 192.5,
+        "🌊大流量0.1x": 193.5,
+        "📈低延迟实时WS": 281.5,
+        "🤖oixCloud自动": 749.5,
+        "DIRECT": 342.0,
+        "🇸🇬SG-高速": 344.0
       },
       "jitters": {
+        "🗾JP-高速": 1.0,
         "🌊大流量0.1x": 1.0,
-        "🌊JP-0.1x大流量": 11.0,
-        "📈低延迟实时WS": 2.0,
-        "🤖oixCloud自动": 512.0,
-        "🗾JP-高速": 11.0,
-        "DIRECT": 12.0,
-        "🇸🇬SG-高速": 9.0
+        "📈低延迟实时WS": 7.0,
+        "🤖oixCloud自动": 57.0,
+        "DIRECT": 2.0,
+        "🇸🇬SG-高速": 0.0
       },
-      "tree_prediction": "🌊大流量0.1x"
+      "tree_prediction": "🗾JP-高速"
+    },
+    {
+      "domain": "client.wns.windows.com",
+      "optimal_group": "🤖oixCloud自动",
+      "optimal_rtt_ms": 9999.0,
+      "optimal_jitter_ms": 999.0,
+      "optimal_fail_rate": 1.0,
+      "tw_fail_rate": 1.0,
+      "rtts": {},
+      "jitters": {},
+      "tree_prediction": "🤖oixCloud自动"
+    },
+    {
+      "domain": "codex-cloud-backend.chatgpt.com",
+      "optimal_group": "🗾JP-高速",
+      "optimal_rtt_ms": 80.5,
+      "optimal_jitter_ms": 15.0,
+      "optimal_fail_rate": 0.0,
+      "tw_fail_rate": 0.0,
+      "rtts": {
+        "🗾JP-高速": 80.5,
+        "🤖oixCloud自动": 144.5,
+        "📈低延迟实时WS": 120.0,
+        "🌊大流量0.1x": 186.0
+      },
+      "jitters": {
+        "🗾JP-高速": 15.0,
+        "🤖oixCloud自动": 21.0,
+        "📈低延迟实时WS": 30.0,
+        "🌊大流量0.1x": 6.0
+      },
+      "tree_prediction": "🗾JP-高速"
     }
   ]
 }
