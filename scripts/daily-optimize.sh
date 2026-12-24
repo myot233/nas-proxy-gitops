@@ -16,9 +16,17 @@ fi
 export MIHOMO_CONTROLLER="${MIHOMO_CONTROLLER:-http://127.0.0.1:9090}"
 
 cd "$REPO_DIR"
+# Never discard operator edits or publish local commits from the unattended job.
+if [[ "$(git branch --show-current)" != main || -n "$(git status --porcelain --untracked-files=no)" ]]; then
+  echo "Expected a clean main checkout; leaving local changes untouched." >&2
+  exit 1
+fi
 git fetch origin main
-git checkout main
-git reset --hard origin/main
+if ! git merge-base --is-ancestor HEAD origin/main; then
+  echo "Local main has unpublished commits; refusing to run the optimizer." >&2
+  exit 1
+fi
+git merge --ff-only origin/main
 
 python3 scripts/train_router_tree.py \
   --include-live \

@@ -138,6 +138,8 @@ def match_first_tcp_rule(rules: list[str], host: str) -> str:
         elif kind == "DOMAIN-KEYWORD" and len(parts) >= 3:
             if parts[1].lower() in host:
                 return parts[2]
+        elif kind == "DOMAIN-REGEX" and re.search(parts[1], host, re.IGNORECASE):
+            return parts[2]
         elif kind == "MATCH" and len(parts) >= 2:
             return parts[1]
     raise AssertionError(f"No rule matched {host}")
@@ -171,6 +173,60 @@ def resolve_group_leaf_nodes(cfg: dict, target: str, seen: set[str] | None = Non
             if rx is None or rx.search(node):
                 leaves.add(node)
     return leaves
+
+
+class ManualPolicyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("train_router_tree", TRAINER_PATH)
+        cls.trainer = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = cls.trainer
+        spec.loader.exec_module(cls.trainer)
+
+    def test_manual_policy_wins_across_repeated_training_runs(self):
+        prefix = """rules:
+  - DOMAIN,pinned.example,DIRECT
+  # BEGIN AUTO-OPTIMIZED RULES (managed by scripts/train_router_tree.py)
+"""
+        suffix = """  # END AUTO-OPTIMIZED RULES
+  - DOMAIN-SUFFIX,voice.example,Manual
+  - DOMAIN-KEYWORD,private,Manual
+  - DOMAIN-REGEX,^rtc[0-9]+\\.example$,Manual
+  - MATCH,DIRECT
+"""
+        hosts = ["pinned.example", "api.voice.example", "private.example", "rtc1.example", "notvoice.example"]
+        records = [
+            {"domain": host, "optimal_group": "🗾JP-高速", "optimal_rtt_ms": 80, "tw_fail_rate": float(i == 2)}
+            for i, host in enumerate(hosts)
+        ]
+        stats = {host: {"conns": 3, "bytes": 0} for host in hosts}
+        with tempfile.TemporaryDirectory() as td:
+            path = os.path.join(td, "config.yaml.tmpl")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(prefix + "  - DOMAIN,api.voice.example,DIRECT\n" + suffix)
+            for _ in range(2):
+                self.trainer.apply_rules_to_template(path, records, set(hosts[:2]), stats)
+                rules = render_template(path)["rules"]
+                self.assertEqual(
+                    [match_first_tcp_rule(rules, h) for h in hosts],
+                    ["DIRECT", "Manual", "Manual", "Manual", "🗾JP-高速"],
+                )
+                self.assertEqual([r for r in rules if r.startswith("DOMAIN,")],
+                                 ["DOMAIN,pinned.example,DIRECT", "DOMAIN,notvoice.example,🗾JP-高速"])
+
+    def test_ambiguous_ownership_never_truncates_manual_rules(self):
+        begin = "  # BEGIN AUTO-OPTIMIZED RULES (managed by scripts/train_router_tree.py)"
+        end = "  # END AUTO-OPTIMIZED RULES"
+        for markers in ([begin], [end, begin], [begin, begin, end], [begin, end, end]):
+            with self.subTest(markers=markers), tempfile.TemporaryDirectory() as td:
+                path = os.path.join(td, "config.yaml.tmpl")
+                original = "rules:\n" + "\n  - DOMAIN,voice.example,DIRECT\n".join(markers) + "\n"
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(original)
+                with self.assertRaises(ValueError):
+                    self.trainer.apply_rules_to_template(path, [], set(), {})
+                with open(path, encoding="utf-8") as f:
+                    self.assertEqual(f.read(), original)
 
 
 class SagawaRoutingPolicyTests(unittest.TestCase):

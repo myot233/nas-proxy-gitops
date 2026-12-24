@@ -644,7 +644,8 @@ rules:
   - AND,((NETWORK,UDP),(IP-ASN,44907,no-resolve)),📱TG-DC5-亚太
   - AND,((NETWORK,UDP),(IP-ASN,62041,no-resolve)),📱TG-DC2-欧洲
   - AND,((NETWORK,UDP),(IP-ASN,211157,no-resolve)),📱TG-DC2-欧洲
-  - AND,((NETWORK,UDP),(IP-ASN,59930,no-resolve)),📱TG-DC1-美洲
+  # AS59930 群语音服务器会轮换 IP 和端口；美洲组的 HTTPS 健康检查不能保证 UDP 可用。TCP 仍走美洲组。
+  - AND,((NETWORK,UDP),(IP-ASN,59930,no-resolve)),📱TG-DC5-亚太
   - AND,((NETWORK,UDP),(GEOIP,TELEGRAM,no-resolve)),📱TG-DC5-亚太
   # 拦截 Cloudflare / Google WebRTC STUN 探测，防止 Turnstile 经直连 UDP 泄露真实国内 IP（不影响 Tailscale DERP STUN）
   - AND,((NETWORK,UDP),(DOMAIN-SUFFIX,stun.cloudflare.com)),REJECT
