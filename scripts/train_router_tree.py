@@ -36,6 +36,8 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+import yaml
+
 # 7 orthogonal capability x region routing tiers.
 # fallback_probe = (provider, node_name) used if a newly added group is not yet live on NAS.
 GROUP_META = {
@@ -552,6 +554,37 @@ def format_tree(node: Node, indent: str = "") -> str:
     )
 
 
+def _manual_domain_policy(template: str):
+    # GEOSITE membership isn't available offline; reserve these service families too.
+    suffixes = {"youtube.com", "ytimg.com", "github.com", "githubusercontent.com"}
+    exact = set()
+    keywords = []
+    patterns = []
+    for rule in yaml.safe_load(template)["rules"] or []:
+        if not rule.startswith("DOMAIN"):
+            continue
+        kind, value, _ = (part.strip() for part in rule.split(",", 2))
+        if kind == "DOMAIN":
+            exact.add(value.lower())
+        elif kind == "DOMAIN-SUFFIX":
+            suffixes.add(value.lower())
+        elif kind == "DOMAIN-KEYWORD":
+            keywords.append(value.lower())
+        elif kind == "DOMAIN-REGEX":
+            patterns.append(re.compile(value, re.IGNORECASE))
+
+    def reserved(host: str) -> bool:
+        host = host.lower().rstrip(".")
+        return (
+            host in exact
+            or any(host == s or host.endswith("." + s) for s in suffixes)
+            or any(k in host for k in keywords)
+            or any(p.search(host) for p in patterns)
+        )
+
+    return reserved
+
+
 def apply_rules_to_template(
     tmpl_path: str,
     records: list[dict],
@@ -570,10 +603,14 @@ def apply_rules_to_template(
     end_marker = "  # END AUTO-OPTIMIZED RULES"
     with open(tmpl_path, "r", encoding="utf-8") as f:
         txt = f.read()
-    assert begin_marker in txt and end_marker in txt, "Managed rule markers not found in template"
-
-    prefix = txt[: txt.index(begin_marker)]
-    already_ruled = set(re.findall(r"DOMAIN(?:-SUFFIX)?,([^,]+),", prefix))
+    lines = txt.splitlines(keepends=True)
+    starts = [i for i, line in enumerate(lines) if line.rstrip("\n") == begin_marker]
+    ends = [i for i, line in enumerate(lines) if line.rstrip("\n") == end_marker]
+    if len(starts) != 1 or len(ends) != 1 or starts[0] >= ends[0]:
+        raise ValueError("Expected exactly one ordered AUTO-OPTIMIZED RULES block")
+    prefix = "".join(lines[: starts[0] + 1])
+    suffix = "".join(lines[ends[0] :])
+    reserved = _manual_domain_policy(prefix + suffix)
 
     target_groups = {"🌊大流量0.1x", "🌊JP-0.1x大流量", "🗾JP-高速", "🇸🇬SG-高速"}
     corpus_rules: list[tuple[str, str]] = []
@@ -583,9 +620,7 @@ def apply_rules_to_template(
         d = r["domain"]
         if r["optimal_rtt_ms"] >= 9000:
             continue
-        if any(d == ex or d.endswith("." + ex) for ex in already_ruled):
-            continue
-        if any(k in d for k in ("youtube.com", "ytimg.com", "telegram.org", "t.me", "github.com", "githubusercontent.com")):
+        if reserved(d):
             continue
 
         if d in corpus_domains:
@@ -607,7 +642,7 @@ def apply_rules_to_template(
     corpus_rules.sort()
     live_rules.sort(reverse=True)
 
-    lines = [begin_marker]
+    lines = []
     emitted = 0
     for g, d in corpus_rules:
         if emitted >= max_rules:
@@ -623,9 +658,7 @@ def apply_rules_to_template(
         emitted += 1
         promoted += 1
 
-    lines.append(end_marker)
-
-    new_txt = txt[: txt.index(begin_marker)] + "\n".join(lines) + txt[txt.index(end_marker) + len(end_marker) :]
+    new_txt = prefix + "".join(line + "\n" for line in lines) + suffix
     with open(tmpl_path, "w", encoding="utf-8") as f:
         f.write(new_txt)
     print(f"Applied {emitted} auto-optimized domain rules ({promoted} auto-promoted live) into {tmpl_path}")
