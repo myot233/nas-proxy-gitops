@@ -733,6 +733,9 @@ rules:
   - DOMAIN-SUFFIX,sagawa-exp.co.jp,🗾JP-原生
   - DOMAIN-SUFFIX,sagawa-sgx.com,🗾JP-原生
   - DOMAIN-SUFFIX,sg-hldgs.co.jp,🗾JP-原生
+  # PayPay 登录页（www / app.paypay.ne.jp）从台湾出口被 CloudFront 403 拦截，全域名锁定日本；不用 🗾JP-高速，它故障时会退到新加坡、台湾
+  - DOMAIN-SUFFIX,paypay.ne.jp,🗾JP-原生
+  - DOMAIN-SUFFIX,paypay-corp.co.jp,🗾JP-原生
   # 乐天损保（Rakuten Sonpo / Living Assist Net）及乐天 ID SSO 登录严格校验 F5 BIG-IP 本土 GeoIP（自建/DMIT/IEPL 返回 400、机场2 AWS 断连，由 expected-status: 200 自愈选路）
   - DOMAIN-SUFFIX,rakuten-sonpo.co.jp,🗾JP-严选
   - DOMAIN-SUFFIX,account.rakuten.com,🗾JP-严选

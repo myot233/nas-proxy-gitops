@@ -281,6 +281,25 @@ class SagawaRoutingPolicyTests(unittest.TestCase):
             self.assertEqual(leaves & AKAMAI_BLOCKED_NODES, set())
 
 
+class PayPayRoutingPolicyTests(unittest.TestCase):
+    def test_paypay_domains_resolve_only_to_native_jp_nodes(self):
+        cfg = render_template(TMPL_PATH)
+        for host in (
+            "www.paypay.ne.jp",
+            "app.paypay.ne.jp",
+            "apigw.paypay.ne.jp",
+            "apigw.sandbox.paypay.ne.jp",
+            "www.paypay-corp.co.jp",
+        ):
+            with self.subTest(host=host):
+                group = match_first_tcp_rule(cfg["rules"], host)
+                self.assertEqual(group, "🗾JP-原生")
+                leaves = resolve_group_leaf_nodes(cfg, group)
+                self.assertTrue(leaves, f"{host} -> {group} matched 0 candidate exit nodes")
+                non_jp = {n for n in leaves if "日本" not in n and not n.startswith("自建-jp")}
+                self.assertEqual(non_jp, set(), f"{host} -> {group} can leave Japan: {sorted(non_jp)}")
+
+
 class RakutenSonpoRoutingPolicyTests(unittest.TestCase):
     def test_rakuten_sonpo_and_sso_resolve_only_to_f5_accepted_jp_exits(self):
         cfg = render_template(TMPL_PATH)
