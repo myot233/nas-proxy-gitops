@@ -1,10 +1,10 @@
 # Full-Scale CART Decision Tree Router Model (7 Orthogonal Tiers, 33 Features)
 
-- **Last Trained (UTC)**: `2026-12-26T20:07:14.616101+00:00` (CST hour `04:00`, peak=`0`)
-- **Dataset Size**: **183 domains** × 7 tiers × 2 rounds = **2562 live probes**
+- **Last Trained (UTC)**: `2026-12-28T20:07:27.444095+00:00` (CST hour `04:00`, peak=`0`)
+- **Dataset Size**: **177 domains** × 7 tiers × 2 rounds = **2478 live probes**
 - **Feature Space**: **33 features** (semantic flags, multi-round median RTT, relative margins/ratios, jitter & fail rate, live traffic intensity, peak-hour context)
 - **Oracle Cost Function**: `score = median_rtt_ms + 1.5 * jitter_ms + 2000 * fail_rate + quota_cost * (500 if bulk else 18)`
-- **Training Accuracy**: **92.9%** | **5-Fold Stratified CV Accuracy**: **80.9%**
+- **Training Accuracy**: **97.7%** | **5-Fold Stratified CV Accuracy**: **88.7%**
 
 ## Feature Groups (33 Total)
 
@@ -21,30 +21,26 @@
 | Routing Tier | Samples | Precision | Recall | F1 |
 |---|---:|---:|---:|---:|
 | `DIRECT` | 36 | 1.00 | 1.00 | **1.00** |
-| `🇸🇬SG-高速` | 9 | 0.88 | 0.78 | **0.82** |
-| `🌊JP-0.1x大流量` | 24 | 0.69 | 0.75 | **0.72** |
-| `🌊大流量0.1x` | 32 | 0.79 | 0.81 | **0.80** |
-| `📈低延迟实时WS` | 1 | 0.00 | 0.00 | **0.00** |
-| `🗾JP-高速` | 46 | 0.77 | 0.80 | **0.79** |
-| `🤖oixCloud自动` | 35 | 0.77 | 0.69 | **0.73** |
+| `🇸🇬SG-高速` | 9 | 0.50 | 0.44 | **0.47** |
+| `🌊JP-0.1x大流量` | 1 | 0.00 | 0.00 | **0.00** |
+| `🌊大流量0.1x` | 36 | 0.81 | 0.81 | **0.81** |
+| `🗾JP-高速` | 68 | 0.91 | 0.93 | **0.92** |
+| `🤖oixCloud自动` | 27 | 0.93 | 0.93 | **0.93** |
 
 ## Feature Importances
 
 | Feature | Importance |
 |---|---:|
-| `is_cn` | 26.8% |
-| `jp01x_minus_us01x_ms` | 17.0% |
-| `is_high_risk` | 14.7% |
-| `is_bulk` | 13.9% |
-| `jp_minus_sg_ms` | 6.4% |
-| `us01x_jitter_ms` | 4.6% |
-| `jp_rtt_ms` | 3.6% |
-| `direct_rtt_ms` | 3.5% |
-| `jp01x_minus_sg_ms` | 3.2% |
-| `tw_minus_jp_ms` | 2.6% |
-| `tw_minus_sg_ms` | 1.9% |
-| `sg_rtt_ms` | 1.4% |
-| `is_ai_geo` | 0.5% |
+| `is_cn` | 30.1% |
+| `is_bulk` | 21.3% |
+| `is_high_risk` | 20.4% |
+| `jp_minus_sg_ms` | 16.3% |
+| `bulk_cost_saving_ratio` | 3.7% |
+| `sg_jitter_ms` | 3.5% |
+| `us01x_jitter_ms` | 2.5% |
+| `direct_rtt_ms` | 0.9% |
+| `tw_rtt_ms` | 0.7% |
+| `jp_rtt_ms` | 0.6% |
 
 ## Learned Decision Tree (`model/router_tree.json`)
 
@@ -52,53 +48,38 @@
 if is_cn == 1:
   => DIRECT (n=36, gini=0.00)
 else (is_cn == 0):
-  if is_high_risk == 1:
-    => 🤖oixCloud自动 (n=22, gini=0.00)
-  else (is_high_risk == 0):
-    if jp01x_minus_us01x_ms <= 24.0:
-      if is_bulk == 1:
-        if jp01x_minus_us01x_ms <= -10.2:
-          => 🌊JP-0.1x大流量 (n=19, gini=0.00)
-        else (jp01x_minus_us01x_ms > -10.2):
-          => 🌊大流量0.1x (n=2, gini=0.00)
-      else (is_bulk == 0):
-        if jp_minus_sg_ms <= -8.0:
-          if jp_rtt_ms <= 202.2:
-            if tw_minus_jp_ms <= 5.8:
-              => 🗾JP-高速 (n=14, gini=0.49)
-            else (tw_minus_jp_ms > 5.8):
-              => 🗾JP-高速 (n=30, gini=0.00)
-          else (jp_rtt_ms > 202.2):
-            if jp_minus_sg_ms <= -55.2:
-              => 🌊JP-0.1x大流量 (n=3, gini=0.00)
-            else (jp_minus_sg_ms > -55.2):
-              => 🌊大流量0.1x (n=4, gini=0.62)
-        else (jp_minus_sg_ms > -8.0):
-          if jp01x_minus_sg_ms <= 70.8:
-            if tw_minus_sg_ms <= 21.2:
-              => 🤖oixCloud自动 (n=7, gini=0.41)
-            else (tw_minus_sg_ms > 21.2):
-              => 🌊JP-0.1x大流量 (n=2, gini=0.00)
-          else (jp01x_minus_sg_ms > 70.8):
-            if is_ai_geo == 1:
+  if is_bulk == 1:
+    if tw_rtt_ms <= 326.5:
+      => 🌊大流量0.1x (n=26, gini=0.00)
+    else (tw_rtt_ms > 326.5):
+      => 🌊JP-0.1x大流量 (n=2, gini=0.50)
+  else (is_bulk == 0):
+    if is_high_risk == 1:
+      => 🤖oixCloud自动 (n=22, gini=0.00)
+    else (is_high_risk == 0):
+      if jp_minus_sg_ms <= -7.2:
+        if bulk_cost_saving_ratio <= 1.13:
+          if us01x_jitter_ms <= 4.0:
+            => 🌊大流量0.1x (n=4, gini=0.00)
+          else (us01x_jitter_ms > 4.0):
+            if direct_rtt_ms <= 5303.0:
+              => 🗾JP-高速 (n=2, gini=0.00)
+            else (direct_rtt_ms > 5303.0):
+              => 🗾JP-高速 (n=2, gini=0.50)
+        else (bulk_cost_saving_ratio > 1.13):
+          => 🗾JP-高速 (n=64, gini=0.00)
+      else (jp_minus_sg_ms > -7.2):
+        if jp_minus_sg_ms <= 8.5:
+          => 🤖oixCloud自动 (n=4, gini=0.00)
+        else (jp_minus_sg_ms > 8.5):
+          if sg_jitter_ms <= 13.5:
+            if jp_rtt_ms <= 316.8:
+              => 🇸🇬SG-高速 (n=8, gini=0.00)
+            else (jp_rtt_ms > 316.8):
               => 🇸🇬SG-高速 (n=2, gini=0.50)
-            else (is_ai_geo == 0):
-              => 🇸🇬SG-高速 (n=5, gini=0.00)
-    else (jp01x_minus_us01x_ms > 24.0):
-      if us01x_jitter_ms <= 9.5:
-        => 🌊大流量0.1x (n=25, gini=0.00)
-      else (us01x_jitter_ms > 9.5):
-        if direct_rtt_ms <= 353.5:
-          if direct_rtt_ms <= 201.0:
-            => 🗾JP-高速 (n=3, gini=0.00)
-          else (direct_rtt_ms > 201.0):
-            if is_bulk == 1:
-              => 🌊大流量0.1x (n=2, gini=0.00)
-            else (is_bulk == 0):
+          else (sg_jitter_ms > 13.5):
+            if direct_rtt_ms <= 5258.5:
+              => 🌊大流量0.1x (n=3, gini=0.00)
+            else (direct_rtt_ms > 5258.5):
               => 🌊大流量0.1x (n=2, gini=0.50)
-        else (direct_rtt_ms > 353.5):
-          if sg_rtt_ms <= 314.5:
-            => 🇸🇬SG-高速 (n=3, gini=0.00)
-          else (sg_rtt_ms > 314.5):
-            => 📈低延迟实时WS (n=2, gini=0.50)
 ```
